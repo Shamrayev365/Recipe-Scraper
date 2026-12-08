@@ -24,6 +24,7 @@ from indexer import (  # noqa: E402
     load_imported_recipes,
     merge_recipes,
     parse_feed,
+    parse_retry_after,
     parse_sitemap,
     prune_non_matching,
     sanitise_imported_recipe,
@@ -146,6 +147,50 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(recipe["title"], "Lentil curry")
         self.assertEqual(len(recipe["ingredients"]), 2)
         self.assertEqual(recipe["method"], ["Simmer for 25 minutes."])
+
+    def test_dom_recipe_card_fallback_lazy_cat_style(self):
+        # Invented fixture modelling the visible card structure only:
+        # yield/prep/cooking context, exact headings, list items, sections.
+        page = """<meta property="og:title" content="Invented bean bake">
+        <meta property="og:image" content="/bean-bake.jpg">
+        <article><p>Intro prose with a list that is not the recipe.</p>
+        <ul><li>Shopping reminder</li></ul>
+        <div class="card">
+          <div><span>serves</span> <strong>4</strong></div>
+          <div>PREP 15 min</div><div>COOKING 35 min</div>
+          <h3>INGREDIENTS</h3>
+          <h4>SAUCE</h4>
+          <ul><li>200 g invented beans</li><li>1 invented onion</li></ul>
+          <h4>TOPPING</h4>
+          <ul><li>50 g invented crumbs</li></ul>
+          <h3>METHOD</h3>
+          <h4>BAKE</h4>
+          <ol><li>Mix everything in a dish.</li><li>Bake until bubbling.</li></ol>
+          <h3>NOTES</h3><p>Invented note.</p>
+        </div></article>"""
+        recipe = extract_recipe_from_html(page, FALLBACK)
+        self.assertEqual(recipe["extractionMethod"], "dom-recipe-card")
+        self.assertEqual(recipe["extractionStatus"], "extracted")
+        self.assertEqual(recipe["yield"], "4")
+        self.assertEqual(recipe["prepMinutes"], 15)
+        self.assertEqual(recipe["cookMinutes"], 35)
+        self.assertEqual(recipe["ingredients"], [
+            "Sauce: 200 g invented beans",
+            "Sauce: 1 invented onion",
+            "Topping: 50 g invented crumbs",
+        ])
+        self.assertEqual(recipe["method"], [
+            "Bake: Mix everything in a dish.",
+            "Bake: Bake until bubbling.",
+        ])
+
+    def test_dom_recipe_card_rejects_roundup_without_card_context(self):
+        page = """<h2>Ingredients</h2><ul><li>Links to other posts</li>
+        <li>More links</li></ul><h2>Method</h2>
+        <ol><li>Choose a recipe from the roundup.</li></ol>"""
+        recipe = extract_recipe_from_html(page, FALLBACK)
+        self.assertEqual(recipe["extractionStatus"], "metadata")
+        self.assertEqual(recipe["ingredients"], [])
 
     def test_metadata_fallback(self):
         page = """<meta property="og:title" content="Mystery dish">
@@ -617,6 +662,93 @@ CAPTURED = {
     "sourceName": "Spoofed",
 }
 
+
+
+class RateLimitTests(unittest.TestCase):
+    def test_parse_retry_after_delta_and_http_date(self):
+        now = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        self.assertEqual(parse_retry_after("120", now=now), 120)
+        self.assertEqual(
+            parse_retry_after("Tue, 08 Dec 2026 00:02:00 GMT", now=now), 120)
+        self.assertIsNone(parse_retry_after("soon", now=now))
+
+    def test_fetcher_does_not_retry_429_and_preserves_retry_after(self):
+        import urllib.error
+        calls = []
+
+        def fake_urlopen(request, timeout):
+            calls.append(request.full_url)
+            raise urllib.error.HTTPError(
+                request.full_url, 429, "Too Many Requests",
+                {"Retry-After": "3600"}, None,
+            )
+
+        with mock.patch("indexer.urllib.request.urlopen", fake_urlopen), \
+                mock.patch("indexer.time.sleep") as sleep:
+            with self.assertRaises(FetchError) as raised:
+                Fetcher({}).fetch(
+                    "https://example.com/recipe", accept="text/html",
+                    retries=2, delay=0,
+                )
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(raised.exception.status, 429)
+        self.assertEqual(raised.exception.retry_after, 3600)
+        sleep.assert_not_called()
+
+    def test_index_source_stops_after_repeated_429_and_keeps_queue(self):
+        source = {
+            "id": "limited", "name": "Limited Kitchen",
+            "siteUrl": "https://limited.example.com",
+            "feedUrls": ["https://limited.example.com/feed"],
+            "sitemapUrls": [],
+            "includePathPatterns": [r"^/[^/]+$"],
+            "excludePathPatterns": [r"^/feed$"],
+            "processBudget": 10,
+            "requestDelaySeconds": 0,
+            "rateLimitStopAfter": 3,
+        }
+        entries = "".join(
+            f"<entry><title>R{i}</title>"
+            f"<link href=\"https://limited.example.com/r{i}\"/></entry>"
+            for i in range(6)
+        )
+        pages = {
+            "https://limited.example.com/feed":
+                f"<feed xmlns=\"http://www.w3.org/2005/Atom\">{entries}</feed>",
+            "https://limited.example.com/robots.txt": "User-agent: *\n",
+        }
+        for i in range(6):
+            pages[f"https://limited.example.com/r{i}"] = FetchError(
+                "HTTP 429", 429, retry_after=3600)
+        fetcher = FakeFetcher(pages)
+        now = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        output, health, state = index_source(source, {}, fetcher, now=now)
+        self.assertEqual(len(output), 3)
+        self.assertEqual(health["processedThisRun"], 3)
+        self.assertEqual(health["blocked"], 3)
+        self.assertTrue(health["rateLimited"])
+        self.assertTrue(health["rateLimitStopped"])
+        self.assertEqual(health["rateLimitRetryAfterSeconds"], 3600)
+        self.assertEqual(health["queuedRemaining"], 3)
+        self.assertEqual(state["pendingUrls"], [
+            "https://limited.example.com/r3",
+            "https://limited.example.com/r4",
+            "https://limited.example.com/r5",
+        ])
+        self.assertNotIn("https://limited.example.com/r3", fetcher.requested)
+        record = state["urls"]["https://limited.example.com/r0"]
+        self.assertEqual(record["retryAfterSeconds"], 3600)
+        # Normal blocked backoff is longer than one hour, so it still wins.
+        self.assertEqual(record["nextRetryAt"], "2026-12-15T00:00:00Z")
+
+    def test_rate_limited_source_config_is_conservative(self):
+        sources = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" / "sources.json").read_text())
+        by_id = {item["id"]: item for item in sources["sources"]}
+        self.assertEqual(by_id["vegan-richa"]["processBudget"], 25)
+        self.assertEqual(by_id["vegan-richa"]["requestDelaySeconds"], 3)
+        self.assertEqual(by_id["easy-cheesy-vegetarian"]["processBudget"], 25)
+        self.assertEqual(by_id["easy-cheesy-vegetarian"]["requestDelaySeconds"], 2)
 
 class BlockedSourceTests(unittest.TestCase):
     def _sources(self):

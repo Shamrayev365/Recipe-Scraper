@@ -576,6 +576,194 @@ class RecipeHTMLParser(HTMLParser):
         return None
 
 
+
+class _RecipeCardParser(HTMLParser):
+    """Collect visible text blocks in document order for card fallback.
+
+    Some independent blogs (Lazy Cat Kitchen is the motivating example)
+    render a clear Ingredients/Method recipe card but expose no extractable
+    Recipe JSON-LD/microdata/plugin fields to the indexer.  The fallback
+    below therefore looks only for that explicit card structure, rather
+    than trying to infer a recipe from arbitrary article prose.
+    """
+
+    _BLOCK_TAGS = {
+        "h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "div", "span",
+        "td", "th", "dt", "dd",
+    }
+    _VOID_TAGS = {"br", "hr", "img", "input", "link", "meta"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[dict[str, Any]] = []
+        self.blocks: list[dict[str, Any]] = []
+        self._order = 0
+        self._ignored_depth = 0
+
+    def handle_starttag(self, tag: str, attrs_list: list[tuple[str, str | None]]) -> None:
+        if tag in {"script", "style", "noscript", "svg"}:
+            self._ignored_depth += 1
+        if tag in self._VOID_TAGS:
+            return
+        self._order += 1
+        self.stack.append({
+            "tag": tag,
+            "order": self._order,
+            "text": [],
+            "ignored": self._ignored_depth > 0,
+        })
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        return
+
+    def handle_data(self, data: str) -> None:
+        if self._ignored_depth:
+            return
+        for frame in self.stack:
+            if not frame["ignored"]:
+                frame["text"].append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in {"script", "style", "noscript", "svg"} and self._ignored_depth:
+            self._ignored_depth -= 1
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index]["tag"] == tag:
+                while len(self.stack) > index:
+                    self._close_top()
+                break
+
+    def _close_top(self) -> None:
+        frame = self.stack.pop()
+        if frame["ignored"] or frame["tag"] not in self._BLOCK_TAGS:
+            return
+        text = clean_text(" ".join(frame["text"]))
+        if text:
+            self.blocks.append({
+                "tag": frame["tag"],
+                "order": frame["order"],
+                "text": text,
+            })
+
+    def finish(self) -> list[dict[str, Any]]:
+        while self.stack:
+            self._close_top()
+        return sorted(self.blocks, key=lambda block: block["order"])
+
+
+def _normalised_heading(text: str) -> str:
+    return re.sub(r"[^a-z]+", " ", text.lower()).strip()
+
+
+def extract_dom_recipe_card(html_text: str) -> dict[str, Any] | None:
+    """Extract an explicit Ingredients/Method card, or return None.
+
+    Guards against roundups/articles: both exact section headings must be
+    present, ingredients and method must be list items, and the card must
+    carry nearby yield/prep/cooking context (Lazy Cat Kitchen cards show
+    serves/makes plus PREP/PREPARATION and COOKING times immediately before
+    INGREDIENTS).  JSON-LD, embedded JSON and plugin markup are tried
+    before this fallback by the caller.
+    """
+    parser = _RecipeCardParser()
+    try:
+        parser.feed(html_text)
+        parser.close()
+    except Exception:
+        pass
+    blocks = parser.finish()
+
+    ingredient_headings = {"ingredients", "ingredient"}
+    method_headings = {"method", "instructions", "directions", "preparation method"}
+    end_headings = {
+        "notes", "note", "nutritional info", "nutrition", "nutrition information",
+        "share", "recipe notes", "equipment", "special equipment",
+    }
+
+    best: dict[str, Any] | None = None
+    for start, block in enumerate(blocks):
+        if _normalised_heading(block["text"]) not in ingredient_headings:
+            continue
+        # Card context immediately before the ingredients heading.  Parent
+        # container blocks can repeat the same text, so search a window.
+        context = " ".join(item["text"] for item in blocks[max(0, start - 30):start])
+        context_lower = context.lower()
+        has_yield = bool(re.search(r"\b(?:serves?|servings?|makes|yield)\b", context_lower))
+        has_prep = bool(re.search(r"\b(?:prep|preparation)\b", context_lower))
+        has_cook = bool(re.search(r"\b(?:cooking|cook time|cook)\b", context_lower))
+        if not (has_yield and (has_prep or has_cook)):
+            continue
+
+        ingredients: list[str] = []
+        method: list[str] = []
+        section = "ingredients"
+        ingredient_section = ""
+        method_section = ""
+        for item in blocks[start + 1:]:
+            heading = _normalised_heading(item["text"])
+            if section == "ingredients" and heading in method_headings:
+                section = "method"
+                continue
+            if heading in end_headings:
+                break
+            if heading in ingredient_headings and section == "method":
+                break
+            if item["tag"] == "li":
+                text = item["text"]
+                if section == "ingredients" and 0 < len(text) < 350:
+                    if ingredient_section:
+                        text = f"{ingredient_section}: {text}"
+                    if text not in ingredients:
+                        ingredients.append(text)
+                elif section == "method" and 0 < len(text) < 2500:
+                    if method_section:
+                        text = f"{method_section}: {text}"
+                    if text not in method:
+                        method.append(text)
+                continue
+            # Short all-caps/heading-like blocks inside the card are section
+            # labels (for example a sauce or assembly subsection), not items.
+            if (
+                item["tag"] in {"h2", "h3", "h4", "h5", "h6", "p", "div", "span"}
+                and 2 <= len(item["text"]) <= 60
+                and item["text"] == item["text"].upper()
+                and heading not in ingredient_headings
+                and heading not in method_headings
+            ):
+                if section == "ingredients":
+                    ingredient_section = clean_text(item["text"].title())
+                else:
+                    method_section = clean_text(item["text"].title())
+
+        if len(ingredients) < 2 or not method:
+            continue
+        yield_match = re.search(
+            r"\b(?:serves?|servings?|makes|yield)\s*:?\s*([0-9]+(?:\s*[-–]\s*[0-9]+)?)",
+            context, re.I,
+        )
+        prep_match = re.search(
+            r"\b(?:prep|preparation)\s*:?\s*([0-9]+(?:\.[0-9]+)?\s*(?:hours?|hrs?|h|minutes?|mins?|m)\b"
+            r"(?:\s*[0-9]+(?:\.[0-9]+)?\s*(?:minutes?|mins?|m)\b)?)",
+            context, re.I,
+        )
+        cook_match = re.search(
+            r"\b(?:cooking|cook time|cook)\s*:?\s*([0-9]+(?:\.[0-9]+)?\s*(?:hours?|hrs?|h|minutes?|mins?|m)\b"
+            r"(?:\s*[0-9]+(?:\.[0-9]+)?\s*(?:minutes?|mins?|m)\b)?)",
+            context, re.I,
+        )
+        candidate = {
+            "ingredients": ingredients,
+            "method": method,
+            "yield": yield_match.group(1).replace(" ", "") if yield_match else "",
+            "prepMinutes": duration_minutes(prep_match.group(1)) if prep_match else None,
+            "cookMinutes": duration_minutes(cook_match.group(1)) if cook_match else None,
+        }
+        if best is None or (len(candidate["ingredients"]) + len(candidate["method"])) > (
+            len(best["ingredients"]) + len(best["method"])
+        ):
+            best = candidate
+    return best
+
+
 def _embedded_ingredient_list(value: Any) -> list[str]:
     output: list[str] = []
     if isinstance(value, list):
@@ -697,6 +885,26 @@ def extract_recipe_from_html(html_text: str, fallback: dict[str, Any]) -> dict[s
         ingredients = [item for item in ingredients if len(item) < 250] or ingredients
     if len(method) > 2:
         method = [item for item in method if len(item) < 1200] or method
+    dom_card = extract_dom_recipe_card(html_text)
+    if dom_card and (
+        not (ingredients and method)
+        or len(dom_card["ingredients"]) + len(dom_card["method"]) > len(ingredients) + len(method)
+    ):
+        recipe = dict(fallback)
+        recipe.update({
+            "title": parser.meta.get("og:title", "") or fallback.get("title", ""),
+            "description": parser.meta.get("og:description", "") or fallback.get("description", ""),
+            "image": absolute_https_url(parser.meta.get("og:image", ""), fallback["url"]) or fallback.get("image", ""),
+            "yield": dom_card["yield"] or fallback.get("yield", ""),
+            "prepMinutes": dom_card["prepMinutes"],
+            "cookMinutes": dom_card["cookMinutes"],
+            "ingredients": dom_card["ingredients"],
+            "method": dom_card["method"],
+            "dietary": classify_dietary(dom_card["ingredients"]),
+            "extractionStatus": "extracted",
+            "extractionMethod": "dom-recipe-card",
+        })
+        return recipe
     if ingredients or method:
         recipe = dict(fallback)
         recipe.update({
@@ -841,9 +1049,30 @@ def convert_method_temperature(text: str) -> str:
 
 
 class FetchError(RuntimeError):
-    def __init__(self, message: str, status: int | None = None):
+    def __init__(
+        self, message: str, status: int | None = None,
+        retry_after: float | None = None,
+    ):
         super().__init__(message)
         self.status = status
+        self.retry_after = retry_after
+
+
+def parse_retry_after(value: str, *, now: datetime | None = None) -> float | None:
+    """Parse a Retry-After header as seconds (delta or HTTP date)."""
+    value = (value or "").strip()
+    if not value:
+        return None
+    if value.isdigit():
+        return float(value)
+    try:
+        parsed = parsedate_to_datetime(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    current = now or datetime.now(timezone.utc)
+    return max(0.0, (parsed - current).total_seconds())
 
 
 class Fetcher:
@@ -898,18 +1127,29 @@ class Fetcher:
                     if conditional:
                         return b"", url, True
                     raise FetchError("HTTP 304 to unconditional request", 304)
-                last_error = FetchError(f"HTTP {error.code}", error.code)
-                if error.code not in {408, 425, 429, 500, 502, 503, 504}:
+                retry_after = parse_retry_after(
+                    error.headers.get("Retry-After", "") if error.headers else ""
+                )
+                last_error = FetchError(
+                    f"HTTP {error.code}", error.code, retry_after=retry_after,
+                )
+                # A 429 is an explicit instruction to slow down.  Do not
+                # retry it inside this fetch (and never cap a longer
+                # Retry-After to a shorter pause); the source loop records
+                # the backoff and stops after repeated 429s.
+                if error.code == 429 or error.code not in {408, 425, 500, 502, 503, 504}:
                     break
-                retry_after = error.headers.get("Retry-After", "") if error.headers else ""
-                pause = min(float(retry_after), 30) if retry_after.isdigit() else min(2 ** attempt * 2, 20)
+                pause = min(retry_after, 30) if retry_after is not None else min(2 ** attempt * 2, 20)
             except (urllib.error.URLError, TimeoutError, ValueError) as error:
                 last_error = error
                 pause = min(2 ** attempt * 2, 20)
             if attempt < retries:
                 time.sleep(pause)
-        raise FetchError(str(last_error) if last_error else "Fetch failed",
-                         getattr(last_error, "status", None))
+        raise FetchError(
+            str(last_error) if last_error else "Fetch failed",
+            getattr(last_error, "status", None),
+            retry_after=getattr(last_error, "retry_after", None),
+        )
 
 
 def richness(recipe: dict[str, Any]) -> tuple[int, int, int]:
@@ -1396,6 +1636,9 @@ def index_source(
         "pendingUrlLimit": pending_limit,
         "pendingStored": 0,
         "browserImported": 0,
+        "rateLimited": False,
+        "rateLimitStopped": False,
+        "rateLimitRetryAfterSeconds": None,
     }
     errors: list[str] = []
     delay = float(source.get("requestDelaySeconds", 1))
@@ -1641,28 +1884,59 @@ def index_source(
         if next_retry is None:
             checked = parse_iso_datetime((previous or {}).get("lastCheckedAt", ""))
             next_retry = (checked + timedelta(days=30)) if checked and status == "extracted" else now
-        if next_retry <= now:
+        # An extractor-fix source may force metadata-only records due now;
+        # otherwise they would wait out the normal 14-day metadata backoff.
+        forced_metadata_retry = bool(
+            source.get("prioritiseMetadataRetries")
+            and previous
+            and previous.get("extractionStatus") == "metadata"
+            and not previous.get("lastError")
+        )
+        if next_retry <= now or forced_metadata_retry:
             if status == "extracted":
                 stale_extracted.append(url)
             else:
                 retries.append(url)
     retries.sort(key=lambda url: (state["urls"].get(url) or {}).get("nextRetryAt", ""))
-    selected_urls = (unseen + retries + stale_extracted)[:process_budget]
+    if source.get("prioritiseMetadataRetries"):
+        # Used after an extractor fix (Lazy Cat Kitchen DOM card): reprocess
+        # due metadata-only records before unseen backfill so already-known
+        # recipes gain ingredients/method promptly instead of waiting for
+        # the whole unseen queue to drain.
+        metadata_retries = [
+            url for url in retries
+            if ((existing_for_source.get(url) or {}).get("extractionStatus") == "metadata")
+        ]
+        other_retries = [url for url in retries if url not in set(metadata_retries)]
+        selected_urls = (metadata_retries + unseen + other_retries + stale_extracted)[:process_budget]
+    else:
+        selected_urls = (unseen + retries + stale_extracted)[:process_budget]
     selected_set = set(selected_urls)
+    # Provisional counts; corrected below to attempted URLs if a rate-limit
+    # stop leaves part of the selected batch untouched.
     health["queuedRemaining"] = max(
         0, len(unseen) + len(retries) + len(stale_extracted) - len(selected_urls)
     )
     health["processedThisRun"] = len(selected_urls)
     health["unseenProcessed"] = sum(url in set(unseen) for url in selected_urls)
     health["retryProcessed"] = len(selected_urls) - health["unseenProcessed"]
+    try:
+        rate_limit_stop_after = int(source.get("rateLimitStopAfter", 3))
+    except (TypeError, ValueError):
+        rate_limit_stop_after = 3
+    rate_limit_stop_after = max(1, rate_limit_stop_after)
+    consecutive_429 = 0
+    attempted_urls: list[str] = []
 
     output: list[dict[str, Any]] = []
     for url in selected_urls:
+        attempted_urls.append(url)
         metadata = candidates[url]
         previous = existing_for_source.get(url)
         recipe = dict(metadata)
         recipe["lastCheckedAt"] = started
         http_status: int | None = None
+        retry_after_seconds: float | None = None
         try:
             body, final_url, not_modified = fetcher.fetch(
                 url, accept="text/html,application/xhtml+xml", delay=delay,
@@ -1685,12 +1959,26 @@ def index_source(
                 recipe.pop("lastError", None)
         except Exception as error:
             http_status = getattr(error, "status", None)
+            retry_after_seconds = getattr(error, "retry_after", None)
             if http_status in {401, 403, 429}:
                 health["blocked"] += 1
+            if http_status == 429:
+                consecutive_429 += 1
+                health["rateLimited"] = True
+                if retry_after_seconds is not None:
+                    current = health.get("rateLimitRetryAfterSeconds")
+                    health["rateLimitRetryAfterSeconds"] = (
+                        retry_after_seconds if current is None
+                        else max(float(current), retry_after_seconds)
+                    )
+            else:
+                consecutive_429 = 0
             recipe["lastError"] = str(error)
             if previous and richness(previous) > richness(recipe):
                 recipe = {**recipe, **previous, "lastCheckedAt": started, "lastError": str(error)}
             errors.append(f"{url}: {error}")
+        if http_status is None:
+            consecutive_429 = 0
         recipe.setdefault("dietary", classify_dietary(recipe.get("ingredients", [])))
         output.append(recipe)
 
@@ -1699,22 +1987,44 @@ def index_source(
         status = recipe.get("extractionStatus") or "metadata"
         if recipe.get("lastError") and status != "extracted":
             status = "blocked" if http_status in {401, 403, 429} else "error"
+        next_retry = now + timedelta(days=_retry_delay_days(status, attempts, http_status))
+        if http_status == 429 and retry_after_seconds is not None:
+            next_retry = max(next_retry, now + timedelta(seconds=retry_after_seconds))
         record.update({
             "status": status,
             "attempts": attempts,
             "lastAttemptAt": started,
-            "nextRetryAt": iso_after(now, days=_retry_delay_days(status, attempts, http_status)),
+            "nextRetryAt": iso_after(next_retry),
             "lastError": recipe.get("lastError", ""),
         })
+        if http_status == 429:
+            record["retryAfterSeconds"] = retry_after_seconds
         if recipe.get("extractionStatus") == "extracted" and not recipe.get("lastError"):
             record["lastSuccessAt"] = started
         state["urls"][recipe.get("url", url)] = record
         if recipe.get("url") != url:
             state["urls"][url] = record
+        if consecutive_429 >= rate_limit_stop_after:
+            health["rateLimitStopped"] = True
+            errors.append(
+                f"Rate limited (HTTP 429) {consecutive_429} times in a row; "
+                "stopping this source for the run and keeping remaining "
+                "candidates queued"
+            )
+            break
 
-    # Pending = unseen candidates not processed this run.  Known retry URLs
+    attempted_set = set(attempted_urls)
+    health["processedThisRun"] = len(attempted_urls)
+    health["unseenProcessed"] = sum(url in set(unseen) for url in attempted_urls)
+    health["retryProcessed"] = len(attempted_urls) - health["unseenProcessed"]
+    health["queuedRemaining"] = max(
+        0,
+        len(unseen) + len(retries) + len(stale_extracted) - len(attempted_urls),
+    )
+    # Pending = unseen candidates not attempted this run, including any
+    # selected batch left untouched by a rate-limit stop.  Known retry URLs
     # are tracked in urls/nextRetryAt rather than pendingUrls.
-    pending = [url for url in unseen if url not in selected_set]
+    pending = [url for url in unseen if url not in attempted_set]
     state["pendingUrls"] = pending[:pending_limit]
     health["pendingStored"] = len(state["pendingUrls"])
 

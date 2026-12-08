@@ -102,8 +102,9 @@
       ],
       "name": "Easy Cheesy Vegetarian",
       "pendingUrlLimit": 10000,
-      "processBudget": 50,
-      "requestDelaySeconds": 0.5,
+      "processBudget": 25,
+      "rateLimitStopAfter": 3,
+      "requestDelaySeconds": 2,
       "siteUrl": "https://www.easycheesyvegetarian.com",
       "sitemapExcludePatterns": [
         "google-news"
@@ -134,6 +135,7 @@
       ],
       "name": "Lazy Cat Kitchen",
       "pendingUrlLimit": 10000,
+      "prioritiseMetadataRetries": true,
       "processBudget": 75,
       "requestDelaySeconds": 0.5,
       "siteUrl": "https://www.lazycatkitchen.com",
@@ -349,8 +351,9 @@
       ],
       "name": "Vegan Richa",
       "pendingUrlLimit": 10000,
-      "processBudget": 75,
-      "requestDelaySeconds": 1,
+      "processBudget": 25,
+      "rateLimitStopAfter": 3,
+      "requestDelaySeconds": 3,
       "siteUrl": "https://www.veganricha.com",
       "sitemapExcludePatterns": [
         "google-news"

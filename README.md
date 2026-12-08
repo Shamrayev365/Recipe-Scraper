@@ -63,15 +63,22 @@ rediscovered on the next run. Budgets and URL patterns live in
 traversal progress and retry times. Unseen candidates are processed first,
 then due metadata/partial retries, then stale extracted recipes. Blocked
 pages back off (7, 14, then up to 30 days) rather than being marked done.
+HTTP 429 responses are not retried inside a fetch; `Retry-After` is honoured
+when it is longer than the normal backoff, and a source stops for the run
+after repeated consecutive 429s (`rateLimitStopAfter`, default 3), keeping
+unattempted candidates queued. Source health records `rateLimited`,
+`rateLimitStopped` and `rateLimitRetryAfterSeconds`.
 Existing recipes from the old full `data/recipes.json` count as known during
 migration, and non-matching metadata records are pruned.
 
 Starting sources are BBC Good Food, Serious Eats, Allrecipes, The Cozy Cook
 and Connoisseurus Veg (retained from the earlier version of the app).
-Vegetarian/vegan expansion sources added after audit are Vegan Richa,
-School Night Vegan and Lazy Cat Kitchen (75 candidates/run each), plus
-Rainbow Plant Life, Minimalist Baker, Madeleine Olivia and Easy Cheesy
-Vegetarian (50 each).
+Vegetarian/vegan expansion sources added after audit are School Night Vegan
+and Lazy Cat Kitchen (75 candidates/run each; Lazy Cat prioritises due
+metadata retries after its DOM-card extractor fix), Rainbow Plant Life,
+Minimalist Baker and Madeleine Olivia (50 each), plus Vegan Richa and Easy
+Cheesy Vegetarian (25 each with longer request delays after HTTP 429 rate
+limiting in the first live run).
 
 ## GitHub setup
 
@@ -196,7 +203,10 @@ Extraction is attempted in this order:
 2. schema.org `Recipe` JSON-LD, including `@graph`, arrays and `mainEntity`.
 3. Embedded JSON such as `__NEXT_DATA__`, searched recursively for recipe data.
 4. Microdata, WP Recipe Maker/Tasty Recipes markup and BBC recipe DOM classes.
-5. Metadata-only fallback with a link to the original recipe.
+5. A guarded visible recipe-card fallback: exact Ingredients and
+   Method/Instructions headings, list items, and nearby yield/prep/cooking
+   context (for Lazy Cat Kitchen-style cards without extractable schema).
+6. Metadata-only fallback with a link to the original recipe.
 
 No indexer can guarantee access to a site that blocks automated requests,
 requires JavaScript or a login, or changes its markup. CleanRecipe records
