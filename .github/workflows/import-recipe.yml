@@ -1,0 +1,47 @@
+name: Import approved captured recipe
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  import-recipe:
+    if: github.event.label.name == 'import-recipe-approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Import captured recipe from issue
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python scripts/import_recipe_from_issue.py
+
+      - name: Commit imported recipes
+        run: |
+          git add data/imported-recipes.json
+          if git diff --cached --quiet; then
+            echo "Imported recipes unchanged."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Import browser-captured recipe [skip ci]"
+            git push
+          fi
+
+      - name: Comment on issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Captured recipe imported. It will appear in the catalogue after the next scheduled index, or run **Index recipes and deploy** manually from Actions."
+          gh issue close "$ISSUE_NUMBER" --reason completed
