@@ -88,6 +88,200 @@
     {
       "enabled": true,
       "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$",
+        "^/simple-vegetarian-recipes(?:/|$)"
+      ],
+      "feedUrls": [
+        "https://www.easycheesyvegetarian.com/feed/atom/"
+      ],
+      "id": "easy-cheesy-vegetarian",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Easy Cheesy Vegetarian",
+      "pendingUrlLimit": 10000,
+      "processBudget": 50,
+      "requestDelaySeconds": 0.5,
+      "siteUrl": "https://www.easycheesyvegetarian.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://www.easycheesyvegetarian.com/sitemap_index.xml"
+      ]
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$",
+        "^/print-version(?:/|$)"
+      ],
+      "feedUrls": [
+        "https://www.lazycatkitchen.com/feed/"
+      ],
+      "id": "lazy-cat-kitchen",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Lazy Cat Kitchen",
+      "pendingUrlLimit": 10000,
+      "processBudget": 75,
+      "requestDelaySeconds": 0.5,
+      "siteUrl": "https://www.lazycatkitchen.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://www.lazycatkitchen.com/sitemap_index.xml"
+      ]
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$",
+        "^/(?:fashion|lifestyle|sustainability|ebook|ebooks)(?:/|$)"
+      ],
+      "feedUrls": [
+        "https://madeleineolivia.co.uk/category/food/feed/"
+      ],
+      "id": "madeleine-olivia",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Madeleine Olivia",
+      "pendingUrlLimit": 10000,
+      "processBudget": 50,
+      "requestDelaySeconds": 0.5,
+      "siteUrl": "https://madeleineolivia.co.uk",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://madeleineolivia.co.uk/sitemap_index.xml"
+      ]
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$",
+        "^/(?:shop|product|ecourse|university)(?:/|$)"
+      ],
+      "feedUrls": [
+        "https://minimalistbaker.com/feed/"
+      ],
+      "id": "minimalist-baker",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Minimalist Baker",
+      "pendingUrlLimit": 10000,
+      "processBudget": 50,
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://minimalistbaker.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://minimalistbaker.com/sitemap_index.xml"
+      ]
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$",
+        "^/(?:gift-guide|cookbook|pantry-essentials)(?:/|$)"
+      ],
+      "feedUrls": [
+        "https://rainbowplantlife.com/feed/"
+      ],
+      "id": "rainbow-plant-life",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Rainbow Plant Life",
+      "pendingUrlLimit": 10000,
+      "processBudget": 50,
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://rainbowplantlife.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://rainbowplantlife.com/sitemap_index.xml"
+      ]
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$",
+        "^/home/(?:tag|category|author)/",
+        "^/(?:all-recipes|posts|wprm_print)/",
+        "^/home/\\d+-"
+      ],
+      "feedUrls": [
+        "https://schoolnightvegan.com/feed/"
+      ],
+      "id": "school-night-vegan",
+      "includePathPatterns": [
+        "^/home/[^/]+$"
+      ],
+      "name": "School Night Vegan",
+      "pendingUrlLimit": 10000,
+      "processBudget": 75,
+      "requestDelaySeconds": 0.5,
+      "siteUrl": "https://schoolnightvegan.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://schoolnightvegan.com/sitemap_index.xml"
+      ]
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
         "^/(?:about|articles|collections|equipment|features|guides|how-to|news|recipes/collection|roundups|techniques)(?:/|$)",
         "^/[^/]+-recipes(?:-|$)"
       ],
@@ -137,6 +331,38 @@
       "sitemapFileLimit": 100,
       "sitemapUrlLimit": 5000,
       "sitemapUrls": []
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$",
+        "^/(?:blog|mybooks|subscribe|web-stories)(?:/|$)"
+      ],
+      "feedUrls": [
+        "https://www.veganricha.com/feed/"
+      ],
+      "id": "vegan-richa",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Vegan Richa",
+      "pendingUrlLimit": 10000,
+      "processBudget": 75,
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://www.veganricha.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://www.veganricha.com/sitemap_index.xml"
+      ]
     }
   ]
 }

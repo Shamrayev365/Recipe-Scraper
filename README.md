@@ -68,6 +68,10 @@ migration, and non-matching metadata records are pruned.
 
 Starting sources are BBC Good Food, Serious Eats, Allrecipes, The Cozy Cook
 and Connoisseurus Veg (retained from the earlier version of the app).
+Vegetarian/vegan expansion sources added after audit are Vegan Richa,
+School Night Vegan and Lazy Cat Kitchen (75 candidates/run each), plus
+Rainbow Plant Life, Minimalist Baker, Madeleine Olivia and Easy Cheesy
+Vegetarian (50 each).
 
 ## GitHub setup
 
