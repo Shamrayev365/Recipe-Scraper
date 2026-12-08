@@ -48,8 +48,16 @@ when saved state already lists seen sitemap files, so a 304 or migrated
 state cannot strand historical backfill. Source health records sitemap
 files fetched/queued/filtered and sitemap URLs discovered.
 The Cozy Cook and Connoisseurus Veg process up to 150 each; Allrecipes and
-Serious Eats, which currently block GitHub Actions with HTTP 403, process up
-to 25 retries each. Budgets and URL patterns live in `data/sources.json`.
+Serious Eats, which currently block GitHub Actions with HTTP 403 (their child
+sitemaps also present human checks), process up to 25 retries each. Both are
+configured with their main `sitemap.xml` and only traverse generic
+`sitemap_{n}.xml` children, excluding Google News sitemaps, so discovery
+works immediately if automated access ever opens up. Stored pending backfill
+URLs are capped per source (`pendingUrlLimit`, default 10,000; BBC 20,000)
+so a suddenly accessible huge sitemap cannot bloat index state; source
+health still reports the honest queued total, and unstored candidates are
+rediscovered on the next run. Budgets and URL patterns live in
+`data/sources.json`.
 
 `data/index-state.json` records processed URLs, pending unseen URLs, sitemap
 traversal progress and retry times. Unseen candidates are processed first,
@@ -71,9 +79,10 @@ After this code reaches `main`, check these repository settings once:
    **Read and write permissions**. The indexer needs this to commit updated
    recipe data; the source-approval workflow needs it to commit
    `data/sources.json` and comment on the issue.
-3. Optionally create the labels `add-source` and `add-source-approved`.
-   The issue form and app submission link use `add-source`; only a repository
-   collaborator should apply `add-source-approved`.
+3. Optionally create the labels `add-source`, `add-source-approved`,
+   `import-recipe` and `import-recipe-approved`. The app submission links use
+   `add-source` / `import-recipe`; only a repository collaborator should
+   apply the `-approved` labels.
 4. Run **Actions → Index recipes and deploy → Run workflow** for the first
    index. It also runs daily at 05:17 UTC.
 
@@ -101,6 +110,46 @@ RSS/Atom feed advertised by the homepage and sitemaps advertised in
 `robots.txt`. Sources may also configure `sitemapUrls` plus
 `sitemapIncludePatterns`/`sitemapExcludePatterns` to traverse only
 recipe child sitemaps.
+
+## Capturing blocked recipes (Allrecipes and Serious Eats)
+
+Allrecipes and Serious Eats block automated access from GitHub Actions
+(HTTP 403, and human checks on their child sitemaps), so the indexer can
+only record metadata for them. CleanRecipe does not try to evade that: no
+proxies, user-agent spoofing or CAPTCHA bypass. Instead, capture recipes in
+your own browser, where you can already read them:
+
+1. In the app, open **Sources → Capture blocked recipes** and drag the
+   **Capture recipe for CleanRecipe** bookmarklet to your bookmarks bar
+   (desktop browsers). The bookmarklet code is also shown copyable if you
+   prefer to create the bookmark manually.
+2. Open an Allrecipes or Serious Eats recipe page and click the bookmark.
+   It extracts the page's schema.org `Recipe` JSON-LD (ingredients, method,
+   photo, yield, times, categories), downloads a
+   `cleanrecipe-<title>.json` file and copies the same JSON to the clipboard
+   where the browser allows. It makes no external requests.
+3. Back in CleanRecipe, import the JSON file or paste the copied JSON.
+   The recipe is validated/sanitised, stored in that browser's local
+   storage, merged into search and the recipe view (deduplicated by
+   canonical URL, preferring the fuller record), and can be exported,
+   deleted or cleared from the same panel.
+
+On Android this is clunkier: Chrome has no bookmarks bar, and running a
+bookmarklet generally means typing its name in the address bar and tapping
+the bookmark suggestion. The reliable route is to capture on desktop, move
+the JSON file to the phone (or paste the JSON), and import it there.
+
+To make a captured recipe permanent for everyone, use **Submit for
+permanent import** beside it. That opens a prefilled GitHub issue containing
+the recipe JSON (label `import-recipe`); if the recipe is too large for a
+prefilled link, the JSON is copied instead for pasting into the issue inside
+a fenced `json` block. A repository collaborator approves by applying
+`import-recipe-approved`. The import workflow strictly validates the
+payload and merges it into `data/imported-recipes.json` (created on first
+use; there is deliberately no empty seed file). The indexer merges imported
+recipes into the catalogue, search index, shards and source health on its
+next run, preserves them against later blocked/metadata fetches, and does
+not refetch them from the blocked source.
 
 ## Local development
 
@@ -166,7 +215,11 @@ them as a finding aid rather than an allergen guarantee.
 - `data/recipe-shards/shard-*.json` — full recipe bodies, 250 per shard.
 - `data/index-state.json` — backfill cursor, pending URLs and retry state.
 - `data/fetch-state.json` — ETag/Last-Modified state for conditional requests.
+- `data/imported-recipes.json` — browser-captured recipes for blocked
+  sources, created by the approved import workflow (absent until first use).
 - `scripts/indexer.py` — scheduled indexer/extractor.
 - `scripts/add_source_from_issue.py` — approved-source automation.
-- `.github/workflows/` — indexing, Pages deployment and source approval.
+- `scripts/import_recipe_from_issue.py` — approved captured-recipe import.
+- `.github/workflows/` — indexing, Pages deployment, source approval and
+  captured-recipe import.
 - `index.js` — retained legacy note; the former Cloudflare open proxy is gone.

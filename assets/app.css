@@ -31,7 +31,7 @@ button, .file-button {
 button:hover, .file-button:hover { background: var(--accent-dark); }
 button.secondary { background: #e8e2d4; color: var(--ink); }
 button[aria-pressed="true"] { background: var(--accent-dark); outline: 3px solid #b7d8c4; }
-input, select {
+input, select, textarea {
   background: white;
   border: 1px solid #b9b2a2;
   border-radius: 0.5rem;
@@ -115,3 +115,11 @@ nav a { color: white; font-weight: 650; }
   .recipe-columns { grid-template-columns: 16rem 1fr; }
   a { color: black; text-decoration: none; }
 }
+
+textarea { font: 0.85rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+.bookmarklet-link {
+  background: var(--accent); border-radius: 0.55rem; color: white;
+  display: inline-block; font-weight: 650; padding: 0.35rem 0.7rem; text-decoration: none;
+}
+.bookmarklet-link:hover { background: var(--accent-dark); }
+button:disabled { cursor: not-allowed; opacity: 0.55; }

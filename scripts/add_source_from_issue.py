@@ -84,6 +84,7 @@ def add_source(sources_path: Path, fields: dict[str, str]) -> tuple[bool, dict]:
         "processBudget": 150,
         "sitemapUrlLimit": 5000,
         "sitemapFileLimit": 100,
+        "pendingUrlLimit": 10000,
     }
     sources.append(source)
     sources.sort(key=lambda item: item.get("name", "").lower())

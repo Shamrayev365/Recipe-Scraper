@@ -137,16 +137,400 @@ function mergeRecipeBody(record, body) {
   return { ...record, ...body, shard: record.shard || body.shard };
 }
 
+// --- Browser capture / import for blocked sources -----------------------
+// Allrecipes and Serious Eats block the indexer, so recipes are captured in
+// the user's own browser with a bookmarklet and imported as JSON.  Imported
+// payloads are untrusted: validate strictly, whitelist fields, derive the
+// source from the URL host, and cap every length and count (mirrors the
+// Python validation in scripts/indexer.py).
+
+const MAX_IMPORTED_RECIPES = 50;
+const MAX_LOCAL_RECIPES = 200;
+const KNOWN_SOURCE_HOSTS = {
+  "allrecipes.com": ["allrecipes", "Allrecipes"],
+  "seriouseats.com": ["serious-eats", "Serious Eats"],
+  "bbcgoodfood.com": ["bbc-good-food", "BBC Good Food"],
+  "thecozycook.com": ["the-cozy-cook", "The Cozy Cook"],
+  "connoisseurusveg.com": ["connoisseurus-veg", "Connoisseurus Veg"]
+};
+
+function cleanImportedText(value, limit) {
+  if (value === null || value === undefined) return "";
+  if (Array.isArray(value)) value = value.join(" ");
+  if (typeof value === "object") value = value.name || value.text || value.url || "";
+  return String(value).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, limit).trim();
+}
+
+function canonicaliseImportedUrl(value) {
+  if (!isHttpsUrl(value)) return "";
+  const url = new URL(value);
+  url.hash = "";
+  url.hostname = url.hostname.toLowerCase();
+  for (const key of [...url.searchParams.keys()]) {
+    if (key.toLowerCase().startsWith("utm_") ||
+        ["fbclid", "gclid", "mc_cid", "mc_eid", "ref", "source"].includes(key.toLowerCase())) {
+      url.searchParams.delete(key);
+    }
+  }
+  url.pathname = url.pathname.replace(/\/{2,}/g, "/");
+  if (url.pathname !== "/") url.pathname = url.pathname.replace(/\/+$/, "");
+  return url.toString().replace(/\/$/, url.pathname === "/" ? "/" : "");
+}
+
+function sourceForHostname(hostname) {
+  const host = String(hostname || "").toLowerCase().replace(/^www\./, "");
+  if (KNOWN_SOURCE_HOSTS[host]) {
+    const [id, name] = KNOWN_SOURCE_HOSTS[host];
+    return { id, name };
+  }
+  const label = host.split(".")[0] || "imported";
+  return { id: slugify(label), name: label.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()) };
+}
+
+function localRecipeId(url) {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < url.length; index += 1) {
+    hash ^= url.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return `local-${hash.toString(16).padStart(8, "0")}`;
+}
+
+function classifyDietaryJs(ingredients, explicitDiet = []) {
+  const labels = explicitDiet.join(" ").toLowerCase();
+  const text = ingredients.join("\n").toLowerCase();
+  const result = { vegetarian: null, vegan: null, eggFree: null, glutenFree: null };
+  if (labels.includes("vegan")) Object.assign(result, { vegetarian: true, vegan: true, eggFree: true });
+  else if (labels.includes("vegetarian")) result.vegetarian = true;
+  if (labels.includes("gluten") && labels.includes("free")) result.glutenFree = true;
+  if (!ingredients.length) return result;
+  const contains = words => words.some(word =>
+    new RegExp(`(?<![a-z])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z])`).test(text));
+  const hasMeat = contains(["beef", "pork", "chicken", "turkey", "lamb", "bacon", "ham",
+    "sausage", "salami", "pepperoni", "anchovy", "anchovies", "tuna", "salmon", "cod",
+    "haddock", "prawn", "shrimp", "crab", "lobster", "mussel", "oyster", "fish sauce",
+    "worcestershire sauce", "gelatine", "gelatin", "lard", "duck", "venison", "mince", "meatball"]);
+  const hasEgg = contains(["egg", "eggs", "mayonnaise", "mayo", "meringue"]);
+  const hasDairy = contains(["milk", "butter", "cheese", "cream", "yoghurt", "yogurt",
+    "ghee", "parmesan", "mozzarella", "cheddar", "feta", "halloumi", "whey"]);
+  const hasHoney = contains(["honey"]);
+  const hasGluten = contains(["wheat flour", "plain flour", "self-raising flour",
+    "bread flour", "pasta", "spaghetti", "noodles", "bread", "breadcrumbs", "panko",
+    "barley", "rye", "couscous", "bulgur", "soy sauce", "seitan"]);
+  if (result.vegetarian === null) result.vegetarian = !hasMeat;
+  if (result.vegan === null) result.vegan = !(hasMeat || hasEgg || hasDairy || hasHoney);
+  if (result.eggFree === null) result.eggFree = !hasEgg;
+  if (result.glutenFree === null) result.glutenFree = !hasGluten;
+  return result;
+}
+
+function cappedStringList(value, maxItems, maxLength, field) {
+  if (value === null || value === undefined) return [];
+  const items = typeof value === "string" ? [value] : value;
+  if (!Array.isArray(items)) throw new Error(`${field} must be a list of strings.`);
+  if (items.length > maxItems) throw new Error(`${field} has more than ${maxItems} items.`);
+  return items.map(item => {
+    if (!["string", "number"].includes(typeof item)) {
+      throw new Error(`${field} must contain only strings.`);
+    }
+    return cleanImportedText(item, maxLength);
+  }).filter(Boolean);
+}
+
+function cappedMinutes(value, field) {
+  if (value === null || value === undefined || value === "") return null;
+  const minutes = Math.round(Number(value));
+  if (!Number.isFinite(minutes) || minutes < 0 || minutes > 7 * 24 * 60) {
+    throw new Error(`${field} must be a number of minutes.`);
+  }
+  return minutes || null;
+}
+
+function sanitiseImportedRecipe(raw, capturedAt = "") {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error("Each imported recipe must be an object.");
+  }
+  const title = cleanImportedText(raw.title || raw.name, 300);
+  if (!title) throw new Error("Imported recipe is missing a title.");
+  const url = canonicaliseImportedUrl(raw.url || "");
+  if (!url) throw new Error("Imported recipe URL must be a valid HTTPS URL.");
+  const ingredients = cappedStringList(raw.ingredients, 200, 500, "ingredients");
+  const method = cappedStringList(raw.method, 200, 2000, "method");
+  const categories = [...new Set(cappedStringList(raw.categories, 30, 80, "categories"))];
+  const explicitDiet = cappedStringList(raw.explicitDiet || raw.suitableForDiet, 10, 120, "explicitDiet");
+  const source = sourceForHostname(new URL(url).hostname);
+  const captured = cleanImportedText(raw.capturedAt || capturedAt, 40);
+  return {
+    id: localRecipeId(url),
+    title,
+    description: cleanImportedText(raw.description, 2000),
+    url,
+    image: canonicaliseImportedUrl(raw.image || ""),
+    author: cleanImportedText(raw.author, 200),
+    sourceId: source.id,
+    sourceName: source.name,
+    publishedAt: cleanImportedText(raw.publishedAt, 40),
+    categories,
+    yield: cleanImportedText(raw.yield, 100),
+    prepMinutes: cappedMinutes(raw.prepMinutes, "prepMinutes"),
+    cookMinutes: cappedMinutes(raw.cookMinutes, "cookMinutes"),
+    totalMinutes: cappedMinutes(raw.totalMinutes, "totalMinutes"),
+    ingredients,
+    method,
+    dietary: classifyDietaryJs(ingredients, explicitDiet),
+    extractionStatus: ingredients.length && method.length ? "extracted"
+      : ingredients.length || method.length ? "partial" : "metadata",
+    extractionMethod: "browser-capture",
+    browserImported: true,
+    capturedAt: captured,
+    lastCheckedAt: captured
+  };
+}
+
+function recipeRichness(recipe) {
+  const status = recipe.extractionStatus === "extracted" ? 2
+    : recipe.extractionStatus === "partial" ? 1 : 0;
+  return [status, (recipe.ingredients || []).length, (recipe.method || []).length];
+}
+
+function isRicher(candidate, current) {
+  const a = recipeRichness(candidate);
+  const b = recipeRichness(current);
+  return a[0] > b[0] || (a[0] === b[0] && (a[1] > b[1] || (a[1] === b[1] && a[2] > b[2])));
+}
+
+function validateImportPayload(payload) {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    throw new Error("Import payload must be a JSON object.");
+  }
+  if (payload.schemaVersion !== 1) throw new Error("Import payload schemaVersion must be 1.");
+  if (!Array.isArray(payload.recipes) || !payload.recipes.length) {
+    throw new Error("Import payload must contain a non-empty recipes list.");
+  }
+  if (payload.recipes.length > MAX_IMPORTED_RECIPES) {
+    throw new Error(`Import payload has more than ${MAX_IMPORTED_RECIPES} recipes.`);
+  }
+  const byUrl = new Map();
+  for (const item of payload.recipes) {
+    const recipe = sanitiseImportedRecipe(item, payload.capturedAt || "");
+    const current = byUrl.get(recipe.url);
+    if (!current || !isRicher(current, recipe)) byUrl.set(recipe.url, recipe);
+  }
+  return [...byUrl.values()];
+}
+
+function mergeImportedRecipes(catalogue, imported) {
+  const merged = [...catalogue];
+  const indexByUrl = new Map();
+  merged.forEach((recipe, index) => {
+    const url = canonicaliseImportedUrl(recipe.url || "");
+    if (url && !indexByUrl.has(url)) indexByUrl.set(url, index);
+  });
+  for (const recipe of imported) {
+    const index = indexByUrl.get(recipe.url);
+    if (index === undefined) {
+      indexByUrl.set(recipe.url, merged.length);
+      merged.push(recipe);
+    } else if (isRicher(recipe, merged[index])) {
+      // Keep the catalogue id/shard so existing links keep working.
+      merged[index] = { ...recipe, id: merged[index].id, shard: merged[index].shard };
+    }
+  }
+  return merged;
+}
+
+// Self-contained bookmarklet: runs on a recipe page the user has opened,
+// extracts schema.org Recipe JSON-LD, and downloads + copies a CleanRecipe
+// JSON payload.  It makes no external requests.  Keep it free of references
+// to anything outside this function so its source can be used as a
+// javascript: bookmark.
+function bookmarkletMain(doc, win) {
+  doc = doc || document;
+  win = win || window;
+  function clean(value, limit) {
+    if (value === null || value === undefined) return "";
+    if (Array.isArray(value)) value = value.join(" ");
+    if (typeof value === "object") value = value.name || value.text || value.url || "";
+    return String(value)
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#0?39;|&apos;/gi, "'")
+      .replace(/\s+/g, " ").trim().slice(0, limit || 2000).trim();
+  }
+  function textList(value, limit) {
+    if (value === null || value === undefined) return [];
+    if (typeof value === "string") {
+      return value.split(/\r?\n/).map(part => clean(part, limit)).filter(Boolean);
+    }
+    if (Array.isArray(value)) {
+      var output = [];
+      value.forEach(function (item) {
+        if (item && typeof item === "object" && item.itemListElement !== undefined) {
+          var section = clean(item.name, 120);
+          textList(item.itemListElement, limit).forEach(function (step) {
+            output.push(section ? section + ": " + step : step);
+          });
+        } else {
+          output = output.concat(textList(item, limit));
+        }
+      });
+      return output;
+    }
+    if (typeof value === "object") {
+      if (value.itemListElement !== undefined) return textList(value.itemListElement, limit);
+      var text = clean(value.text || value.name, limit);
+      return text ? [text] : [];
+    }
+    var single = clean(value, limit);
+    return single ? [single] : [];
+  }
+  function imageUrl(value) {
+    if (Array.isArray(value)) {
+      for (var i = 0; i < value.length; i += 1) {
+        var found = imageUrl(value[i]);
+        if (found) return found;
+      }
+      return "";
+    }
+    if (value && typeof value === "object") value = value.url || value.contentUrl || "";
+    return clean(value, 2000);
+  }
+  function minutes(value) {
+    if (value === null || value === undefined || value === "") return null;
+    if (typeof value === "number") return Math.round(value) || null;
+    var text = clean(value, 60);
+    var iso = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i.exec(text);
+    if (iso && (iso[1] || iso[2] || iso[3] || iso[4])) {
+      return Number(iso[1] || 0) * 1440 + Number(iso[2] || 0) * 60 +
+        Number(iso[3] || 0) + Math.round(Number(iso[4] || 0) / 60) || null;
+    }
+    var total = 0, found = false, match;
+    var pattern = /(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m)\b/gi;
+    while ((match = pattern.exec(text)) !== null) {
+      found = true;
+      total += Number(match[1]) * (/^h/i.test(match[2]) ? 60 : 1);
+    }
+    return found ? Math.round(total) || null : null;
+  }
+  function metaContent(selector) {
+    var node = doc.querySelector ? doc.querySelector(selector) : null;
+    return node ? clean(node.getAttribute ? node.getAttribute("content") : node.content, 2000) : "";
+  }
+  var candidates = [];
+  function visit(node) {
+    if (Array.isArray(node)) { node.forEach(visit); return; }
+    if (!node || typeof node !== "object") return;
+    var types = Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]];
+    var isRecipe = types.some(function (type) {
+      return clean(type, 120).replace(/\/$/, "").split("/").pop().toLowerCase() === "recipe";
+    });
+    if (isRecipe) candidates.push(node);
+    ["@graph", "mainEntity", "itemListElement", "item", "about"].forEach(function (key) {
+      if (node[key] !== undefined) visit(node[key]);
+    });
+  }
+  var scripts = doc.querySelectorAll
+    ? doc.querySelectorAll('script[type="application/ld+json"]') : [];
+  Array.prototype.forEach.call(scripts, function (script) {
+    var text = String(script.textContent || "").trim();
+    [text, text.replace(/,\s*([}\]])/g, "$1")].some(function (attempt) {
+      try { visit(JSON.parse(attempt)); return true; } catch (error) { return false; }
+    });
+  });
+  candidates.sort(function (a, b) {
+    function score(node) {
+      return textList(node.recipeIngredient || node.ingredients, 500).length * 2 +
+        textList(node.recipeInstructions, 2000).length;
+    }
+    return score(b) - score(a);
+  });
+  var data = candidates[0] || {};
+  var canonicalNode = doc.querySelector ? doc.querySelector('link[rel="canonical"]') : null;
+  var pageUrl = (canonicalNode && canonicalNode.href) ||
+    (doc.location && doc.location.href) || (win.location && win.location.href) || "";
+  var dataUrl = clean(typeof data.url === "string" ? data.url :
+    (data.mainEntityOfPage && (data.mainEntityOfPage["@id"] || data.mainEntityOfPage.url)) || "", 2000);
+  var categories = [];
+  ["recipeCategory", "recipeCuisine", "keywords"].forEach(function (key) {
+    textList(data[key], 300).forEach(function (item) {
+      item.split(/\s*,\s*/).forEach(function (part) {
+        part = clean(part, 80);
+        if (part && categories.indexOf(part) === -1) categories.push(part);
+      });
+    });
+  });
+  var recipe = {
+    title: clean(data.name, 300) || clean(doc.title, 300) ||
+      metaContent('meta[property="og:title"]'),
+    description: clean(data.description, 2000) ||
+      metaContent('meta[property="og:description"]') ||
+      metaContent('meta[name="description"]'),
+    url: dataUrl || pageUrl,
+    image: imageUrl(data.image) || metaContent('meta[property="og:image"]'),
+    author: clean(data.author, 200),
+    publishedAt: clean(data.datePublished, 40),
+    categories: categories.slice(0, 30),
+    yield: clean(Array.isArray(data.recipeYield) ? data.recipeYield[0] : data.recipeYield, 100),
+    prepMinutes: minutes(data.prepTime),
+    cookMinutes: minutes(data.cookTime),
+    totalMinutes: minutes(data.totalTime),
+    ingredients: textList(data.recipeIngredient || data.ingredients, 500).slice(0, 200),
+    method: textList(data.recipeInstructions, 2000).slice(0, 200),
+    explicitDiet: textList(data.suitableForDiet, 120).map(function (item) {
+      return item.replace(/\/$/, "").split("/").pop();
+    }).slice(0, 10)
+  };
+  var payload = {
+    schemaVersion: 1,
+    capturedAt: new Date().toISOString(),
+    recipes: [recipe]
+  };
+  var json = JSON.stringify(payload, null, 2);
+  try {
+    if (win.navigator && win.navigator.clipboard && win.navigator.clipboard.writeText) {
+      win.navigator.clipboard.writeText(json);
+    }
+  } catch (error) { /* clipboard is best-effort; the download still happens */ }
+  try {
+    if (win.Blob && win.URL && win.URL.createObjectURL &&
+        doc.createElement && doc.body && doc.body.appendChild) {
+      var blob = new win.Blob([json], { type: "application/json" });
+      var link = doc.createElement("a");
+      link.href = win.URL.createObjectURL(blob);
+      link.download = "cleanrecipe-" +
+        (recipe.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "recipe") +
+        ".json";
+      doc.body.appendChild(link);
+      link.click();
+      link.remove();
+      win.URL.revokeObjectURL(link.href);
+    }
+  } catch (error) { /* download is best-effort; clipboard copy may have worked */ }
+  if (win.alert) {
+    win.alert("CleanRecipe captured: " + (recipe.title || "recipe") +
+      "\nDownloaded as JSON and copied to the clipboard where allowed." +
+      "\nImport it in CleanRecipe under Sources > Capture blocked recipes.");
+  }
+  return payload;
+}
+
+const BOOKMARKLET_CODE = `javascript:(${bookmarkletMain.toString()})();`;
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     convertIngredient, convertMethodTemperature, isHttpsUrl, parseQuantity,
-    slugify, normaliseDataPayload, mergeRecipeBody
+    slugify, normaliseDataPayload, mergeRecipeBody,
+    cleanImportedText, canonicaliseImportedUrl, sourceForHostname,
+    sanitiseImportedRecipe, validateImportPayload, mergeImportedRecipes,
+    recipeRichness, classifyDietaryJs, bookmarkletMain, BOOKMARKLET_CODE
   };
 }
 
 if (typeof document !== "undefined") {
   const state = {
     recipes: [],
+    catalogueRecipes: [],
+    localRecipes: loadLocalRecipes(),
     permanentSources: [],
     localSources: loadLocalSources(),
     health: [],
@@ -174,6 +558,48 @@ if (typeof document !== "undefined") {
 
   function saveLocalSources() {
     localStorage.setItem("cleanrecipe.localSources", JSON.stringify(state.localSources));
+  }
+
+  function loadLocalRecipes() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem("cleanrecipe.localRecipes") || "[]");
+      if (!Array.isArray(parsed)) return [];
+      const recipes = [];
+      for (const item of parsed.slice(0, MAX_LOCAL_RECIPES)) {
+        try { recipes.push(sanitiseImportedRecipe(item)); } catch (_error) { /* skip invalid */ }
+      }
+      return recipes;
+    } catch (_error) {
+      return [];
+    }
+  }
+
+  function saveLocalRecipes() {
+    try {
+      localStorage.setItem("cleanrecipe.localRecipes", JSON.stringify(state.localRecipes));
+      return true;
+    } catch (_error) {
+      return false;
+    }
+  }
+
+  function refreshRecipes() {
+    state.recipes = mergeImportedRecipes(state.catalogueRecipes, state.localRecipes);
+  }
+
+  function exportableRecipe(recipe) {
+    return {
+      title: recipe.title, description: recipe.description, url: recipe.url,
+      image: recipe.image, author: recipe.author, publishedAt: recipe.publishedAt,
+      categories: recipe.categories, yield: recipe.yield,
+      prepMinutes: recipe.prepMinutes, cookMinutes: recipe.cookMinutes,
+      totalMinutes: recipe.totalMinutes, ingredients: recipe.ingredients,
+      method: recipe.method, capturedAt: recipe.capturedAt
+    };
+  }
+
+  function capturedPayload(recipes) {
+    return { schemaVersion: 1, recipes: recipes.map(exportableRecipe) };
   }
 
   function element(tag, className, text) {
@@ -212,7 +638,8 @@ if (typeof document !== "undefined") {
       legacyPayload = await fetchJson("data/recipes.json");
     }
     const payload = normaliseDataPayload(searchPayload, legacyPayload);
-    state.recipes = payload.recipes;
+    state.catalogueRecipes = payload.recipes;
+    refreshRecipes();
     state.health = payload.sourceHealth;
     state.permanentSources = Array.isArray(sourcesPayload.sources) ? sourcesPayload.sources : [];
     if (payload.generatedAt) {
@@ -244,8 +671,16 @@ if (typeof document !== "undefined") {
     const select = document.getElementById("source-filter");
     const selected = select.value;
     select.replaceChildren(new Option("All sources", ""));
+    const listed = new Set();
     for (const source of allSources()) {
+      listed.add(source.id);
       select.append(new Option(source.permanent ? source.name : `${source.name} (local only)`, source.id));
+    }
+    for (const recipe of state.localRecipes) {
+      if (!listed.has(recipe.sourceId)) {
+        listed.add(recipe.sourceId);
+        select.append(new Option(`${recipe.sourceName} (captured)`, recipe.sourceId));
+      }
     }
     select.value = selected;
   }
@@ -472,6 +907,113 @@ if (typeof document !== "undefined") {
       if (record.lastError) row.append(element("p", "hint", `Latest issue: ${record.lastError}`));
       health.append(row);
     }
+    renderCapturedRecipes();
+  }
+
+  function githubRecipeIssueUrl(recipe) {
+    const body = [
+      "Please import this browser-captured CleanRecipe recipe permanently.",
+      "",
+      "```json",
+      JSON.stringify(capturedPayload([recipe]), null, 2),
+      "```",
+      "",
+      "A repository collaborator approves this by applying the `import-recipe-approved` label."
+    ].join("\n");
+    const params = new URLSearchParams({
+      title: `Import captured recipe: ${recipe.title}`.slice(0, 200),
+      body,
+      labels: "import-recipe"
+    });
+    return `https://github.com/Shamrayev365/Recipe-Scraper/issues/new?${params}`;
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_error) {
+      return false;
+    }
+  }
+
+  function renderCapturedRecipes() {
+    const list = document.getElementById("captured-list");
+    if (!list) return;
+    list.replaceChildren();
+    document.getElementById("captured-count").textContent = state.localRecipes.length
+      ? `${state.localRecipes.length} captured recipe${state.localRecipes.length === 1 ? "" : "s"} stored in this browser.`
+      : "No captured recipes stored in this browser yet.";
+    document.getElementById("export-captured").disabled = !state.localRecipes.length;
+    document.getElementById("clear-captured").disabled = !state.localRecipes.length;
+    for (const recipe of state.localRecipes) {
+      const row = element("div", "source-row");
+      row.append(element("h3", "", recipe.title));
+      row.append(element("p", "hint",
+        `${recipe.sourceName} · ${statusLabel(recipe)} · ${recipe.url}`));
+      const actions = element("div", "button-row");
+      const open = element("a", "", "Open recipe");
+      const merged = state.recipes.find(item =>
+        canonicaliseImportedUrl(item.url || "") === recipe.url);
+      open.href = `#/recipe/${encodeURIComponent(merged ? merged.id : recipe.id)}`;
+      const submit = element("button", "secondary", "Submit for permanent import");
+      submit.type = "button";
+      submit.addEventListener("click", async () => {
+        const message = document.getElementById("capture-message");
+        const issueUrl = githubRecipeIssueUrl(recipe);
+        if (issueUrl.length <= 7000) {
+          window.open(issueUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+        const copied = await copyText(JSON.stringify(capturedPayload([recipe]), null, 2));
+        const params = new URLSearchParams({
+          title: `Import captured recipe: ${recipe.title}`.slice(0, 200),
+          labels: "import-recipe"
+        });
+        window.open(`https://github.com/Shamrayev365/Recipe-Scraper/issues/new?${params}`,
+          "_blank", "noopener,noreferrer");
+        message.textContent = copied
+          ? "That recipe is too large for a prefilled link, so its JSON was copied. Paste it into the issue inside a ```json fenced block."
+          : "That recipe is too large for a prefilled link. Export captured recipes and paste the JSON into the issue inside a ```json fenced block.";
+      });
+      const remove = element("button", "secondary", "Delete");
+      remove.type = "button";
+      remove.addEventListener("click", () => {
+        state.localRecipes = state.localRecipes.filter(item => item.url !== recipe.url);
+        saveLocalRecipes();
+        refreshRecipes();
+        populateSourceFilter();
+        renderSources();
+      });
+      actions.append(open, submit, remove);
+      row.append(actions);
+      list.append(row);
+    }
+  }
+
+  function importCapturedText(text) {
+    const message = document.getElementById("capture-message");
+    try {
+      const incoming = validateImportPayload(JSON.parse(text));
+      const merged = mergeImportedRecipes(state.localRecipes, incoming);
+      if (merged.length > MAX_LOCAL_RECIPES) {
+        throw new Error(`This browser stores at most ${MAX_LOCAL_RECIPES} captured recipes. Export and clear some first.`);
+      }
+      state.localRecipes = merged;
+      if (!saveLocalRecipes()) {
+        throw new Error("Browser storage is full; export captured recipes before importing more.");
+      }
+      refreshRecipes();
+      populateSourceFilter();
+      renderSources();
+      message.textContent =
+        `Imported ${incoming.length} captured recipe${incoming.length === 1 ? "" : "s"}. ` +
+        "They are searchable now; submit each one to GitHub to make it permanent.";
+      return true;
+    } catch (error) {
+      message.textContent = `Import failed: ${error.message}`;
+      return false;
+    }
   }
 
   function showView(name) {
@@ -600,7 +1142,60 @@ if (typeof document !== "undefined") {
       }
     });
 
+    const bookmarkletLink = document.getElementById("bookmarklet-link");
+    bookmarkletLink.href = BOOKMARKLET_CODE;
+    bookmarkletLink.addEventListener("click", event => {
+      event.preventDefault();
+      document.getElementById("capture-message").textContent =
+        "Drag the bookmarklet to your bookmarks bar, then click it while viewing a recipe page on Allrecipes or Serious Eats.";
+    });
+    const bookmarkletCode = document.getElementById("bookmarklet-code");
+    bookmarkletCode.value = BOOKMARKLET_CODE;
+    document.getElementById("copy-bookmarklet").addEventListener("click", async () => {
+      const message = document.getElementById("capture-message");
+      if (await copyText(BOOKMARKLET_CODE)) {
+        message.textContent = "Bookmarklet code copied. Create a bookmark and paste it as the bookmark URL.";
+      } else {
+        bookmarkletCode.select();
+        message.textContent = "Copy the selected bookmarklet code and paste it as a bookmark URL.";
+      }
+    });
+
+    document.getElementById("import-recipes-file").addEventListener("change", async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        importCapturedText(await file.text());
+      } finally {
+        event.target.value = "";
+      }
+    });
+    document.getElementById("import-recipes-button").addEventListener("click", () => {
+      const paste = document.getElementById("import-recipes-paste");
+      if (importCapturedText(paste.value)) paste.value = "";
+    });
+    document.getElementById("export-captured").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(capturedPayload(state.localRecipes), null, 2)],
+        { type: "application/json" });
+      const link = element("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "cleanrecipe-captured-recipes.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+    document.getElementById("clear-captured").addEventListener("click", () => {
+      if (!window.confirm("Delete all captured recipes stored in this browser?")) return;
+      state.localRecipes = [];
+      saveLocalRecipes();
+      refreshRecipes();
+      populateSourceFilter();
+      renderSources();
+      document.getElementById("capture-message").textContent =
+        "Captured recipes cleared from this browser.";
+    });
+
     window.addEventListener("hashchange", route);
+    renderCapturedRecipes();
   }
 
   initialiseControls();

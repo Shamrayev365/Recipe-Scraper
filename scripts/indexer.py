@@ -977,6 +977,252 @@ def write_json_if_changed(path: Path, payload: Any) -> bool:
     return True
 
 
+# --- Browser-captured (imported) recipes ---------------------------------
+# Allrecipes and Serious Eats block automated access, so the reliable route
+# is capture in the user's own browser (bookmarklet) followed by import.
+# Imported payloads are untrusted input: validate and sanitise strictly,
+# whitelist fields, derive the source from the URL host (never trust a
+# supplied sourceId/sourceName), and cap every length and count.
+
+IMPORT_SCHEMA_VERSION = 1
+MAX_IMPORTED_RECIPES = 50
+MAX_INGREDIENTS = 200
+MAX_METHOD_STEPS = 200
+MAX_CATEGORIES = 30
+KNOWN_SOURCE_HOSTS = {
+    "allrecipes.com": ("allrecipes", "Allrecipes"),
+    "seriouseats.com": ("serious-eats", "Serious Eats"),
+    "bbcgoodfood.com": ("bbc-good-food", "BBC Good Food"),
+    "thecozycook.com": ("the-cozy-cook", "The Cozy Cook"),
+    "connoisseurusveg.com": ("connoisseurus-veg", "Connoisseurus Veg"),
+}
+
+
+def source_for_host(host: str, sources: Iterable[dict[str, Any]] = ()) -> tuple[str, str]:
+    """Map a recipe URL host to (sourceId, sourceName)."""
+    host = (host or "").lower().removeprefix("www.")
+    for source in sources or ():
+        site_host = urllib.parse.urlsplit(str(source.get("siteUrl", ""))).hostname or ""
+        if site_host.lower().removeprefix("www.") == host and source.get("id"):
+            return str(source["id"]), str(source.get("name") or source["id"])
+    if host in KNOWN_SOURCE_HOSTS:
+        return KNOWN_SOURCE_HOSTS[host]
+    label = host.split(".")[0] if host else "imported"
+    return slugify(label), label.replace("-", " ").title() or "Imported"
+
+
+def _capped_text(value: Any, limit: int) -> str:
+    return clean_text(value)[:limit].strip()
+
+
+def _capped_string_list(value: Any, *, max_items: int, max_length: int, field: str) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list):
+        raise ValueError(f"{field} must be a list of strings")
+    if len(value) > max_items:
+        raise ValueError(f"{field} has more than {max_items} items")
+    output = []
+    for item in value:
+        if not isinstance(item, (str, int, float)):
+            raise ValueError(f"{field} must contain only strings")
+        text = _capped_text(item, max_length)
+        if text:
+            output.append(text)
+    return output
+
+
+def _capped_minutes(value: Any, field: str) -> int | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        raise ValueError(f"{field} must be a number of minutes")
+    try:
+        minutes = int(round(float(value)))
+    except (TypeError, ValueError):
+        raise ValueError(f"{field} must be a number of minutes") from None
+    if not 0 <= minutes <= 7 * 24 * 60:
+        raise ValueError(f"{field} is out of range")
+    return minutes or None
+
+
+def sanitise_imported_recipe(
+    raw: Any,
+    sources: Iterable[dict[str, Any]] = (),
+    *,
+    captured_at: str = "",
+) -> dict[str, Any]:
+    """Validate one browser-captured recipe; raise ValueError if unsafe."""
+    if not isinstance(raw, dict):
+        raise ValueError("Each imported recipe must be an object")
+    title = _capped_text(raw.get("title") or raw.get("name"), 300)
+    if not title:
+        raise ValueError("Imported recipe is missing a title")
+    url = canonicalise_url(str(raw.get("url") or ""))  # HTTPS only
+    image = ""
+    if raw.get("image"):
+        try:
+            image = canonicalise_url(str(raw["image"]))
+        except ValueError:
+            image = ""  # drop unsafe/non-HTTPS images rather than reject
+    ingredients = _capped_string_list(
+        raw.get("ingredients"), max_items=MAX_INGREDIENTS, max_length=500,
+        field="ingredients")
+    method = _capped_string_list(
+        raw.get("method"), max_items=MAX_METHOD_STEPS, max_length=2000,
+        field="method")
+    categories: list[str] = []
+    for item in _capped_string_list(
+            raw.get("categories"), max_items=MAX_CATEGORIES, max_length=80,
+            field="categories"):
+        if item not in categories:
+            categories.append(item)
+    explicit_diet = _capped_string_list(
+        raw.get("explicitDiet") or raw.get("suitableForDiet"),
+        max_items=10, max_length=120, field="explicitDiet")
+    host = urllib.parse.urlsplit(url).hostname or ""
+    source_id, source_name = source_for_host(host, sources)
+    captured = parse_date(str(raw.get("capturedAt") or captured_at or ""))
+    status = ("extracted" if ingredients and method
+              else "partial" if ingredients or method else "metadata")
+    return {
+        "id": recipe_id(url),
+        "title": title,
+        "description": _capped_text(raw.get("description"), 2000),
+        "url": url,
+        "image": image,
+        "author": _capped_text(raw.get("author"), 200),
+        "sourceId": source_id,
+        "sourceName": source_name,
+        "publishedAt": parse_date(str(raw.get("publishedAt") or "")),
+        "categories": categories,
+        "yield": _capped_text(raw.get("yield"), 100),
+        "prepMinutes": _capped_minutes(raw.get("prepMinutes"), "prepMinutes"),
+        "cookMinutes": _capped_minutes(raw.get("cookMinutes"), "cookMinutes"),
+        "totalMinutes": _capped_minutes(raw.get("totalMinutes"), "totalMinutes"),
+        "ingredients": ingredients,
+        "method": method,
+        "dietary": classify_dietary(ingredients, explicit_diet),
+        "extractionStatus": status,
+        "extractionMethod": "browser-capture",
+        "browserImported": True,
+        "capturedAt": captured,
+        "lastCheckedAt": captured,
+    }
+
+
+def validate_import_payload(
+    payload: Any,
+    sources: Iterable[dict[str, Any]] = (),
+) -> list[dict[str, Any]]:
+    """Validate a {schemaVersion: 1, recipes: [...]} capture payload."""
+    if not isinstance(payload, dict):
+        raise ValueError("Import payload must be a JSON object")
+    if payload.get("schemaVersion") != IMPORT_SCHEMA_VERSION:
+        raise ValueError("Import payload schemaVersion must be 1")
+    recipes = payload.get("recipes")
+    if not isinstance(recipes, list) or not recipes:
+        raise ValueError("Import payload must contain a non-empty recipes list")
+    if len(recipes) > MAX_IMPORTED_RECIPES:
+        raise ValueError(f"Import payload has more than {MAX_IMPORTED_RECIPES} recipes")
+    captured_at = str(payload.get("capturedAt") or "")
+    sanitised = [
+        sanitise_imported_recipe(item, sources, captured_at=captured_at)
+        for item in recipes
+    ]
+    # Dedupe within the payload by canonical URL, keeping the richer record.
+    by_url: dict[str, dict[str, Any]] = {}
+    for recipe in sanitised:
+        current = by_url.get(recipe["url"])
+        if current is None or richness(recipe) >= richness(current):
+            by_url[recipe["url"]] = recipe
+    return list(by_url.values())
+
+
+def load_imported_recipes(
+    path: Path,
+    sources: Iterable[dict[str, Any]] = (),
+) -> list[dict[str, Any]]:
+    """Load data/imported-recipes.json; absence is normal, not an error."""
+    if not path.exists():
+        return []
+    payload = load_json(path, {})
+    if isinstance(payload, dict) and isinstance(payload.get("recipes"), list) \
+            and not payload["recipes"]:
+        return []
+    return validate_import_payload(payload, sources)
+
+
+def merge_imported_recipes(
+    existing: list[dict[str, Any]],
+    incoming: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Merge imported recipes by canonical URL, preferring richer records."""
+    by_url: dict[str, dict[str, Any]] = {}
+    for recipe in existing + incoming:
+        url = recipe["url"]
+        current = by_url.get(url)
+        if current is None or richness(recipe) >= richness(current):
+            by_url[url] = recipe
+    return sorted(by_url.values(), key=lambda item: item["url"])
+
+
+def apply_imported_health(
+    health_records: list[dict[str, Any]],
+    catalogue: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Recompute per-source counts from the final catalogue.
+
+    This makes browser-imported recipes count towards source health even
+    when their source is not a configured indexer source, and adds a health
+    record for imported-only sources.
+    """
+    by_source: dict[str, list[dict[str, Any]]] = {}
+    for recipe in catalogue:
+        by_source.setdefault(str(recipe.get("sourceId", "")), []).append(recipe)
+    known = set()
+    for record in health_records:
+        source_id = str(record.get("sourceId", ""))
+        known.add(source_id)
+        recipes = by_source.get(source_id, [])
+        record["extracted"] = sum(r.get("extractionStatus") == "extracted" for r in recipes)
+        record["partial"] = sum(r.get("extractionStatus") == "partial" for r in recipes)
+        record["metadataOnly"] = sum(r.get("extractionStatus") == "metadata" for r in recipes)
+        record["browserImported"] = sum(bool(r.get("browserImported")) for r in recipes)
+    for source_id, recipes in sorted(by_source.items()):
+        if source_id in known or not any(r.get("browserImported") for r in recipes):
+            continue
+        health_records.append({
+            "sourceId": source_id,
+            "sourceName": recipes[0].get("sourceName") or source_id,
+            "status": "ok",
+            "lastCheckedAt": "",
+            "lastSuccessAt": "",
+            "lastError": "",
+            "errors": [],
+            "candidatesDiscovered": len(recipes),
+            "filteredOut": 0,
+            "queuedRemaining": 0,
+            "processedThisRun": 0,
+            "unseenProcessed": 0,
+            "retryProcessed": 0,
+            "discovered": len(recipes),
+            "extracted": sum(r.get("extractionStatus") == "extracted" for r in recipes),
+            "partial": sum(r.get("extractionStatus") == "partial" for r in recipes),
+            "metadataOnly": sum(r.get("extractionStatus") == "metadata" for r in recipes),
+            "browserImported": sum(bool(r.get("browserImported")) for r in recipes),
+            "blocked": 0,
+            "processBudget": 0,
+            "sitemapFilesFetched": 0,
+            "sitemapFilesQueued": 0,
+            "sitemapFilesFilteredOut": 0,
+            "sitemapUrlsDiscovered": 0,
+        })
+    return health_records
+
+
 def discover_feed_urls(html_text: str, base: str) -> list[str]:
     urls = []
     for tag in re.findall(r"<link\b[^>]*>", html_text, re.I):
@@ -1060,7 +1306,11 @@ def _initial_source_state(
             continue
         status = recipe.get("extractionStatus") or "metadata"
         checked = parse_iso_datetime(recipe.get("lastCheckedAt", "")) or now
-        if status == "extracted":
+        if recipe.get("browserImported") and status == "extracted":
+            # Browser-captured recipes are not refetched: the source blocks
+            # automated access, which is why they were captured manually.
+            next_retry = checked + timedelta(days=3650)
+        elif status == "extracted":
             next_retry = checked + timedelta(days=30)
         elif recipe.get("lastError"):
             next_retry = checked + timedelta(days=7)
@@ -1113,7 +1363,12 @@ def index_source(
     process_budget = _source_budget(source, "processBudget", 80, max_recipes)
     sitemap_url_limit = _source_budget(source, "sitemapUrlLimit", 300, max_sitemap_urls)
     sitemap_file_limit = _source_budget(source, "sitemapFileLimit", 20, None)
+    # Cap stored pending URLs so a suddenly accessible huge sitemap cannot
+    # bloat index state unboundedly.  queuedRemaining still reports the
+    # honest total; unstored candidates are rediscovered next run.
+    pending_limit = _source_budget(source, "pendingUrlLimit", 10000, None)
     state = _initial_source_state(source, existing_by_url, source_state, now)
+    state["pendingUrls"] = state["pendingUrls"][:pending_limit]
     health: dict[str, Any] = {
         "sourceId": source["id"],
         "sourceName": source["name"],
@@ -1138,6 +1393,9 @@ def index_source(
         "sitemapFilesQueued": 0,
         "sitemapFilesFilteredOut": 0,
         "sitemapUrlsDiscovered": 0,
+        "pendingUrlLimit": pending_limit,
+        "pendingStored": 0,
+        "browserImported": 0,
     }
     errors: list[str] = []
     delay = float(source.get("requestDelaySeconds", 1))
@@ -1344,11 +1602,14 @@ def index_source(
 
     existing_for_source = {
         url: recipe for url, recipe in existing_by_url.items()
-        if recipe.get("sourceId") == source["id"] and url_matches_source(url, source)
+        if recipe.get("sourceId") == source["id"]
+        and (url_matches_source(url, source) or recipe.get("browserImported"))
     }
     # Also queue due retries for known recipes even if they no longer appear
     # in this run's feed/sitemap discovery window.
     for url, recipe in existing_for_source.items():
+        if recipe.get("browserImported") and recipe.get("extractionStatus") == "extracted":
+            continue  # never refetch browser-captured recipes
         if url not in candidates:
             add_candidate({
                 "id": recipe.get("id") or recipe_id(url),
@@ -1369,6 +1630,9 @@ def index_source(
     for url in sorted(candidates, key=lambda item: candidate_order.get(item, 0)):
         record = state["urls"].get(url)
         previous = existing_for_source.get(url)
+        if previous and previous.get("browserImported") \
+                and previous.get("extractionStatus") == "extracted":
+            continue  # captured in the browser; do not refetch or queue
         if url not in existing_for_source and not record:
             unseen.append(url)
             continue
@@ -1450,12 +1714,15 @@ def index_source(
 
     # Pending = unseen candidates not processed this run.  Known retry URLs
     # are tracked in urls/nextRetryAt rather than pendingUrls.
-    state["pendingUrls"] = [url for url in unseen if url not in selected_set]
+    pending = [url for url in unseen if url not in selected_set]
+    state["pendingUrls"] = pending[:pending_limit]
+    health["pendingStored"] = len(state["pendingUrls"])
 
     catalogue = merge_recipes(list(existing_for_source.values()), output)
     health["extracted"] = sum(item.get("extractionStatus") == "extracted" for item in catalogue)
     health["partial"] = sum(item.get("extractionStatus") == "partial" for item in catalogue)
     health["metadataOnly"] = sum(item.get("extractionStatus") == "metadata" for item in catalogue)
+    health["browserImported"] = sum(bool(item.get("browserImported")) for item in catalogue)
     if catalogue and (health["extracted"] or health["partial"]):
         health["status"] = "ok" if not errors else "degraded"
         health["lastSuccessAt"] = started
@@ -1473,6 +1740,7 @@ SEARCH_FIELDS = (
     "id", "title", "description", "url", "image", "sourceId", "sourceName",
     "publishedAt", "categories", "dietary", "extractionStatus",
     "extractionMethod", "totalMinutes", "prepMinutes", "cookMinutes", "yield",
+    "browserImported", "capturedAt",
 )
 
 
@@ -1603,6 +1871,18 @@ def run_index(args: argparse.Namespace) -> int:
     sources_by_id = {source["id"]: source for source in all_sources if source.get("id")}
     existing_payload, existing = load_existing_recipes(args.recipes)
     existing, pruned = prune_non_matching(existing, sources_by_id)
+    # Browser-captured recipes for blocked sources.  The file is created by
+    # the approved import workflow; its absence is normal.
+    try:
+        imported = load_imported_recipes(args.imported, all_sources)
+    except (ValueError, json.JSONDecodeError) as error:
+        print(f"Ignoring invalid imported recipes file: {error}")
+        imported = []
+    if imported:
+        print(f"Merging {len(imported)} browser-imported recipes.")
+        existing = merge_recipes(existing, imported)
+        existing, pruned_imported = prune_non_matching(existing, sources_by_id)
+        pruned += pruned_imported
     if pruned:
         print(f"Pruned {pruned} non-matching metadata records.")
     existing_by_url = {}
@@ -1642,6 +1922,7 @@ def run_index(args: argparse.Namespace) -> int:
         health_records.append(health)
     merged = merge_recipes(existing, incoming)
     merged, pruned_after = prune_non_matching(merged, sources_by_id)
+    health_records = apply_imported_health(health_records, merged)
     generated_at = existing_payload.get("generatedAt", "") if isinstance(existing_payload, dict) else ""
     # Decide generatedAt by comparing the would-be manifest/search content
     # without timestamps; only advance it when catalogue/health changes.
@@ -1672,6 +1953,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--recipes", type=Path, default=Path("data/recipes.json"))
     parser.add_argument("--state", type=Path, default=Path("data/fetch-state.json"))
     parser.add_argument("--index-state", type=Path, default=Path("data/index-state.json"))
+    parser.add_argument("--imported", type=Path, default=Path("data/imported-recipes.json"))
     # Optional manual caps only.  Per-source budgets in sources.json are the
     # normal limits; environment variables deliberately do not override them.
     parser.add_argument("--max-recipes-per-source", type=int, default=None)

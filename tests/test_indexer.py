@@ -8,8 +8,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from add_source_from_issue import add_source, parse_issue_body  # noqa: E402
+from import_recipe_from_issue import import_recipes, parse_issue_body as parse_import_issue_body  # noqa: E402
 from indexer import (  # noqa: E402
     Fetcher,
+    apply_imported_health,
     FetchError,
     build_shards,
     canonicalise_url,
@@ -19,12 +21,15 @@ from indexer import (  # noqa: E402
     extract_recipe_from_html,
     index_source,
     load_existing_recipes,
+    load_imported_recipes,
     merge_recipes,
     parse_feed,
     parse_sitemap,
     prune_non_matching,
+    sanitise_imported_recipe,
     sitemap_url_matches,
     url_matches_source,
+    validate_import_payload,
     validate_https_url,
     write_sharded_data,
 )
@@ -597,6 +602,176 @@ class PhaseOneTests(unittest.TestCase):
             (data / "recipes.json").write_text(json.dumps({"recipes": recipes}))
             _payload, loaded = load_existing_recipes(data / "recipes.json")
             self.assertEqual(len(loaded), 3)
+
+
+CAPTURED = {
+    "title": "<b>Best</b> Tomato Soup",
+    "description": "A <script>alert(1)</script> soup.",
+    "url": "https://www.seriouseats.com/best-tomato-soup-recipe-1234567?utm_source=x",
+    "image": "javascript:alert(1)",
+    "ingredients": ["400 g tomatoes", "1 onion"],
+    "method": ["Simmer gently."],
+    "categories": ["Soup", "Soup"],
+    "prepMinutes": 10,
+    "sourceId": "spoofed",
+    "sourceName": "Spoofed",
+}
+
+
+class BlockedSourceTests(unittest.TestCase):
+    def _sources(self):
+        payload = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" / "sources.json").read_text())
+        return {item["id"]: item for item in payload["sources"]}
+
+    def test_blocked_source_config_and_url_patterns(self):
+        sources = self._sources()
+        allrecipes = sources["allrecipes"]
+        serious = sources["serious-eats"]
+        self.assertEqual(allrecipes["sitemapUrls"],
+                         ["https://www.allrecipes.com/sitemap.xml"])
+        self.assertEqual(serious["sitemapUrls"],
+                         ["https://www.seriouseats.com/sitemap.xml"])
+        for source, host in ((allrecipes, "www.allrecipes.com"),
+                             (serious, "www.seriouseats.com")):
+            self.assertTrue(sitemap_url_matches(f"https://{host}/sitemap.xml", source, root=True))
+            self.assertTrue(sitemap_url_matches(f"https://{host}/sitemap_1.xml", source))
+            self.assertFalse(sitemap_url_matches(f"https://{host}/google-news-sitemap.xml", source))
+            self.assertFalse(sitemap_url_matches(f"https://{host}/google-news-sitemap.xml", source, root=True))
+            self.assertEqual(source["pendingUrlLimit"], 10000)
+        self.assertTrue(url_matches_source(
+            "https://www.allrecipes.com/recipe/12345/tomato-soup", allrecipes))
+        self.assertTrue(url_matches_source(
+            "https://www.allrecipes.com/tomato-soup-recipe-12345678", allrecipes))
+        self.assertFalse(url_matches_source(
+            "https://www.allrecipes.com/recipes/123/dinner", allrecipes))
+        for url in (
+            "https://www.seriouseats.com/tomato-soup-recipe-1234567",
+            "https://www.seriouseats.com/tomato-soup-recipe",
+            "https://www.seriouseats.com/tomato-soup-recipe-how-to-make-it",
+            "https://www.seriouseats.com/recipes/tomato-soup",
+        ):
+            self.assertTrue(url_matches_source(url, serious), url)
+        for url in (
+            "https://www.seriouseats.com/best-soup-recipes",
+            "https://www.seriouseats.com/best-soup-recipes-1234567",
+            "https://www.seriouseats.com/roundups/best-soups",
+            "https://www.seriouseats.com/articles/knife-guide",
+        ):
+            self.assertFalse(url_matches_source(url, serious), url)
+
+    def test_pending_urls_capped_but_queue_count_honest(self):
+        source = {
+            "id": "serious-eats", "name": "Serious Eats",
+            "siteUrl": "https://www.seriouseats.com", "feedUrls": [],
+            "processBudget": 1, "sitemapUrlLimit": 20000, "sitemapFileLimit": 5,
+            "pendingUrlLimit": 3, "requestDelaySeconds": 0,
+            "sitemapUrls": ["https://www.seriouseats.com/sitemap.xml"],
+            "sitemapIncludePatterns": [r"^/sitemap_\d+\.xml$"],
+            "sitemapExcludePatterns": [r"google-news"],
+            "includePathPatterns": [r"^/[^/]+-recipe(?:-\d+)?$"],
+            "excludePathPatterns": [],
+        }
+        children = "".join(
+            f"<sitemap><loc>https://www.seriouseats.com/sitemap_{n}.xml</loc></sitemap>"
+            for n in (1,))
+        pages_list = "".join(
+            f"<url><loc>https://www.seriouseats.com/soup-{n}-recipe-{1000000 + n}</loc></url>"
+            for n in range(10))
+        pages = {
+            "https://www.seriouseats.com/sitemap.xml":
+                f"<sitemapindex>{children}</sitemapindex>",
+            "https://www.seriouseats.com/sitemap_1.xml":
+                f"<urlset>{pages_list}</urlset>",
+            "https://www.seriouseats.com/soup-0-recipe-1000000":
+                FetchError("HTTP 403", 403),
+        }
+        _output, health, state = index_source(
+            source, {}, FakeFetcher(pages),
+            now=datetime(2026, 12, 8, tzinfo=timezone.utc))
+        self.assertEqual(health["candidatesDiscovered"], 10)
+        self.assertEqual(health["processedThisRun"], 1)
+        self.assertEqual(health["queuedRemaining"], 9)
+        self.assertEqual(health["pendingStored"], 3)
+        self.assertEqual(len(state["pendingUrls"]), 3)
+
+    def test_imported_recipe_sanitisation_and_source_mapping(self):
+        recipe = sanitise_imported_recipe(CAPTURED)
+        self.assertEqual(recipe["title"], "Best Tomato Soup")
+        self.assertNotIn("<script>", recipe["description"])
+        self.assertEqual(recipe["image"], "")
+        self.assertEqual(recipe["url"],
+                         "https://www.seriouseats.com/best-tomato-soup-recipe-1234567")
+        self.assertEqual(recipe["sourceId"], "serious-eats")
+        self.assertEqual(recipe["sourceName"], "Serious Eats")
+        self.assertEqual(recipe["extractionStatus"], "extracted")
+        self.assertTrue(recipe["browserImported"])
+        allrecipes = sanitise_imported_recipe(
+            {**CAPTURED, "url": "https://www.allrecipes.com/recipe/1/soup"})
+        self.assertEqual(allrecipes["sourceId"], "allrecipes")
+        other = sanitise_imported_recipe(
+            {**CAPTURED, "url": "https://example-kitchen.com/soup"})
+        self.assertEqual(other["sourceId"], "example-kitchen")
+        with self.assertRaises(ValueError):
+            sanitise_imported_recipe({**CAPTURED, "url": "http://www.seriouseats.com/x-recipe"})
+        with self.assertRaises(ValueError):
+            sanitise_imported_recipe({**CAPTURED, "ingredients": ["x"] * 201})
+        with self.assertRaises(ValueError):
+            validate_import_payload({"schemaVersion": 2, "recipes": [CAPTURED]})
+        with self.assertRaises(ValueError):
+            validate_import_payload({"schemaVersion": 1, "recipes": [CAPTURED] * 51})
+
+    def test_imported_recipe_preserved_and_not_refetched(self):
+        imported = sanitise_imported_recipe(CAPTURED)
+        source = self._sources()["serious-eats"]
+        source = {**source, "feedUrls": ["https://www.seriouseats.com/rss"],
+                  "requestDelaySeconds": 0}
+        feed = """<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+          <title>Best Tomato Soup</title>
+          <link href="https://www.seriouseats.com/best-tomato-soup-recipe-1234567"/>
+          </entry></feed>"""
+        pages = {
+            "https://www.seriouseats.com/rss": feed,
+            "https://www.seriouseats.com/sitemap.xml": FetchError("HTTP 403", 403),
+            imported["url"]: FetchError("HTTP 403", 403),
+        }
+        fetcher = FakeFetcher(pages)
+        output, health, _state = index_source(
+            source, {imported["url"]: imported}, fetcher,
+            now=datetime(2026, 12, 8, tzinfo=timezone.utc))
+        self.assertNotIn(imported["url"], fetcher.requested)
+        self.assertEqual(output, [])
+        self.assertEqual(health["extracted"], 1)
+        self.assertEqual(health["browserImported"], 1)
+        self.assertEqual(health["queuedRemaining"], 0)
+        # Imported-only sources get a health record from the final catalogue.
+        records = apply_imported_health([], [imported])
+        self.assertEqual(records[0]["sourceId"], "serious-eats")
+        self.assertEqual(records[0]["extracted"], 1)
+
+    def test_issue_import_creates_and_merges_imported_file(self):
+        body = "Please import.\n\n```json\n" + json.dumps(
+            {"schemaVersion": 1, "recipes": [CAPTURED]}) + "\n```\n"
+        payload = parse_import_issue_body(body)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "imported-recipes.json"
+            self.assertEqual(load_imported_recipes(path), [])
+            count, total = import_recipes(path, payload)
+            self.assertEqual((count, total), (1, 1))
+            self.assertTrue(path.exists())
+            # Re-importing a poorer copy does not downgrade the stored recipe.
+            poorer = {"schemaVersion": 1, "recipes": [
+                {**CAPTURED, "ingredients": [], "method": []}]}
+            count, total = import_recipes(path, poorer)
+            self.assertEqual((count, total), (1, 1))
+            stored = load_imported_recipes(path)
+            self.assertEqual(stored[0]["extractionStatus"], "extracted")
+            self.assertEqual(len(stored[0]["ingredients"]), 2)
+            with self.assertRaises(ValueError):
+                import_recipes(path, {"schemaVersion": 1, "recipes": [
+                    {**CAPTURED, "url": "javascript:alert(1)"}]})
+        with self.assertRaises(ValueError):
+            parse_import_issue_body("no json here")
 
 
 if __name__ == "__main__":

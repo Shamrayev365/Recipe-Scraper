@@ -154,6 +154,46 @@
           </div>
           <p class="hint">Export/import only affects this browser. Permanent additions use the GitHub submission link beside a local source; no access token is asked for.</p>
         </section>
+
+        <section class="panel" aria-labelledby="capture-heading">
+          <h2 id="capture-heading">Capture blocked recipes</h2>
+          <p>Allrecipes and Serious Eats block the automated indexer, so their recipes show as metadata-only. To capture one, open the recipe page yourself in your browser and run the CleanRecipe bookmarklet there. It reads the page’s structured recipe data, downloads a JSON file and copies it to the clipboard where allowed. It makes no external requests.</p>
+          <ol>
+            <li>Drag <a id="bookmarklet-link" class="bookmarklet-link" href="#/sources">Capture recipe for CleanRecipe</a> to your bookmarks bar (desktop browsers).</li>
+            <li>Open an Allrecipes or Serious Eats recipe page and click the bookmark.</li>
+            <li>Import the downloaded JSON below, or paste the copied JSON.</li>
+          </ol>
+          <label class="field"><span>Bookmarklet code (copyable)</span>
+            <textarea id="bookmarklet-code" rows="4" readonly></textarea>
+          </label>
+          <div class="button-row">
+            <button id="copy-bookmarklet" type="button" class="secondary">Copy bookmarklet code</button>
+          </div>
+          <p class="hint">On Android, bookmarklets are awkward: Chrome does not offer a bookmarks bar and running one usually means typing its name in the address bar. The reliable alternative is to capture on desktop, then move the JSON file to your phone (or paste it) and import it here. Imported recipes are stored only in this browser until you submit them to GitHub for permanent import.</p>
+
+          <h3>Import captured recipes</h3>
+          <div class="button-row">
+            <label class="file-button">Import JSON file
+              <input id="import-recipes-file" type="file" accept="application/json,.json">
+            </label>
+          </div>
+          <label class="field"><span>Or paste captured JSON</span>
+            <textarea id="import-recipes-paste" rows="5" placeholder='{"schemaVersion": 1, "recipes": [...]}'></textarea>
+          </label>
+          <div class="button-row">
+            <button id="import-recipes-button" type="button">Import pasted JSON</button>
+          </div>
+          <p id="capture-message" role="status" aria-live="polite"></p>
+
+          <h3>Captured in this browser</h3>
+          <p id="captured-count" class="hint"></p>
+          <div id="captured-list"></div>
+          <div class="button-row">
+            <button id="export-captured" type="button" class="secondary">Export captured recipes</button>
+            <button id="clear-captured" type="button" class="secondary">Clear captured recipes</button>
+          </div>
+          <p class="hint">“Submit for permanent import” opens a prefilled GitHub issue. A repository collaborator approves it with the <code>import-recipe-approved</code> label; the recipe then joins the permanent catalogue on the next index and is not refetched from the blocked source.</p>
+        </section>
       </div>
     </section>
   </main>
