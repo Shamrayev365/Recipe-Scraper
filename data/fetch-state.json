@@ -356,7 +356,7 @@
     "lastModified": ""
   },
   "https://www.bbcgoodfood.com/feed/atom": {
-    "etag": "9612a01c3e437e01a9d7ba5b646f0cbee8f460bb",
+    "etag": "4c52875fc618a72212b468448a9de714364be5de",
     "lastModified": ""
   },
   "https://www.bbcgoodfood.com/google-news.xml": {
@@ -691,13 +691,41 @@
     "etag": "1c69cc3f12cc72207104fa2be39433d4b7716750",
     "lastModified": ""
   },
+  "https://www.connoisseurusveg.com/50-fast-healthy-vegan-dinners": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:52:51 GMT"
+  },
+  "https://www.connoisseurusveg.com/air-fried-green-beans": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:41:10 GMT"
+  },
   "https://www.connoisseurusveg.com/anything-goes-vegan-sloppy-joes": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 12:07:52 GMT"
   },
+  "https://www.connoisseurusveg.com/apple-cider-vinegar-substitute-baking": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:19:23 GMT"
+  },
+  "https://www.connoisseurusveg.com/artichoke-and-spinach-farro-salad": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:54:19 GMT"
+  },
   "https://www.connoisseurusveg.com/baked-cauliflower-manchurian": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 04:54:49 GMT"
+  },
+  "https://www.connoisseurusveg.com/baked-falafel": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:11:14 GMT"
+  },
+  "https://www.connoisseurusveg.com/baked-vegetable-spring-rolls": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:52:57 GMT"
+  },
+  "https://www.connoisseurusveg.com/barbecue-cauliflower-pitas-with-avocado-ranch-slaw": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:55:59 GMT"
   },
   "https://www.connoisseurusveg.com/beer-bread": {
     "etag": "",
@@ -707,9 +735,25 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:11:04 GMT"
   },
+  "https://www.connoisseurusveg.com/black-bottom-raw-cheesecake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:20:35 GMT"
+  },
+  "https://www.connoisseurusveg.com/blackened-cauliflower-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:12:14 GMT"
+  },
+  "https://www.connoisseurusveg.com/blackened-king-oyster-mushroom-scallops-grits-with-greens": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:35:25 GMT"
+  },
   "https://www.connoisseurusveg.com/blackened-tempeh-sandwiches": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:11:35 GMT"
+  },
+  "https://www.connoisseurusveg.com/buffalo-chickpea-stuffed-potatoes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:33:47 GMT"
   },
   "https://www.connoisseurusveg.com/butternut-squash-gnocchi-soup": {
     "etag": "",
@@ -719,17 +763,117 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 12:08:20 GMT"
   },
+  "https://www.connoisseurusveg.com/cajun-hummus": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:12:23 GMT"
+  },
+  "https://www.connoisseurusveg.com/capellini-spicy-cherry-tomato-sauce-blackened-mushrooms": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:47:40 GMT"
+  },
+  "https://www.connoisseurusveg.com/caramelized-onion-hummus": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:15:32 GMT"
+  },
+  "https://www.connoisseurusveg.com/category-sitemap.xml": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:47:07 GMT"
+  },
+  "https://www.connoisseurusveg.com/cauliflower-chickpea-creamy-polenta-bowls": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:17:52 GMT"
+  },
+  "https://www.connoisseurusveg.com/cauliflower-fettuccine-alfredo": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:01:31 GMT"
+  },
   "https://www.connoisseurusveg.com/cauliflower-fried-rice": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:11:48 GMT"
+  },
+  "https://www.connoisseurusveg.com/cauliflower-piccata": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:21:03 GMT"
+  },
+  "https://www.connoisseurusveg.com/cauliflower-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:40:37 GMT"
+  },
+  "https://www.connoisseurusveg.com/chickpea-chile-verde": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:20:35 GMT"
+  },
+  "https://www.connoisseurusveg.com/chickpea-chili": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:48:40 GMT"
+  },
+  "https://www.connoisseurusveg.com/chickpea-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:07:24 GMT"
   },
   "https://www.connoisseurusveg.com/chili-crisp-fried-rice": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 09:00:04 GMT"
   },
+  "https://www.connoisseurusveg.com/chinese-garlic-tofu-stir-fry": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:02:11 GMT"
+  },
+  "https://www.connoisseurusveg.com/chipotle-and-lime-roasted-potatoes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:21:03 GMT"
+  },
+  "https://www.connoisseurusveg.com/chipotle-mac-cheese-roasted-brussels-sprouts": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:37:11 GMT"
+  },
   "https://www.connoisseurusveg.com/chocolate-almond-butter-coconut-bombs": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:10:46 GMT"
+  },
+  "https://www.connoisseurusveg.com/chocolate-almond-granola": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:40:59 GMT"
+  },
+  "https://www.connoisseurusveg.com/classic-vegan-caesar-salad": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:52:09 GMT"
+  },
+  "https://www.connoisseurusveg.com/classic-vegan-chocolate-chip-cookies": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:33:50 GMT"
+  },
+  "https://www.connoisseurusveg.com/coconut-bacon": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:50:57 GMT"
+  },
+  "https://www.connoisseurusveg.com/cook-red-lentils": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:31:39 GMT"
+  },
+  "https://www.connoisseurusveg.com/cookie-butter-chocolate-chunk-blondies": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:41:05 GMT"
+  },
+  "https://www.connoisseurusveg.com/creamy-cauliflower-mushroom-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:34:45 GMT"
+  },
+  "https://www.connoisseurusveg.com/creamy-cauliflower-savory-vegan-cobbler": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:51:04 GMT"
+  },
+  "https://www.connoisseurusveg.com/creamy-vegan-risotto-stuffed-peppers-with-asparagus-and-sun-dried-tomatoes": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 22:53:24 GMT"
+  },
+  "https://www.connoisseurusveg.com/crispy-maple-dijon-tempeh-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:33:53 GMT"
+  },
+  "https://www.connoisseurusveg.com/dairy-free-milk": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:58:01 GMT"
   },
   "https://www.connoisseurusveg.com/dijon-herb-potato-salad": {
     "etag": "",
@@ -739,6 +883,18 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:11:12 GMT"
   },
+  "https://www.connoisseurusveg.com/easy-tempura-vegetables": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:08:41 GMT"
+  },
+  "https://www.connoisseurusveg.com/eggplant-cacciatore": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:49:05 GMT"
+  },
+  "https://www.connoisseurusveg.com/enchilada-sauce": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 19:59:52 GMT"
+  },
   "https://www.connoisseurusveg.com/escarole-soup": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 11:44:27 GMT"
@@ -747,13 +903,53 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 01:56:41 GMT"
   },
+  "https://www.connoisseurusveg.com/french-toast": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:02:53 GMT"
+  },
+  "https://www.connoisseurusveg.com/french-vanilla-chia-pudding": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:49:20 GMT"
+  },
+  "https://www.connoisseurusveg.com/gai-tom-kha-thai-coconut-and-lemongrass-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:08:58 GMT"
+  },
+  "https://www.connoisseurusveg.com/garlic-and-dill-cauliflower-steaks": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:34:51 GMT"
+  },
+  "https://www.connoisseurusveg.com/ginger-pear-butter": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:49:29 GMT"
+  },
   "https://www.connoisseurusveg.com/ginger-sesame-tempeh-lettuce-wraps": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 01:20:48 GMT"
   },
+  "https://www.connoisseurusveg.com/gluten-free-coconut-milk-oatmeal-chocolate-chip-muffins": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:37:12 GMT"
+  },
+  "https://www.connoisseurusveg.com/gochujang-mashed-potatoes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:14:44 GMT"
+  },
+  "https://www.connoisseurusveg.com/granola-topped-cranberry-orange-casserole": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:34:19 GMT"
+  },
   "https://www.connoisseurusveg.com/green-goddess-melt-sandwich": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:10:49 GMT"
+  },
+  "https://www.connoisseurusveg.com/grilled-mediterranean-black-olive-hummus-panini-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:54:09 GMT"
+  },
+  "https://www.connoisseurusveg.com/grilled-peach-sandwich-with-basil-thai-peanut-sauce": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:55:46 GMT"
   },
   "https://www.connoisseurusveg.com/grilled-vegetable-fajias-with-creamy-jalapeno-sauce": {
     "etag": "",
@@ -763,6 +959,18 @@
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 16:04:07 GMT"
   },
+  "https://www.connoisseurusveg.com/honey-substitutes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:51:46 GMT"
+  },
+  "https://www.connoisseurusveg.com/hot-garlicky-broccoli-rabe-sandwich-with-smoky-tahini-cheese-sauce": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:48:11 GMT"
+  },
+  "https://www.connoisseurusveg.com/how-to-cook-crispy-delicious-tofu-a-step-by-step-tutorial": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:02:19 GMT"
+  },
   "https://www.connoisseurusveg.com/how-to-cook-quinoa": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 17:12:12 GMT"
@@ -771,13 +979,57 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 01:32:37 GMT"
   },
+  "https://www.connoisseurusveg.com/indian-curry-hummus": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:58:00 GMT"
+  },
   "https://www.connoisseurusveg.com/jackfruit-pulled-pork": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 14:11:42 GMT"
   },
+  "https://www.connoisseurusveg.com/jackfruit-tinga-tostadas": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:54:54 GMT"
+  },
+  "https://www.connoisseurusveg.com/jamaican-jerk-sweet-potato-fries": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:25:45 GMT"
+  },
+  "https://www.connoisseurusveg.com/japanese-eggplant-miso-noodle-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:19:29 GMT"
+  },
+  "https://www.connoisseurusveg.com/lentil-walnut-vegan-taco-salad-crispy-tortilla-bowl": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:41:02 GMT"
+  },
+  "https://www.connoisseurusveg.com/mango-barbecue-tempeh-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:54:23 GMT"
+  },
+  "https://www.connoisseurusveg.com/mango-salsa": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:41:12 GMT"
+  },
+  "https://www.connoisseurusveg.com/manhattan-chickpea-chowder": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:55:36 GMT"
+  },
   "https://www.connoisseurusveg.com/maple-buffalo-pulled-jackfruit-sandwiches": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:10:55 GMT"
+  },
+  "https://www.connoisseurusveg.com/mediterranean-stuffed-eggplant": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:35:43 GMT"
+  },
+  "https://www.connoisseurusveg.com/mexican-cauliflower-steak-and-guacamole-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:54:49 GMT"
+  },
+  "https://www.connoisseurusveg.com/mulled-red-wine-chocolate-cupcakes-with-orange-chocolate-ganache-frosting": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:49:00 GMT"
   },
   "https://www.connoisseurusveg.com/mushroom-crostini": {
     "etag": "",
@@ -795,13 +1047,45 @@
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 18:49:11 GMT"
   },
+  "https://www.connoisseurusveg.com/page-sitemap.xml": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:47:06 GMT"
+  },
+  "https://www.connoisseurusveg.com/peanut-butter-and-date-granola": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:53:17 GMT"
+  },
+  "https://www.connoisseurusveg.com/peanut-butter-chocolate-covered-pretzel-banana-nice-cream": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:03:05 GMT"
+  },
+  "https://www.connoisseurusveg.com/peanut-butter-oatmeal-blackstrap-molasses-breakfast-cookies": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:10:18 GMT"
+  },
+  "https://www.connoisseurusveg.com/pesto-hummus": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:17:31 GMT"
+  },
+  "https://www.connoisseurusveg.com/phyllo-cigars": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:08:45 GMT"
+  },
+  "https://www.connoisseurusveg.com/pick-ripe-mango": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:56:46 GMT"
+  },
   "https://www.connoisseurusveg.com/portobello-steaks": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:10:53 GMT"
   },
   "https://www.connoisseurusveg.com/post-sitemap.xml": {
     "etag": "",
-    "lastModified": "Tue, 08 Dec 2026 17:55:42 GMT"
+    "lastModified": "Tue, 08 Dec 2026 18:47:03 GMT"
+  },
+  "https://www.connoisseurusveg.com/post-sitemap2.xml": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:47:05 GMT"
   },
   "https://www.connoisseurusveg.com/potato-enchiladas": {
     "etag": "",
@@ -811,13 +1095,25 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 07:12:31 GMT"
   },
+  "https://www.connoisseurusveg.com/red-lentil-taco-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:27:35 GMT"
+  },
   "https://www.connoisseurusveg.com/roasted-brussels-sprouts": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 14:11:55 GMT"
   },
+  "https://www.connoisseurusveg.com/roasted-cauliflower-tikka": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:40:19 GMT"
+  },
   "https://www.connoisseurusveg.com/roasted-garlic-hummus": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 08:33:54 GMT"
+  },
+  "https://www.connoisseurusveg.com/roasted-red-pepper-hummus": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:54:43 GMT"
   },
   "https://www.connoisseurusveg.com/roasted-red-pepper-soup-with-tahini-swirl-and-garlic-bread-croutons": {
     "etag": "",
@@ -825,7 +1121,7 @@
   },
   "https://www.connoisseurusveg.com/robots.txt": {
     "etag": "",
-    "lastModified": "Tue, 08 Dec 2026 17:55:35 GMT"
+    "lastModified": "Tue, 08 Dec 2026 18:46:56 GMT"
   },
   "https://www.connoisseurusveg.com/rosemary-lemon-vegan-pound-cake": {
     "etag": "",
@@ -835,17 +1131,77 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 08:35:15 GMT"
   },
+  "https://www.connoisseurusveg.com/savory-spinach-mushroom-chickpea-scramble": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:17:27 GMT"
+  },
+  "https://www.connoisseurusveg.com/savory-tempeh-breakfast-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:37:19 GMT"
+  },
   "https://www.connoisseurusveg.com/sitemap_index.xml": {
     "etag": "",
-    "lastModified": "Tue, 08 Dec 2026 17:55:36 GMT"
+    "lastModified": "Tue, 08 Dec 2026 18:46:58 GMT"
+  },
+  "https://www.connoisseurusveg.com/smoky-portobello-mushroom-vegan-cassoulet": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:34:35 GMT"
+  },
+  "https://www.connoisseurusveg.com/spicy-hunan-cauliflower": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:53:44 GMT"
+  },
+  "https://www.connoisseurusveg.com/spicy-mushroom-ramen": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 16:14:42 GMT"
+  },
+  "https://www.connoisseurusveg.com/spinach-dal": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 20:03:22 GMT"
+  },
+  "https://www.connoisseurusveg.com/spinach-mushroom-mini-vegan-puff-pastry-quiche": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:34:35 GMT"
   },
   "https://www.connoisseurusveg.com/stuffed-spaghetti-squash": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:11:01 GMT"
   },
+  "https://www.connoisseurusveg.com/substitute-agave-for-honey": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:20:51 GMT"
+  },
+  "https://www.connoisseurusveg.com/sun-dried-tomato-kalamata-olive-hummus": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:55:17 GMT"
+  },
   "https://www.connoisseurusveg.com/sweet-potato-casserole-with-pecans": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 11:11:12 GMT"
+  },
+  "https://www.connoisseurusveg.com/sweet-potato-club-with-cilantro-lime-cashew-mayo": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:47:59 GMT"
+  },
+  "https://www.connoisseurusveg.com/sweet-potato-latkes-with-spiked-apple-sauce": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:41:19 GMT"
+  },
+  "https://www.connoisseurusveg.com/teriyaki-tempeh-meatballs": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:33:44 GMT"
+  },
+  "https://www.connoisseurusveg.com/thai-peanut-broccoli-stuffed-spaghetti-squash": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:15:01 GMT"
+  },
+  "https://www.connoisseurusveg.com/thai-red-curry-paste": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:52:42 GMT"
+  },
+  "https://www.connoisseurusveg.com/thai-sweet-potato-salad": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:35:33 GMT"
   },
   "https://www.connoisseurusveg.com/tofu": {
     "etag": "",
@@ -855,17 +1211,101 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 01:13:26 GMT"
   },
+  "https://www.connoisseurusveg.com/turkish-style-vegan-kofte-kebabs": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:48:51 GMT"
+  },
+  "https://www.connoisseurusveg.com/vanilla-chai-vegan-banana-pancakes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:55:01 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-appetizers": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:16:52 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-baked-doughnuts": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:34:25 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-baked-ziti": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:39:54 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-baklava": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:39:56 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-banana-cake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:25:00 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-banana-chocolate-chip-walnut-muffins": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:40:01 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-banana-walnut-baked-french-toast": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:49:38 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-bao-buns": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:47:56 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-biscotti": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:12:51 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-blue-cheese-dressing": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:56:38 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-blueberry-buttermilk-pancakes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:10:13 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-blueberry-cornbread-pancakes": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:11:21 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-bran-muffins": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:39:36 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-bread-pudding": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:17:55 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-breakfast-burritos": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:30:34 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-buckeyes": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 09:00:04 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-buckwheat-pancakes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 13:58:39 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-burrito-bowls": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:20:25 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-buttercream-frosting": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:41:17 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-butterscotch-pie": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 07:24:55 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-caesar-dressing": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:52:29 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-caramel": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:16:01 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-cauliflower-chickpea-tikka-masala": {
     "etag": "",
@@ -875,17 +1315,33 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:11:23 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-cheeseburger-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:56:01 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-cheesecake-mango-lime-topping": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:10:43 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-cherry-cheesecake-bars": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:04:49 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-chicken-nuggets": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 01:45:26 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-chicken-parmesan": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:53:32 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-chocolate-banana-bread": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 12:13:36 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-chocolate-cake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:52:54 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-chocolate-cheesecake": {
     "etag": "",
@@ -895,9 +1351,29 @@
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 16:05:07 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-chocolate-frosting": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 16:19:43 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-chocolate-hazelnut-butter": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:07:20 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-chocolate-muffins": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 06:41:41 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-chocolate-peanut-butter-frosted-cupcakes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:08:10 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-chocolate-pie": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:51:00 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-cobb-salad": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:54:29 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-corny-corn-muffins": {
     "etag": "",
@@ -907,6 +1383,10 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 01:47:51 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-cream-of-broccoli-soup": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 21:00:17 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-creamed-corn": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:11:44 GMT"
@@ -915,9 +1395,21 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 01:50:09 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-creamy-kale-version-2-0": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:34:41 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-cuban-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:36:05 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-egg-foo-young": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 01:48:44 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-eggplant-parmesan": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:21:47 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-eggplant-rollatini": {
     "etag": "",
@@ -943,6 +1435,10 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 08:33:33 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-jalapeno-popper-mac-cheese": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:55:39 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-jalapeno-poppers-sweet-potato-cheese": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:14:05 GMT"
@@ -954,6 +1450,10 @@
   "https://www.connoisseurusveg.com/vegan-keema-curry": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 09:00:03 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-lunch-recipes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:54:27 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-manicotti": {
     "etag": "",
@@ -967,6 +1467,14 @@
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 17:58:01 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-minestrone-soup-with-basil-and-cashew-cream": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:22:00 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-mocha-swirl-cheesecake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:23:11 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-mozzarella-sticks": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 11:13:08 GMT"
@@ -975,17 +1483,57 @@
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 14:09:09 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-mushroom-pate": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 18:05:00 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-nachos": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 13:29:20 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-orange-olive-oil-cake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:17:21 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-pancakes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:41:07 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-peanut-sauce": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:26:07 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-pecan-shortbread-cookies": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:34:09 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-pierogies": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:18:31 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-pineapple-upside-down-cake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:39:05 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-po-boy": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 05:10:44 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-polenta-puttanesca": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:34:31 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-pop-tarts": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 11:42:04 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-pot-roast": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 16:29:06 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-potstickers": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:40:15 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-roasted-garlic-cheddar-dill-mashed-potatoes": {
     "etag": "",
@@ -995,6 +1543,10 @@
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 17:12:40 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:35:30 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-sausage-pepper-ragu": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 17:12:09 GMT"
@@ -1003,9 +1555,29 @@
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 13:20:21 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-scalloped-potatoes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:07:04 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-snowball-cookies": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 11:08:51 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-spanakopita": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 11:27:43 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-spinach-dip": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 17:11:56 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-stuffing": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:45:04 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-tapioca-pudding": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 10:11:04 GMT"
   },
   "https://www.connoisseurusveg.com/vegan-thanksgiving-sandwich": {
     "etag": "",
@@ -1015,9 +1587,45 @@
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 14:28:26 GMT"
   },
+  "https://www.connoisseurusveg.com/vegan-tuna-salad": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:07:27 GMT"
+  },
   "https://www.connoisseurusveg.com/vegan-twice-baked-potatoes": {
     "etag": "",
     "lastModified": "Tue, 08 Dec 2026 02:10:57 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-tzatziki": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:40:55 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-valentines-day-dinner": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:40:03 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-vanilla-cake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:21:33 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-waffles": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:23:01 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-waldorf-salad": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:08:33 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-worcestershire-sauce": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:09:47 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegetable-fritters": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:35:01 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegetarian-split-pea-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:00:47 GMT"
   },
   "https://www.connoisseurusveg.com/veggie-scallion-pancakes": {
     "etag": "",
@@ -1026,6 +1634,10 @@
   "https://www.connoisseurusveg.com/whole-wheat-pizza-dough": {
     "etag": "",
     "lastModified": "Mon, 07 Dec 2026 14:11:48 GMT"
+  },
+  "https://www.connoisseurusveg.com/wild-mushroom-ragu-creamy-polenta": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 10:23:38 GMT"
   },
   "https://www.seriouseats.com/google-news-sitemap.xml": {
     "etag": "",
