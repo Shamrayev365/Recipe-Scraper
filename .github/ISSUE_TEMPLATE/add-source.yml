@@ -1,0 +1,26 @@
+name: Add a recipe source
+description: Request a permanent CleanRecipe source
+title: "Add recipe source: "
+labels: ["add-source"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Source name
+      placeholder: Example Kitchen
+    validations:
+      required: true
+  - type: input
+    id: site-url
+    attributes:
+      label: Website URL
+      placeholder: https://example.com
+  - type: input
+    id: feed-url
+    attributes:
+      label: RSS/Atom feed URL
+      placeholder: https://example.com/feed
+  - type: markdown
+    attributes:
+      value: |
+        Provide the website, the feed, or both. A repository collaborator approves the request by applying the `add-source-approved` label.

@@ -1,238 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CleanRecipe - Distraction-Free Recipe Search</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>CleanRecipe</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/app.js" defer></script>
 </head>
-<body class="bg-slate-100 min-h-screen text-slate-800 font-sans">
-
-  <!-- Navigation -->
-  <header class="bg-emerald-700 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-        </svg>
-        <h1 class="text-2xl font-bold tracking-tight">CleanRecipe</h1>
-      </div>
-
-      <!-- Search Bar -->
-      <div class="w-full sm:w-96 flex">
-        <input type="text" id="searchInput" placeholder="Search saved recipes..." class="w-full px-4 py-2 text-slate-900 rounded-l-lg focus:outline-none" onkeyup="filterRecipes()">
-        <button class="bg-emerald-900 px-4 py-2 rounded-r-lg font-semibold hover:bg-emerald-950 transition">Search</button>
-      </div>
-
-      <button onclick="toggleModal(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-medium shadow-sm transition flex items-center gap-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        Manage Sites
-      </button>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/">CleanRecipe</a>
+      <nav aria-label="Main">
+        <a href="#/">Search</a>
+        <a href="#/sources">Sources</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="max-w-6xl mx-auto px-4 py-8">
-    <div id="recipeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Recipes rendered dynamically -->
-    </div>
-  </main>
+  <main class="wrap">
+    <section id="search-view" aria-labelledby="search-heading">
+      <div class="hero">
+        <h1 id="search-heading">Find a recipe, without the faff.</h1>
+        <p>Search titles, descriptions and ingredients across your recipe sources. Quantities are converted to metric on the recipe page.</p>
+      </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-4 right-4 bg-emerald-800 text-white px-6 py-3 rounded-lg shadow-lg hidden transition-opacity duration-300"></div>
-
-  <!-- Manage Sites Modal -->
-  <div id="siteModal" class="fixed inset-0 bg-slate-900/50 hidden backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 relative">
-      <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">✕</button>
-      <h2 class="text-xl font-bold text-slate-900 mb-4">Manage Saved Sites & Feeds</h2>
-
-      <!-- Add Site Form -->
-      <form onsubmit="handleAddSite(event)" class="space-y-3 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Site Name</label>
-          <input type="text" id="siteName" required placeholder="BBC Good Food" class="w-full px-3 py-2 border rounded-md text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Main Website URL</label>
-          <input type="url" id="siteMainUrl" required placeholder="https://www.bbcgoodfood.com" class="w-full px-3 py-2 border rounded-md text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">RSS/Atom Feed URL</label>
-          <input type="url" id="siteFeedUrl" required placeholder="https://www.bbcgoodfood.com/feed/atom" class="w-full px-3 py-2 border rounded-md text-sm">
-        </div>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-md font-medium text-sm transition">Add Website</button>
+      <form id="search-form" class="panel" role="search">
+        <label class="field grow">
+          <span>Search</span>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Try “chickpea spinach”">
+        </label>
+        <label class="field">
+          <span>Source</span>
+          <select id="source-filter"><option value="">All sources</option></select>
+        </label>
+        <label class="field">
+          <span>Recipe detail</span>
+          <select id="status-filter">
+            <option value="">All recipes</option>
+            <option value="extracted">Full recipe captured</option>
+            <option value="partial">Partly captured</option>
+            <option value="metadata">Metadata only</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Sort</span>
+          <select id="sort-select">
+            <option value="relevance">Best match</option>
+            <option value="newest">Newest first</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </label>
+        <fieldset class="dietary">
+          <legend>Dietary filters</legend>
+          <label><input type="checkbox" data-diet="vegetarian"> Vegetarian</label>
+          <label><input type="checkbox" data-diet="vegan"> Vegan</label>
+          <label><input type="checkbox" data-diet="eggFree"> Egg-free</label>
+          <label><input type="checkbox" data-diet="glutenFree"> Gluten-free</label>
+        </fieldset>
       </form>
 
-      <!-- Saved Sites List -->
-      <div id="siteList" class="space-y-3 max-h-60 overflow-y-auto">
-        <!-- Site items rendered dynamically -->
+      <p id="result-summary" class="summary" role="status" aria-live="polite">Loading recipes…</p>
+      <div id="recipe-grid" class="recipe-grid"></div>
+      <div id="empty-state" class="empty" hidden>
+        <h2>No recipes to show</h2>
+        <p id="empty-message">The index has not run yet, or no recipe matches those filters.</p>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <script>
-    const DEFAULT_SITES = [
-      { id: 'bbc', name: 'BBC Good Food', mainUrl: 'https://www.bbcgoodfood.com', feedUrl: 'https://www.bbcgoodfood.com/feed/atom' },
-      { id: 'serious-eats', name: 'Serious Eats', mainUrl: 'https://www.seriouseats.com', feedUrl: 'https://www.seriouseats.com/rss' },
-      { id: 'allrecipes', name: 'Allrecipes', mainUrl: 'https://www.allrecipes.com', feedUrl: 'https://www.allrecipes.com/feed/atom' },
-      { id: 'conn-veg', name: 'Connoisseurus Veg', mainUrl: 'https://www.connoisseurusveg.com', feedUrl: 'https://www.connoisseurusveg.com/feed' }
-    ];
-
-    let sites = JSON.parse(localStorage.getItem('clean_sites')) || DEFAULT_SITES;
-    let recipes = JSON.parse(localStorage.getItem('clean_recipes')) || [];
-
-    function saveSites() {
-      localStorage.setItem('clean_sites', JSON.stringify(sites));
-    }
-
-    function toggleModal(show) {
-      document.getElementById('siteModal').classList.toggle('hidden', !show);
-      if (show) renderSiteList();
-    }
-
-    function showToast(msg, type = 'success') {
-      const toast = document.getElementById('toast');
-      toast.innerText = msg;
-      toast.className = `fixed bottom-4 right-4 px-6 py-3 rounded-lg shadow-lg transition-opacity duration-300 ${type === 'error' ? 'bg-red-700' : 'bg-emerald-800'} text-white`;
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 4000);
-    }
-
-    function handleAddSite(e) {
-      e.preventDefault();
-      const name = document.getElementById('siteName').value.trim();
-      const mainUrl = document.getElementById('siteMainUrl').value.trim();
-      const feedUrl = document.getElementById('siteFeedUrl').value.trim();
-
-      const newSite = { id: Date.now().toString(), name, mainUrl, feedUrl };
-      sites.push(newSite);
-      saveSites();
-      renderSiteList();
-      e.target.reset();
-      showToast(`Added ${name}`);
-    }
-
-    function deleteSite(id) {
-      sites = sites.filter(s => s.id !== id);
-      recipes = recipes.filter(r => r.siteId !== id);
-      saveSites();
-      localStorage.setItem('clean_recipes', JSON.stringify(recipes));
-      renderSiteList();
-      renderRecipes();
-    }
-
-    async function indexSite(siteId) {
-      const site = sites.find(s => s.id === siteId);
-      if (!site) return;
-
-      showToast(`Indexing ${site.name}...`);
-
-      try {
-        const res = await fetch(`/?url=${encodeURIComponent(site.feedUrl)}`);
-        if (!res.ok) throw new Error(`Server returned HTTP ${res.status}`);
-
-        const xmlText = await res.text();
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
-
-        if (xmlDoc.querySelector('parsererror')) {
-          throw new Error('Could not parse feed XML format.');
-        }
-
-        // Support both RSS (<item>) and Atom (<entry>) nodes
-        const nodes = xmlDoc.querySelectorAll('item, entry');
-        let parsedRecipes = [];
-
-        nodes.forEach(node => {
-          const title = node.querySelector('title')?.textContent?.trim() || '';
-
-          // Extract link: handles RSS (<link>url</link>) and Atom (<link href="url" />)
-          let link = '';
-          const linkEl = node.querySelector('link');
-          if (linkEl) {
-            link = linkEl.getAttribute('href') || linkEl.textContent?.trim() || '';
-          }
-
-          if (title && link) {
-            parsedRecipes.push({
-              id: btoa(link).substring(0, 20),
-              siteId: site.id,
-              siteName: site.name,
-              title: title,
-              link: link,
-              date: new Date().toLocaleDateString()
-            });
-          }
-        });
-
-        // Merge recipes into local storage uniquely by link ID
-        const otherRecipes = recipes.filter(r => r.siteId !== site.id);
-        recipes = [...otherRecipes, ...parsedRecipes];
-        localStorage.setItem('clean_recipes', JSON.stringify(recipes));
-
-        renderSiteList();
-        renderRecipes();
-        showToast(`Successfully indexed ${parsedRecipes.length} recipes for ${site.name}!`);
-
-      } catch (err) {
-        console.error('Indexing failed:', err);
-        showToast(`Failed to index ${site.name}: ${err.message}`, 'error');
-      }
-    }
-
-    function renderSiteList() {
-      const listEl = document.getElementById('siteList');
-      listEl.innerHTML = sites.map(site => {
-        const count = recipes.filter(r => r.siteId === site.id).length;
-        return `
-          <div class="flex items-center justify-between p-3 bg-slate-100 rounded-lg border border-slate-200">
-            <div>
-              <h4 class="font-semibold text-slate-900 text-sm">${site.name}</h4>
-              <p class="text-xs text-slate-500">${count} recipes indexed</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="indexSite('${site.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded text-xs font-medium transition">Index</button>
-              <button onclick="deleteSite('${site.id}')" class="text-red-600 hover:text-red-800 p-1 text-xs">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderRecipes(items = recipes) {
-      const grid = document.getElementById('recipeGrid');
-      if (items.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-12 text-slate-500">
-            No recipes indexed yet. Open <strong>Manage Sites</strong> and click <strong>Index</strong> to pull recipes from your feeds.
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = items.map(recipe => `
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+    <section id="recipe-view" aria-labelledby="recipe-title" hidden>
+      <p><a href="#/">← Back to search</a></p>
+      <article class="recipe-detail">
+        <div class="recipe-heading">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-1 rounded">${recipe.siteName}</span>
-            <h3 class="font-bold text-slate-900 mt-2 text-lg line-clamp-2">${recipe.title}</h3>
+            <p id="recipe-source" class="eyebrow"></p>
+            <h1 id="recipe-title"></h1>
+            <p id="recipe-description"></p>
+            <p id="recipe-meta" class="meta"></p>
+            <p><a id="recipe-original" target="_blank" rel="noopener noreferrer">View the original recipe</a></p>
           </div>
-          <a href="${recipe.link}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center gap-1 bg-slate-900 hover:bg-slate-800 text-white text-sm py-2 px-4 rounded-lg font-medium transition">
-            View Recipe
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </a>
+          <img id="recipe-image" alt="" referrerpolicy="no-referrer" hidden>
         </div>
-      `).join('');
-    }
 
-    function filterRecipes() {
-      const query = document.getElementById('searchInput').value.toLowerCase();
-      const filtered = recipes.filter(r => r.title.toLowerCase().includes(query) || r.siteName.toLowerCase().includes(query));
-      renderRecipes(filtered);
-    }
+        <div id="recipe-controls" class="panel controls">
+          <fieldset>
+            <legend>Serving multiplier</legend>
+            <div class="button-row" id="multiplier-buttons"></div>
+            <label class="custom-multiplier">Custom
+              <input id="custom-multiplier" type="number" min="0.1" max="20" step="0.25" inputmode="decimal">
+            </label>
+          </fieldset>
+          <label class="toggle"><input id="metric-toggle" type="checkbox" checked> Metric quantities</label>
+          <button id="print-button" type="button">Print recipe</button>
+        </div>
 
-    // Initial load
-    renderRecipes();
-  </script>
+        <div id="metadata-warning" class="notice" hidden>
+          <h2>Only metadata was captured</h2>
+          <p>The source did not provide a readable recipe to the indexer, or automated access was blocked. Use the original recipe link above.</p>
+        </div>
+
+        <div class="recipe-columns">
+          <section aria-labelledby="ingredients-heading">
+            <h2 id="ingredients-heading">Ingredients</h2>
+            <ul id="ingredient-list" class="tick-list"></ul>
+          </section>
+          <section aria-labelledby="method-heading">
+            <h2 id="method-heading">Method</h2>
+            <ol id="method-list" class="tick-list"></ol>
+          </section>
+        </div>
+      </article>
+    </section>
+
+    <section id="sources-view" aria-labelledby="sources-heading" hidden>
+      <div class="hero">
+        <h1 id="sources-heading">Recipe sources</h1>
+        <p>Permanent sources are indexed by GitHub Actions. A source added here is saved in this browser straight away; submit it to GitHub to make it permanent for everyone.</p>
+      </div>
+
+      <div class="sources-layout">
+        <section class="panel" aria-labelledby="current-sources-heading">
+          <h2 id="current-sources-heading">Current sources</h2>
+          <div id="source-list"></div>
+          <h3>Indexer health</h3>
+          <div id="health-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="add-source-heading">
+          <h2 id="add-source-heading">Add a source</h2>
+          <form id="add-source-form">
+            <label class="field"><span>Source name</span>
+              <input id="new-source-name" required maxlength="80" placeholder="Example Kitchen">
+            </label>
+            <label class="field"><span>Website URL</span>
+              <input id="new-source-site" type="url" inputmode="url" placeholder="https://example.com">
+            </label>
+            <label class="field"><span>RSS/Atom feed URL (optional)</span>
+              <input id="new-source-feed" type="url" inputmode="url" placeholder="https://example.com/feed">
+            </label>
+            <p class="hint">Provide the website, the feed, or both. HTTPS only. If no feed is given, the indexer will look for one advertised by the site.</p>
+            <button type="submit">Save in this browser</button>
+            <p id="add-source-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <h3>Move source settings</h3>
+          <div class="button-row">
+            <button id="export-sources" type="button">Export local sources</button>
+            <label class="file-button">Import local sources
+              <input id="import-sources" type="file" accept="application/json,.json">
+            </label>
+          </div>
+          <p class="hint">Export/import only affects this browser. Permanent additions use the GitHub submission link beside a local source; no access token is asked for.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p id="data-updated">CleanRecipe is a private household tool. Recipes remain attributed to their original sources.</p>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "enabled": true,
+      "feedUrls": [
+        "https://www.allrecipes.com/feed/atom"
+      ],
+      "id": "allrecipes",
+      "name": "Allrecipes",
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://www.allrecipes.com",
+      "sitemapUrls": []
+    },
+    {
+      "enabled": true,
+      "feedUrls": [
+        "https://www.bbcgoodfood.com/feed/atom"
+      ],
+      "id": "bbc-good-food",
+      "name": "BBC Good Food",
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://www.bbcgoodfood.com",
+      "sitemapUrls": []
+    },
+    {
+      "enabled": true,
+      "feedUrls": [
+        "https://www.connoisseurusveg.com/feed"
+      ],
+      "id": "connoisseurus-veg",
+      "name": "Connoisseurus Veg",
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://www.connoisseurusveg.com",
+      "sitemapUrls": []
+    },
+    {
+      "enabled": true,
+      "feedUrls": [
+        "https://www.seriouseats.com/rss"
+      ],
+      "id": "serious-eats",
+      "name": "Serious Eats",
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://www.seriouseats.com",
+      "sitemapUrls": []
+    },
+    {
+      "enabled": true,
+      "feedUrls": [
+        "https://thecozycook.com/feed/"
+      ],
+      "id": "the-cozy-cook",
+      "name": "The Cozy Cook",
+      "note": "WordPress feed path; tag feeds under /feed/ were verified in search results, the main feed still needs its first live indexer run to confirm.",
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://thecozycook.com",
+      "sitemapUrls": []
+    }
+  ]
+}
