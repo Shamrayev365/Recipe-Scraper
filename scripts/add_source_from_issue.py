@@ -80,7 +80,10 @@ def add_source(sources_path: Path, fields: dict[str, str]) -> tuple[bool, dict]:
         "feedUrls": [feed_url] if feed_url else [],
         "sitemapUrls": [],
         "enabled": True,
-        "requestDelaySeconds": 1,
+        "requestDelaySeconds": 0.5,
+        "processBudget": 150,
+        "sitemapUrlLimit": 5000,
+        "sitemapFileLimit": 100,
     }
     sources.append(source)
     sources.sort(key=lambda item: item.get("name", "").lower())

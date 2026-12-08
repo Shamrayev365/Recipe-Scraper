@@ -112,8 +112,36 @@ function slugify(value) {
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "source";
 }
 
+function normaliseDataPayload(searchPayload, legacyPayload) {
+  if (searchPayload && Array.isArray(searchPayload.recipes)) {
+    return {
+      recipes: searchPayload.recipes,
+      sourceHealth: Array.isArray(searchPayload.sourceHealth) ? searchPayload.sourceHealth : [],
+      generatedAt: searchPayload.generatedAt || "",
+      sharded: true
+    };
+  }
+  if (legacyPayload && Array.isArray(legacyPayload.recipes)) {
+    return {
+      recipes: legacyPayload.recipes,
+      sourceHealth: Array.isArray(legacyPayload.sourceHealth) ? legacyPayload.sourceHealth : [],
+      generatedAt: legacyPayload.generatedAt || "",
+      sharded: false
+    };
+  }
+  return { recipes: [], sourceHealth: [], generatedAt: "", sharded: false };
+}
+
+function mergeRecipeBody(record, body) {
+  if (!body || typeof body !== "object") return record;
+  return { ...record, ...body, shard: record.shard || body.shard };
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { convertIngredient, convertMethodTemperature, isHttpsUrl, parseQuantity, slugify };
+  module.exports = {
+    convertIngredient, convertMethodTemperature, isHttpsUrl, parseQuantity,
+    slugify, normaliseDataPayload, mergeRecipeBody
+  };
 }
 
 if (typeof document !== "undefined") {
@@ -123,7 +151,9 @@ if (typeof document !== "undefined") {
     localSources: loadLocalSources(),
     health: [],
     currentRecipe: null,
-    multiplier: 1
+    multiplier: 1,
+    shardCache: new Map(),
+    bodyCache: new Map()
   };
 
   function loadLocalSources() {
@@ -162,24 +192,52 @@ if (typeof document !== "undefined") {
     return [...permanent, ...local].sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
   }
 
+  async function fetchJson(path) {
+    const response = await fetch(path, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`${path} could not be loaded.`);
+    return response.json();
+  }
+
   async function loadData() {
-    const [recipesResponse, sourcesResponse] = await Promise.all([
-      fetch("data/recipes.json", { cache: "no-cache" }),
-      fetch("data/sources.json", { cache: "no-cache" })
-    ]);
-    if (!recipesResponse.ok || !sourcesResponse.ok) throw new Error("Recipe data could not be loaded.");
-    const recipesPayload = await recipesResponse.json();
-    const sourcesPayload = await sourcesResponse.json();
-    state.recipes = Array.isArray(recipesPayload.recipes) ? recipesPayload.recipes : [];
-    state.health = Array.isArray(recipesPayload.sourceHealth) ? recipesPayload.sourceHealth : [];
+    const sourcesPayload = await fetchJson("data/sources.json");
+    let searchPayload = null;
+    let legacyPayload = null;
+    try {
+      searchPayload = await fetchJson("data/search-index.json");
+    } catch (_error) {
+      // Transition fallback: older deployments only have full recipes.json.
+      legacyPayload = await fetchJson("data/recipes.json");
+    }
+    if (!searchPayload || !Array.isArray(searchPayload.recipes)) {
+      legacyPayload = await fetchJson("data/recipes.json");
+    }
+    const payload = normaliseDataPayload(searchPayload, legacyPayload);
+    state.recipes = payload.recipes;
+    state.health = payload.sourceHealth;
     state.permanentSources = Array.isArray(sourcesPayload.sources) ? sourcesPayload.sources : [];
-    if (recipesPayload.generatedAt) {
+    if (payload.generatedAt) {
       document.getElementById("data-updated").textContent =
-        `Recipe index updated ${new Date(recipesPayload.generatedAt).toLocaleString("en-GB")}. Recipes remain attributed to their original sources.`;
+        `Recipe index updated ${new Date(payload.generatedAt).toLocaleString("en-GB")}. Recipes remain attributed to their original sources.`;
     }
     populateSourceFilter();
     renderSources();
     route();
+  }
+
+  async function loadRecipeBody(recipe) {
+    if (!recipe || recipe.ingredients || recipe.method) return recipe;
+    if (state.bodyCache.has(recipe.id)) return state.bodyCache.get(recipe.id);
+    if (!recipe.shard) return recipe;
+    if (!state.shardCache.has(recipe.shard)) {
+      state.shardCache.set(recipe.shard, fetchJson(recipe.shard).catch(() => null));
+    }
+    const shardPayload = await state.shardCache.get(recipe.shard);
+    const body = shardPayload && shardPayload.recipes ? shardPayload.recipes[recipe.id] : null;
+    const merged = mergeRecipeBody(recipe, body);
+    state.bodyCache.set(recipe.id, merged);
+    const index = state.recipes.findIndex(item => item.id === recipe.id);
+    if (index >= 0) state.recipes[index] = merged;
+    return merged;
   }
 
   function populateSourceFilter() {
@@ -194,13 +252,13 @@ if (typeof document !== "undefined") {
 
   function searchableText(recipe) {
     return [recipe.title, recipe.description, recipe.sourceName,
-      ...(recipe.categories || []), ...(recipe.ingredients || [])]
+      ...(recipe.categories || []), ...(recipe.ingredients || []), recipe.ingredientText || ""]
       .join(" ").toLowerCase();
   }
 
   function relevance(recipe, tokens) {
     const title = (recipe.title || "").toLowerCase();
-    const ingredients = (recipe.ingredients || []).join(" ").toLowerCase();
+    const ingredients = [...(recipe.ingredients || []), recipe.ingredientText || ""].join(" ").toLowerCase();
     return tokens.reduce((score, token) =>
       score + (title.includes(token) ? 5 : 0) + (ingredients.includes(token) ? 2 : 0) + 1, 0);
   }
@@ -405,6 +463,11 @@ if (typeof document !== "undefined") {
       row.append(element("h3", "", record.sourceName || record.sourceId || "Source"));
       row.append(element("p", "",
         `${record.status || "unknown"} · ${record.extracted || 0} full, ${record.partial || 0} partial, ${record.metadataOnly || 0} metadata-only`));
+      if (record.candidatesDiscovered !== undefined) {
+        row.append(element("p", "hint",
+          `${record.candidatesDiscovered || 0} candidates · ${record.filteredOut || 0} filtered out · ` +
+          `${record.processedThisRun || 0} processed · ${record.queuedRemaining || 0} queued for backfill`));
+      }
       if (record.lastCheckedAt) row.append(element("p", "hint", `Last checked ${new Date(record.lastCheckedAt).toLocaleString("en-GB")}`));
       if (record.lastError) row.append(element("p", "hint", `Latest issue: ${record.lastError}`));
       health.append(row);
@@ -426,6 +489,9 @@ if (typeof document !== "undefined") {
         showView("recipe");
         renderRecipe(recipe);
         window.scrollTo(0, 0);
+        loadRecipeBody(recipe).then(fullRecipe => {
+          if (location.hash === `#/recipe/${encodeURIComponent(id)}`) renderRecipe(fullRecipe);
+        }).catch(() => {});
         return;
       }
     }
@@ -542,6 +608,6 @@ if (typeof document !== "undefined") {
     document.getElementById("result-summary").textContent = error.message;
     document.getElementById("empty-state").hidden = false;
     document.getElementById("empty-message").textContent =
-      "Check that data/recipes.json and data/sources.json were deployed with the site.";
+      "Check that data/search-index.json (or legacy data/recipes.json) and data/sources.json were deployed with the site.";
   });
 }

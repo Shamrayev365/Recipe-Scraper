@@ -14,7 +14,6 @@ import argparse
 import hashlib
 import html
 import json
-import os
 import re
 import sys
 import time
@@ -23,7 +22,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -132,6 +131,51 @@ def canonicalise_url(value: str) -> str:
 
 def recipe_id(url: str) -> str:
     return hashlib.sha256(canonicalise_url(url).encode("utf-8")).hexdigest()[:20]
+
+
+DEFAULT_EXCLUDE_PATH_PATTERNS = (
+    r"^/(?:about|advertisement-features|articles|author|category|collections|"
+    r"competitions|contact|feed|gallery|news|page|privacy|reviews|tag|videos|"
+    r"wp-admin|wp-content|wp-json)(?:/|$)",
+)
+
+
+def url_matches_source(url: str, source: dict[str, Any]) -> bool:
+    """Apply per-source recipe URL include/exclude patterns to the path."""
+    try:
+        path = urllib.parse.urlsplit(canonicalise_url(url)).path or "/"
+    except ValueError:
+        return False
+    excludes = source.get("excludePathPatterns")
+    if excludes is None:
+        excludes = DEFAULT_EXCLUDE_PATH_PATTERNS
+    for pattern in excludes or []:
+        try:
+            if re.search(pattern, path, re.I):
+                return False
+        except re.error:
+            continue
+    includes = source.get("includePathPatterns") or []
+    if not includes:
+        return path != "/"
+    for pattern in includes:
+        try:
+            if re.search(pattern, path, re.I):
+                return True
+        except re.error:
+            continue
+    return False
+
+
+def parse_iso_datetime(value: str) -> datetime | None:
+    parsed = parse_date(value or "")
+    if not parsed:
+        return None
+    return datetime.fromisoformat(parsed.replace("Z", "+00:00"))
+
+
+def iso_after(base: datetime, **kwargs: Any) -> str:
+    return (base + timedelta(**kwargs)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def absolute_https_url(value: str, base: str) -> str:
@@ -511,6 +555,11 @@ class RecipeHTMLParser(HTMLParser):
             return "yield"
         if itemprop == "image":
             return "image"
+        # BBC Good Food / Immediate Media recipe DOM conventions.
+        if re.search(r"(recipe-ingredients__list-item|ingredients-list__item|recipe__ingredients)", classes):
+            return "ingredients"
+        if re.search(r"(recipe-method__list-item|method-steps__item|recipe__method)", classes):
+            return "method"
         # WP Recipe Maker and Tasty Recipes class conventions.
         if re.search(r"(wprm-recipe-ingredient|tasty-recipes-ingredients)", classes):
             # Container elements can duplicate their li children; the caller
@@ -527,10 +576,108 @@ class RecipeHTMLParser(HTMLParser):
         return None
 
 
+def _embedded_ingredient_list(value: Any) -> list[str]:
+    output: list[str] = []
+    if isinstance(value, list):
+        for item in value:
+            if isinstance(item, dict):
+                parts = [
+                    clean_text(item.get(key))
+                    for key in ("quantity", "amount", "unit", "ingredient", "name", "text", "description", "note")
+                ]
+                # Avoid repeating a full text field alongside its components.
+                text = clean_text(item.get("text") or item.get("description"))
+                if text and not item.get("ingredient") and not item.get("name"):
+                    output.append(text)
+                else:
+                    joined = clean_text(" ".join(part for part in parts if part))
+                    if joined:
+                        output.append(joined)
+            else:
+                output.extend(_string_list(item))
+    elif value is not None:
+        output.extend(_string_list(value))
+    return [item for item in output if item]
+
+
+def find_embedded_recipe(html_text: str) -> dict[str, Any] | None:
+    """Find Recipe data in __NEXT_DATA__/application-json embedded state."""
+    scripts = re.findall(
+        r"<script[^>]*(?:id=[\"']__NEXT_DATA__[\"']|type=[\"']application/json[\"'])[^>]*>(.*?)</script>",
+        html_text, re.I | re.S,
+    )
+    candidates: list[dict[str, Any]] = []
+
+    def visit(node: Any, depth: int = 0) -> None:
+        if depth > 14:
+            return
+        if isinstance(node, list):
+            for item in node[:200]:
+                visit(item, depth + 1)
+        elif isinstance(node, dict):
+            ingredients = node.get("recipeIngredient") or node.get("ingredients")
+            method = (
+                node.get("recipeInstructions") or node.get("instructions")
+                or node.get("method") or node.get("steps")
+            )
+            if _is_recipe_type(node.get("@type")) or (ingredients and method):
+                candidates.append(node)
+            for value in node.values():
+                if isinstance(value, (dict, list)):
+                    visit(value, depth + 1)
+
+    for script in scripts:
+        try:
+            visit(json.loads(html.unescape(script).strip()))
+        except (json.JSONDecodeError, TypeError):
+            continue
+    if not candidates:
+        return None
+    return max(candidates, key=lambda item: (
+        bool(item.get("recipeIngredient") or item.get("ingredients")),
+        bool(item.get("recipeInstructions") or item.get("instructions") or item.get("method") or item.get("steps")),
+        len(clean_text(item.get("name") or item.get("title"))),
+    ))
+
+
+def normalise_embedded_recipe(data: dict[str, Any], fallback: dict[str, Any]) -> dict[str, Any]:
+    if _is_recipe_type(data.get("@type")) and (data.get("recipeIngredient") or data.get("recipeInstructions")):
+        recipe = normalise_jsonld_recipe(data, fallback)
+        recipe["extractionMethod"] = "embedded-json"
+        return recipe
+    ingredients = _embedded_ingredient_list(data.get("recipeIngredient") or data.get("ingredients"))
+    method = _string_list(
+        data.get("recipeInstructions") or data.get("instructions")
+        or data.get("method") or data.get("steps")
+    )
+    recipe = dict(fallback)
+    recipe.update({
+        "title": clean_text(data.get("name") or data.get("title")) or fallback.get("title", ""),
+        "description": clean_text(data.get("description") or data.get("summary"))[:1000] or fallback.get("description", ""),
+        "image": _image_url(data.get("image") or data.get("imageUrl"), fallback["url"]) or fallback.get("image", ""),
+        "author": clean_text(data.get("author")),
+        "yield": clean_text(data.get("recipeYield") or data.get("yield") or data.get("servings")),
+        "prepMinutes": duration_minutes(data.get("prepTime")),
+        "cookMinutes": duration_minutes(data.get("cookTime")),
+        "totalMinutes": duration_minutes(data.get("totalTime")),
+        "ingredients": ingredients,
+        "method": method,
+        "dietary": classify_dietary(ingredients, _string_list(data.get("suitableForDiet"))),
+        "extractionStatus": "extracted" if ingredients and method else "partial",
+        "extractionMethod": "embedded-json",
+    })
+    return recipe
+
+
 def extract_recipe_from_html(html_text: str, fallback: dict[str, Any]) -> dict[str, Any]:
     jsonld = find_recipe_jsonld(html_text)
     if jsonld:
         recipe = normalise_jsonld_recipe(jsonld, fallback)
+        if recipe["ingredients"] or recipe["method"]:
+            return recipe
+    embedded = find_embedded_recipe(html_text)
+    if embedded:
+        recipe = normalise_embedded_recipe(embedded, fallback)
         if recipe["ingredients"] or recipe["method"]:
             return recipe
     parser = RecipeHTMLParser()
@@ -833,15 +980,85 @@ def discover_feed_urls(html_text: str, base: str) -> list[str]:
     return urls
 
 
+def _source_budget(source: dict[str, Any], key: str, default: int, override: int | None) -> int:
+    try:
+        value = int(source.get(key, default))
+    except (TypeError, ValueError):
+        value = default
+    if override is not None:
+        value = min(value, override)
+    return max(0, value)
+
+
+def _initial_source_state(
+    source: dict[str, Any],
+    existing_by_url: dict[str, dict[str, Any]],
+    saved: dict[str, Any] | None,
+    now: datetime,
+) -> dict[str, Any]:
+    state = dict(saved or {})
+    urls = dict(state.get("urls") or {})
+    # Migration: every recipe already in recipes.json/shards is known, so the
+    # first Phase 1 run backfills unseen URLs instead of repeating batch one.
+    for url, recipe in existing_by_url.items():
+        if recipe.get("sourceId") != source["id"] or url in urls:
+            continue
+        status = recipe.get("extractionStatus") or "metadata"
+        checked = parse_iso_datetime(recipe.get("lastCheckedAt", "")) or now
+        if status == "extracted":
+            next_retry = checked + timedelta(days=30)
+        elif recipe.get("lastError"):
+            next_retry = checked + timedelta(days=7)
+        elif status == "partial":
+            next_retry = checked + timedelta(days=7)
+        else:
+            next_retry = checked + timedelta(days=14)
+        urls[url] = {
+            "status": status,
+            "attempts": 1,
+            "lastAttemptAt": recipe.get("lastCheckedAt", ""),
+            "lastSuccessAt": recipe.get("lastCheckedAt", "") if status == "extracted" else "",
+            "nextRetryAt": iso_after(next_retry),
+            "lastError": recipe.get("lastError", ""),
+        }
+    state["urls"] = urls
+    state["pendingUrls"] = list(dict.fromkeys(state.get("pendingUrls") or []))
+    sitemap = dict(state.get("sitemap") or {})
+    sitemap.setdefault("queue", [])
+    sitemap.setdefault("seen", [])
+    sitemap.setdefault("complete", False)
+    state["sitemap"] = sitemap
+    return state
+
+
+def _retry_delay_days(status: str, attempts: int, http_status: int | None) -> int:
+    if status == "extracted":
+        return 30
+    if http_status in {401, 403, 429}:
+        return min(30, 7 * (2 ** max(0, attempts - 1)))
+    if status == "partial":
+        return 7
+    if status == "metadata":
+        return 14
+    return min(14, 2 ** max(0, attempts - 1))
+
+
 def index_source(
     source: dict[str, Any],
     existing_by_url: dict[str, dict[str, Any]],
     fetcher: Fetcher,
     *,
-    max_recipes: int,
-    max_sitemap_urls: int,
-) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    started = utc_now()
+    max_recipes: int | None = None,
+    max_sitemap_urls: int | None = None,
+    source_state: dict[str, Any] | None = None,
+    now: datetime | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
+    now = now or datetime.now(timezone.utc)
+    started = iso_after(now)
+    process_budget = _source_budget(source, "processBudget", 80, max_recipes)
+    sitemap_url_limit = _source_budget(source, "sitemapUrlLimit", 300, max_sitemap_urls)
+    sitemap_file_limit = _source_budget(source, "sitemapFileLimit", 20, None)
+    state = _initial_source_state(source, existing_by_url, source_state, now)
     health: dict[str, Any] = {
         "sourceId": source["id"],
         "sourceName": source["name"],
@@ -849,203 +1066,475 @@ def index_source(
         "lastCheckedAt": started,
         "lastSuccessAt": "",
         "lastError": "",
+        "errors": [],
+        "candidatesDiscovered": 0,
+        "filteredOut": 0,
+        "queuedRemaining": 0,
+        "processedThisRun": 0,
+        "unseenProcessed": 0,
+        "retryProcessed": 0,
         "discovered": 0,
         "extracted": 0,
         "partial": 0,
         "metadataOnly": 0,
         "blocked": 0,
+        "processBudget": process_budget,
     }
-    discovered: dict[str, dict[str, Any]] = {}
     errors: list[str] = []
+    delay = float(source.get("requestDelaySeconds", 1))
+
+    # Candidate pool: pending backfill URLs first as stubs, feed metadata
+    # replaces stubs, then newly discovered sitemap URLs are appended.
+    candidates: dict[str, dict[str, Any]] = {}
+    candidate_order: dict[str, int] = {}
+    filtered_urls: set[str] = set()
+
+    def add_candidate(recipe: dict[str, Any], *, front: bool = False) -> None:
+        url = recipe.get("url", "")
+        try:
+            url = canonicalise_url(url)
+        except ValueError:
+            return
+        if not url_matches_source(url, source):
+            filtered_urls.add(url)
+            return
+        recipe = dict(recipe)
+        recipe["url"] = url
+        recipe["id"] = recipe_id(url)
+        if url not in candidates:
+            candidate_order[url] = len(candidate_order)
+            candidates[url] = recipe
+        elif richness(recipe) > richness(candidates[url]) or recipe.get("description"):
+            candidates[url] = {**candidates[url], **recipe}
+        if front:
+            candidate_order[url] = -1000000 + len(candidate_order)
+
+    for url in state["pendingUrls"]:
+        add_candidate({
+            "id": recipe_id(url) if url else "",
+            "title": slugify(urllib.parse.urlsplit(url).path.strip("/").split("/")[-1]).replace("-", " ").title(),
+            "description": "", "url": url, "image": "",
+            "sourceId": source["id"], "sourceName": source["name"],
+            "publishedAt": "", "categories": [], "ingredients": [], "method": [],
+            "extractionStatus": "metadata", "extractionMethod": "pending",
+        })
+
     feed_urls = list(source.get("feedUrls") or [])
     if source.get("feedUrl"):
         feed_urls.append(source["feedUrl"])
-    # If only a site URL was supplied, discover its advertised feed.
     if not feed_urls and source.get("siteUrl"):
         try:
             body, final_url, _ = fetcher.fetch(
-                source["siteUrl"], accept="text/html,application/xhtml+xml",
-                delay=float(source.get("requestDelaySeconds", 1)),
+                source["siteUrl"], accept="text/html,application/xhtml+xml", delay=delay,
             )
             feed_urls = discover_feed_urls(body.decode("utf-8", "replace"), final_url)
-        except Exception as error:  # source health records the failure
+        except Exception as error:
             errors.append(f"Feed discovery: {error}")
     for feed_url in feed_urls:
         try:
             body, _, not_modified = fetcher.fetch(
                 feed_url,
                 accept="application/atom+xml,application/rss+xml,application/xml,text/xml",
-                delay=float(source.get("requestDelaySeconds", 1)),
+                delay=delay,
             )
             if not_modified:
                 continue
             for recipe in parse_feed(body, source):
-                discovered[recipe["url"]] = recipe
+                add_candidate(recipe, front=True)
         except Exception as error:
             errors.append(f"Feed {feed_url}: {error}")
-    # Sitemaps advertised in robots.txt, plus any explicitly configured.
-    sitemap_urls = list(source.get("sitemapUrls") or [])
-    if source.get("siteUrl"):
+
+    # Sitemap traversal resumes from the saved queue.  Once complete, the
+    # next run starts again (conditional requests make this cheap) so new
+    # historical shards and new recipes are eventually discovered.
+    sitemap_state = state["sitemap"]
+    if sitemap_state.get("complete"):
+        sitemap_state["queue"] = []
+        sitemap_state["seen"] = []
+        sitemap_state["complete"] = False
+    queue: list[str] = list(dict.fromkeys(sitemap_state.get("queue") or []))
+    seen_sitemaps: set[str] = set(sitemap_state.get("seen") or [])
+    configured = list(source.get("sitemapUrls") or [])
+    for url in configured:
+        if url not in queue and url not in seen_sitemaps:
+            queue.append(url)
+    if source.get("siteUrl") and not queue and not seen_sitemaps:
         robots_url = urllib.parse.urljoin(source["siteUrl"].rstrip("/") + "/", "robots.txt")
         try:
             body, final_url, not_modified = fetcher.fetch(
-                robots_url, accept="text/plain", retries=0,
-                delay=float(source.get("requestDelaySeconds", 1)),
+                robots_url, accept="text/plain", retries=0, delay=delay,
             )
             if not not_modified:
                 for url in parse_robots_sitemaps(body.decode("utf-8", "replace"), final_url):
-                    if url not in sitemap_urls:
-                        sitemap_urls.append(url)
+                    if url not in queue:
+                        queue.append(url)
         except Exception:
-            pass  # Robots is a discovery aid, not a reason to fail the source.
-    sitemap_queue = list(sitemap_urls)
-    seen_sitemaps: set[str] = set()
-    sitemap_pages: list[str] = []
-    while sitemap_queue and len(sitemap_pages) < max_sitemap_urls and len(seen_sitemaps) < 20:
-        sitemap_url = sitemap_queue.pop(0)
+            pass
+    sitemap_pages_seen = 0
+    files_fetched = 0
+    while queue and files_fetched < sitemap_file_limit and sitemap_pages_seen < sitemap_url_limit:
+        sitemap_url = queue.pop(0)
         if sitemap_url in seen_sitemaps:
             continue
         seen_sitemaps.add(sitemap_url)
+        files_fetched += 1
         try:
             body, _, not_modified = fetcher.fetch(
-                sitemap_url, accept="application/xml,text/xml", retries=1,
-                delay=float(source.get("requestDelaySeconds", 1)),
+                sitemap_url, accept="application/xml,text/xml", retries=1, delay=delay,
             )
             if not_modified:
                 continue
             pages, nested = parse_sitemap(body)
-            sitemap_pages.extend(pages)
-            sitemap_queue.extend(url for url in nested if url not in seen_sitemaps)
+            for url in nested:
+                if url not in seen_sitemaps and url not in queue:
+                    queue.append(url)
+            for url in pages:
+                if sitemap_pages_seen >= sitemap_url_limit:
+                    # Keep the remainder discoverable next run by not
+                    # marking this sitemap as fully consumed.
+                    seen_sitemaps.discard(sitemap_url)
+                    if sitemap_url not in queue:
+                        queue.insert(0, sitemap_url)
+                    break
+                sitemap_pages_seen += 1
+                add_candidate({
+                    "id": recipe_id(url),
+                    "title": slugify(urllib.parse.urlsplit(url).path.strip("/").split("/")[-1]).replace("-", " ").title(),
+                    "description": "", "url": url, "image": "",
+                    "sourceId": source["id"], "sourceName": source["name"],
+                    "publishedAt": "", "categories": [], "ingredients": [], "method": [],
+                    "extractionStatus": "metadata", "extractionMethod": "sitemap",
+                })
         except Exception as error:
             errors.append(f"Sitemap {sitemap_url}: {error}")
-    # Prefer feed items (they carry metadata), then fill from sitemap URLs
-    # that look like recipe/post pages rather than category archives.
-    for url in sitemap_pages:
-        if len(discovered) >= max_recipes:
-            break
-        path = urllib.parse.urlsplit(url).path.lower()
-        if any(part in path for part in ("/tag/", "/category/", "/author/", "/page/")):
+    sitemap_state["queue"] = queue
+    sitemap_state["seen"] = sorted(seen_sitemaps)
+    sitemap_state["complete"] = not queue
+    sitemap_state["lastTraversalAt"] = started
+
+    health["candidatesDiscovered"] = len(candidates)
+    health["filteredOut"] = len(filtered_urls)
+    health["discovered"] = len(candidates)
+
+    existing_for_source = {
+        url: recipe for url, recipe in existing_by_url.items()
+        if recipe.get("sourceId") == source["id"] and url_matches_source(url, source)
+    }
+    # Also queue due retries for known recipes even if they no longer appear
+    # in this run's feed/sitemap discovery window.
+    for url, recipe in existing_for_source.items():
+        if url not in candidates:
+            add_candidate({
+                "id": recipe.get("id") or recipe_id(url),
+                "title": recipe.get("title", ""), "description": recipe.get("description", ""),
+                "url": url, "image": recipe.get("image", ""),
+                "sourceId": source["id"], "sourceName": source["name"],
+                "publishedAt": recipe.get("publishedAt", ""),
+                "categories": recipe.get("categories", []),
+                "ingredients": [], "method": [],
+                "extractionStatus": "metadata", "extractionMethod": "retry",
+            })
+    health["candidatesDiscovered"] = len(candidates)
+    health["discovered"] = len(candidates)
+
+    unseen: list[str] = []
+    retries: list[str] = []
+    stale_extracted: list[str] = []
+    for url in sorted(candidates, key=lambda item: candidate_order.get(item, 0)):
+        record = state["urls"].get(url)
+        previous = existing_for_source.get(url)
+        if url not in existing_for_source and not record:
+            unseen.append(url)
             continue
-        if url not in discovered:
-            discovered[url] = {
-                "id": recipe_id(url),
-                "title": slugify(urllib.parse.urlsplit(url).path.strip("/").split("/")[-1]).replace("-", " ").title(),
-                "description": "",
-                "url": url,
-                "image": "",
-                "sourceId": source["id"],
-                "sourceName": source["name"],
-                "publishedAt": "",
-                "categories": [],
-                "ingredients": [],
-                "method": [],
-                "extractionStatus": "metadata",
-                "extractionMethod": "sitemap",
-            }
-    selected = list(discovered.values())[:max_recipes]
-    health["discovered"] = len(selected)
+        status = (previous or {}).get("extractionStatus") or (record or {}).get("status") or "metadata"
+        next_retry = parse_iso_datetime((record or {}).get("nextRetryAt", ""))
+        if next_retry is None:
+            checked = parse_iso_datetime((previous or {}).get("lastCheckedAt", ""))
+            next_retry = (checked + timedelta(days=30)) if checked and status == "extracted" else now
+        if next_retry <= now:
+            if status == "extracted":
+                stale_extracted.append(url)
+            else:
+                retries.append(url)
+    retries.sort(key=lambda url: (state["urls"].get(url) or {}).get("nextRetryAt", ""))
+    selected_urls = (unseen + retries + stale_extracted)[:process_budget]
+    selected_set = set(selected_urls)
+    health["queuedRemaining"] = max(
+        0, len(unseen) + len(retries) + len(stale_extracted) - len(selected_urls)
+    )
+    health["processedThisRun"] = len(selected_urls)
+    health["unseenProcessed"] = sum(url in set(unseen) for url in selected_urls)
+    health["retryProcessed"] = len(selected_urls) - health["unseenProcessed"]
+
     output: list[dict[str, Any]] = []
-    for metadata in selected:
-        previous = existing_by_url.get(metadata["url"])
+    for url in selected_urls:
+        metadata = candidates[url]
+        previous = existing_for_source.get(url)
         recipe = dict(metadata)
         recipe["lastCheckedAt"] = started
-        # Re-extract metadata/partial records and stale extracted records;
-        # fresh extracted records are kept without another page request.
-        should_fetch = True
-        if previous and previous.get("extractionStatus") == "extracted":
-            checked = parse_date(previous.get("lastCheckedAt", ""))
-            if checked:
-                age_days = (datetime.now(timezone.utc) - datetime.fromisoformat(checked.replace("Z", "+00:00"))).days
-                should_fetch = age_days >= 30
-        if should_fetch:
-            try:
-                body, final_url, not_modified = fetcher.fetch(
-                    metadata["url"], accept="text/html,application/xhtml+xml",
-                    delay=float(source.get("requestDelaySeconds", 1)),
-                )
-                if not_modified and previous:
-                    recipe = dict(previous)
+        http_status: int | None = None
+        try:
+            body, final_url, not_modified = fetcher.fetch(
+                url, accept="text/html,application/xhtml+xml", delay=delay,
+            )
+            if not_modified and previous:
+                recipe = dict(previous)
+            else:
+                fallback = dict(metadata)
+                fallback["url"] = canonicalise_url(final_url)
+                fallback["id"] = recipe_id(fallback["url"])
+                if not url_matches_source(fallback["url"], source):
+                    recipe = dict(metadata)
+                    recipe["extractionStatus"] = "metadata"
+                    recipe["lastError"] = "Redirected outside recipe URL pattern"
+                    errors.append(f"{url}: redirected outside recipe URL pattern")
                 else:
-                    fallback = dict(metadata)
-                    fallback["url"] = canonicalise_url(final_url)
-                    fallback["id"] = recipe_id(fallback["url"])
                     recipe = extract_recipe_from_html(body.decode("utf-8", "replace"), fallback)
-                recipe["lastCheckedAt"] = started
-                recipe.pop("lastError", None)
-            except Exception as error:
-                status = getattr(error, "status", None)
-                if status in {401, 403, 429}:
-                    health["blocked"] += 1
-                recipe["lastError"] = str(error)
-                errors.append(f"{metadata['url']}: {error}")
-        elif previous:
-            recipe = {**previous, **{key: value for key, value in metadata.items() if value}}
-            recipe["ingredients"] = previous.get("ingredients", [])
-            recipe["method"] = previous.get("method", [])
-            recipe["extractionStatus"] = previous.get("extractionStatus", "metadata")
-            recipe["extractionMethod"] = previous.get("extractionMethod", "")
             recipe["lastCheckedAt"] = started
+            if not recipe.get("lastError"):
+                recipe.pop("lastError", None)
+        except Exception as error:
+            http_status = getattr(error, "status", None)
+            if http_status in {401, 403, 429}:
+                health["blocked"] += 1
+            recipe["lastError"] = str(error)
+            if previous and richness(previous) > richness(recipe):
+                recipe = {**recipe, **previous, "lastCheckedAt": started, "lastError": str(error)}
+            errors.append(f"{url}: {error}")
         recipe.setdefault("dietary", classify_dietary(recipe.get("ingredients", [])))
         output.append(recipe)
-    health["extracted"] = sum(item.get("extractionStatus") == "extracted" for item in output)
-    health["partial"] = sum(item.get("extractionStatus") == "partial" for item in output)
-    health["metadataOnly"] = sum(item.get("extractionStatus") == "metadata" for item in output)
-    if output and (health["extracted"] or health["partial"]):
+
+        record = dict(state["urls"].get(url) or {})
+        attempts = int(record.get("attempts") or 0) + 1
+        status = recipe.get("extractionStatus") or "metadata"
+        if recipe.get("lastError") and status != "extracted":
+            status = "blocked" if http_status in {401, 403, 429} else "error"
+        record.update({
+            "status": status,
+            "attempts": attempts,
+            "lastAttemptAt": started,
+            "nextRetryAt": iso_after(now, days=_retry_delay_days(status, attempts, http_status)),
+            "lastError": recipe.get("lastError", ""),
+        })
+        if recipe.get("extractionStatus") == "extracted" and not recipe.get("lastError"):
+            record["lastSuccessAt"] = started
+        state["urls"][recipe.get("url", url)] = record
+        if recipe.get("url") != url:
+            state["urls"][url] = record
+
+    # Pending = unseen candidates not processed this run.  Known retry URLs
+    # are tracked in urls/nextRetryAt rather than pendingUrls.
+    state["pendingUrls"] = [url for url in unseen if url not in selected_set]
+
+    catalogue = merge_recipes(list(existing_for_source.values()), output)
+    health["extracted"] = sum(item.get("extractionStatus") == "extracted" for item in catalogue)
+    health["partial"] = sum(item.get("extractionStatus") == "partial" for item in catalogue)
+    health["metadataOnly"] = sum(item.get("extractionStatus") == "metadata" for item in catalogue)
+    if catalogue and (health["extracted"] or health["partial"]):
         health["status"] = "ok" if not errors else "degraded"
         health["lastSuccessAt"] = started
-    elif output:
+    elif catalogue or candidates:
         health["status"] = "degraded"
         health["lastSuccessAt"] = started
-    elif discovered:
-        health["status"] = "degraded"
     if errors:
+        health["errors"] = errors[:10]
         health["lastError"] = "; ".join(errors[:5])[:1000]
-    return output, health
+    return output, health, state
+
+
+SHARD_SIZE = 250
+SEARCH_FIELDS = (
+    "id", "title", "description", "url", "image", "sourceId", "sourceName",
+    "publishedAt", "categories", "dietary", "extractionStatus",
+    "extractionMethod", "totalMinutes", "prepMinutes", "cookMinutes", "yield",
+)
+
+
+def load_existing_recipes(recipes_path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Load full legacy recipes.json or a Phase 1 manifest plus shards."""
+    payload = load_json(recipes_path, {"recipes": [], "sourceHealth": []})
+    if not isinstance(payload, dict):
+        return {}, []
+    recipes = payload.get("recipes")
+    if isinstance(recipes, list) and recipes:
+        return payload, recipes
+    shard_paths = payload.get("shards") or []
+    loaded: list[dict[str, Any]] = []
+    for shard in shard_paths:
+        shard_text = str(shard)
+        relative = shard_text[5:] if shard_text.startswith("data/") else shard_text
+        candidates = [
+            recipes_path.parent / relative,
+            recipes_path.parent.parent / shard_text,
+            recipes_path.parent / Path(shard_text).name,
+        ]
+        shard_path = next((path for path in candidates if path.exists()), candidates[0])
+        shard_payload = load_json(shard_path, {})
+        shard_recipes = shard_payload.get("recipes") if isinstance(shard_payload, dict) else None
+        if isinstance(shard_recipes, dict):
+            loaded.extend(shard_recipes.values())
+        elif isinstance(shard_recipes, list):
+            loaded.extend(shard_recipes)
+    if loaded:
+        return payload, loaded
+    return payload, recipes if isinstance(recipes, list) else []
+
+
+def build_shards(
+    recipes: list[dict[str, Any]],
+    *,
+    generated_at: str,
+    source_health: list[dict[str, Any]],
+    shard_size: int = SHARD_SIZE,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, Any]]]:
+    """Return (manifest, search index, {relative shard path: payload})."""
+    ordered = sorted(recipes, key=lambda item: item.get("id", ""))
+    shards: dict[str, dict[str, Any]] = {}
+    search_recipes: list[dict[str, Any]] = []
+    for offset in range(0, max(len(ordered), 1), shard_size):
+        chunk = ordered[offset:offset + shard_size]
+        shard_name = f"recipe-shards/shard-{offset // shard_size:03d}.json"
+        shards[shard_name] = {
+            "schemaVersion": 2,
+            "generatedAt": generated_at,
+            "recipes": {recipe["id"]: recipe for recipe in chunk},
+        }
+        for recipe in chunk:
+            record = {field: recipe.get(field) for field in SEARCH_FIELDS}
+            record["ingredientText"] = " ".join(recipe.get("ingredients") or [])
+            record["shard"] = f"data/{shard_name}"
+            search_recipes.append(record)
+    # Preserve catalogue order (newest first) in the search index.
+    by_id = {record["id"]: record for record in search_recipes}
+    search_recipes = [by_id[recipe["id"]] for recipe in recipes if recipe.get("id") in by_id]
+    shard_paths = [f"data/{name}" for name in shards]
+    manifest = {
+        "schemaVersion": 2,
+        "generatedAt": generated_at,
+        "seed": not recipes,
+        "searchIndex": "data/search-index.json",
+        "shards": shard_paths,
+        "recipeCount": len(recipes),
+        "sourceHealth": source_health,
+    }
+    search_index = {
+        "schemaVersion": 2,
+        "generatedAt": generated_at,
+        "seed": not recipes,
+        "shards": shard_paths,
+        "recipeCount": len(recipes),
+        "recipes": search_recipes,
+        "sourceHealth": source_health,
+    }
+    return manifest, search_index, shards
+
+
+def write_sharded_data(
+    recipes_path: Path,
+    recipes: list[dict[str, Any]],
+    *,
+    generated_at: str,
+    source_health: list[dict[str, Any]],
+) -> bool:
+    manifest, search_index, shards = build_shards(
+        recipes, generated_at=generated_at, source_health=source_health)
+    data_dir = recipes_path.parent
+    changed = False
+    changed |= write_json_if_changed(data_dir / "search-index.json", search_index)
+    for relative, payload in shards.items():
+        changed |= write_json_if_changed(data_dir / relative, payload)
+    shard_dir = data_dir / "recipe-shards"
+    if shard_dir.exists():
+        expected = {Path(name).name for name in shards}
+        for existing in shard_dir.glob("shard-*.json"):
+            if existing.name not in expected:
+                existing.unlink()
+                changed = True
+    changed |= write_json_if_changed(recipes_path, manifest)
+    return changed
+
+
+def prune_non_matching(
+    recipes: list[dict[str, Any]],
+    sources_by_id: dict[str, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], int]:
+    kept: list[dict[str, Any]] = []
+    pruned = 0
+    for recipe in recipes:
+        source = sources_by_id.get(recipe.get("sourceId", ""))
+        if source and not url_matches_source(recipe.get("url", ""), source):
+            if recipe.get("extractionStatus") != "extracted":
+                pruned += 1
+                continue
+        kept.append(recipe)
+    return kept, pruned
 
 
 def run_index(args: argparse.Namespace) -> int:
     sources_payload = load_json(args.sources, {"sources": []})
-    sources = [source for source in sources_payload.get("sources", []) if source.get("enabled", True)]
-    existing_payload = load_json(args.recipes, {"recipes": [], "sourceHealth": []})
-    existing = existing_payload.get("recipes", [])
+    all_sources = sources_payload.get("sources", [])
+    sources = [source for source in all_sources if source.get("enabled", True)]
+    sources_by_id = {source["id"]: source for source in all_sources if source.get("id")}
+    existing_payload, existing = load_existing_recipes(args.recipes)
+    existing, pruned = prune_non_matching(existing, sources_by_id)
+    if pruned:
+        print(f"Pruned {pruned} non-matching metadata records.")
     existing_by_url = {}
     for recipe in existing:
         try:
             existing_by_url[canonicalise_url(recipe.get("url", ""))] = recipe
         except ValueError:
             continue
-    state = load_json(args.state, {})
-    fetcher = Fetcher(state, timeout=args.timeout, max_bytes=args.max_bytes)
+    fetch_state = load_json(args.state, {})
+    fetcher = Fetcher(fetch_state, timeout=args.timeout, max_bytes=args.max_bytes)
+    index_state = load_json(args.index_state, {"schemaVersion": 1, "sources": {}})
+    if not isinstance(index_state, dict):
+        index_state = {"schemaVersion": 1, "sources": {}}
+    index_state["schemaVersion"] = 1
+    index_state.setdefault("sources", {})
     incoming: list[dict[str, Any]] = []
     health_records: list[dict[str, Any]] = []
     for source in sources:
         print(f"Indexing {source['name']}…", flush=True)
-        recipes, health = index_source(
+        recipes, health, source_state = index_source(
             source, existing_by_url, fetcher,
             max_recipes=args.max_recipes_per_source,
             max_sitemap_urls=args.max_sitemap_urls,
+            source_state=index_state["sources"].get(source["id"]),
         )
+        index_state["sources"][source["id"]] = source_state
         print(
-            f"  discovered={health['discovered']} extracted={health['extracted']} "
-            f"partial={health['partial']} metadata={health['metadataOnly']} status={health['status']}",
+            f"  candidates={health['candidatesDiscovered']} filtered={health['filteredOut']} "
+            f"processed={health['processedThisRun']} queued={health['queuedRemaining']} "
+            f"extracted={health['extracted']} partial={health['partial']} "
+            f"metadata={health['metadataOnly']} status={health['status']}",
             flush=True,
         )
         incoming.extend(recipes)
         health_records.append(health)
     merged = merge_recipes(existing, incoming)
-    payload = {
-        "schemaVersion": 1,
-        "generatedAt": existing_payload.get("generatedAt", ""),
-        "recipes": merged,
-        "sourceHealth": health_records,
-    }
-    comparable_old = {**existing_payload, "generatedAt": ""}
-    comparable_new = {**payload, "generatedAt": ""}
-    if comparable_old != comparable_new:
-        payload["generatedAt"] = utc_now()
-    changed_recipes = write_json_if_changed(args.recipes, payload)
-    changed_state = write_json_if_changed(args.state, state)
-    print(f"Recipes: {len(merged)}; data changed: {changed_recipes}; fetch state changed: {changed_state}")
+    merged, pruned_after = prune_non_matching(merged, sources_by_id)
+    generated_at = existing_payload.get("generatedAt", "") if isinstance(existing_payload, dict) else ""
+    # Decide generatedAt by comparing the would-be manifest/search content
+    # without timestamps; only advance it when catalogue/health changes.
+    manifest, search_index, _shards = build_shards(
+        merged, generated_at="", source_health=health_records)
+    old_manifest = load_json(args.recipes, {})
+    old_search = load_json(args.recipes.parent / "search-index.json", {})
+    comparable_manifest = {**manifest, "generatedAt": ""}
+    comparable_old_manifest = {**old_manifest, "generatedAt": ""} if isinstance(old_manifest, dict) else {}
+    comparable_search = {**search_index, "generatedAt": ""}
+    comparable_old_search = {**old_search, "generatedAt": ""} if isinstance(old_search, dict) else {}
+    if comparable_manifest != comparable_old_manifest or comparable_search != comparable_old_search or pruned or pruned_after:
+        generated_at = utc_now()
+    changed_recipes = write_sharded_data(
+        args.recipes, merged, generated_at=generated_at, source_health=health_records)
+    changed_state = write_json_if_changed(args.state, fetch_state)
+    changed_index_state = write_json_if_changed(args.index_state, index_state)
+    print(
+        f"Recipes: {len(merged)}; data changed: {changed_recipes}; "
+        f"fetch state changed: {changed_state}; index state changed: {changed_index_state}"
+    )
     return 0
 
 
@@ -1054,10 +1543,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--sources", type=Path, default=Path("data/sources.json"))
     parser.add_argument("--recipes", type=Path, default=Path("data/recipes.json"))
     parser.add_argument("--state", type=Path, default=Path("data/fetch-state.json"))
-    parser.add_argument("--max-recipes-per-source", type=int,
-                        default=int(os.environ.get("MAX_RECIPES_PER_SOURCE", "80")))
-    parser.add_argument("--max-sitemap-urls", type=int,
-                        default=int(os.environ.get("MAX_SITEMAP_URLS", "300")))
+    parser.add_argument("--index-state", type=Path, default=Path("data/index-state.json"))
+    # Optional manual caps only.  Per-source budgets in sources.json are the
+    # normal limits; environment variables deliberately do not override them.
+    parser.add_argument("--max-recipes-per-source", type=int, default=None)
+    parser.add_argument("--max-sitemap-urls", type=int, default=None)
     parser.add_argument("--timeout", type=float, default=20)
     parser.add_argument("--max-bytes", type=int, default=3_000_000)
     return parser

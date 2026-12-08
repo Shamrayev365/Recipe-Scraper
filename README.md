@@ -16,14 +16,16 @@ Recipe sources
             |
             v
 GitHub Actions Python indexer (scripts/indexer.py)
-  JSON-LD -> microdata/recipe-plugin markup -> metadata fallback
+  URL filtering -> unseen backfill -> due retries
+  JSON-LD -> embedded JSON -> microdata/plugin/DOM -> metadata fallback
             |
             v
-data/recipes.json + data/fetch-state.json committed to main
+data/search-index.json + data/recipe-shards/*.json
++ data/index-state.json + data/fetch-state.json committed to main
             |
             v
 GitHub Pages static app (index.html + assets/)
-  client-side search, filters, metric conversion and scaling
+  compact search index; recipe bodies loaded lazily by shard
 ```
 
 The indexer uses only the Python standard library. It applies timeouts,
@@ -32,6 +34,21 @@ conditional requests using ETag/Last-Modified where a source provides them.
 Previously extracted recipes are preserved if a later refresh is blocked or
 fails; the app shows source health and whether each recipe was fully captured,
 partly captured or metadata-only.
+
+Phase 1 adds per-source recipe URL filtering, cursor-based backfill and
+selective budgets. BBC Good Food only indexes `/recipes/...` pages (not
+advertisements, competitions, articles or collections) and processes up to
+400 candidates per run, with up to 20,000 sitemap candidate URLs considered.
+The Cozy Cook and Connoisseurus Veg process up to 150 each; Allrecipes and
+Serious Eats, which currently block GitHub Actions with HTTP 403, process up
+to 25 retries each. Budgets and URL patterns live in `data/sources.json`.
+
+`data/index-state.json` records processed URLs, pending unseen URLs, sitemap
+traversal progress and retry times. Unseen candidates are processed first,
+then due metadata/partial retries, then stale extracted recipes. Blocked
+pages back off (7, 14, then up to 30 days) rather than being marked done.
+Existing recipes from the old full `data/recipes.json` count as known during
+migration, and non-matching metadata records are pruned.
 
 Starting sources are BBC Good Food, Serious Eats, Allrecipes, The Cozy Cook
 and Connoisseurus Veg (retained from the earlier version of the app).
@@ -91,9 +108,10 @@ Serve the static app locally:
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. The seed `data/recipes.json` is intentionally
+Then open <http://localhost:8000>. The seed search index is intentionally
 empty until the first indexer run, so the app shows an explanatory empty state
-rather than fabricated recipes.
+rather than fabricated recipes. The app still falls back to a legacy full
+`data/recipes.json` if `data/search-index.json` is absent.
 
 Run the indexer locally (this fetches the configured live sources):
 
@@ -101,20 +119,21 @@ Run the indexer locally (this fetches the configured live sources):
 python scripts/indexer.py
 ```
 
-Useful limits:
+Optional manual caps (these only lower the per-source budgets):
 
 ```sh
-MAX_RECIPES_PER_SOURCE=40 MAX_SITEMAP_URLS=150 python scripts/indexer.py
+python scripts/indexer.py --max-recipes-per-source 40 --max-sitemap-urls 150
 ```
 
 ## Extraction and limitations
 
 Extraction is attempted in this order:
 
-1. RSS/Atom and sitemap discovery.
+1. RSS/Atom and sitemap discovery, filtered by per-source recipe URL patterns.
 2. schema.org `Recipe` JSON-LD, including `@graph`, arrays and `mainEntity`.
-3. Microdata and common WP Recipe Maker/Tasty Recipes markup.
-4. Metadata-only fallback with a link to the original recipe.
+3. Embedded JSON such as `__NEXT_DATA__`, searched recursively for recipe data.
+4. Microdata, WP Recipe Maker/Tasty Recipes markup and BBC recipe DOM classes.
+5. Metadata-only fallback with a link to the original recipe.
 
 No indexer can guarantee access to a site that blocks automated requests,
 requires JavaScript or a login, or changes its markup. CleanRecipe records
@@ -132,7 +151,10 @@ them as a finding aid rather than an allergen guarantee.
 
 - `index.html`, `assets/app.css`, `assets/app.js` — static app.
 - `data/sources.json` — permanent source configuration.
-- `data/recipes.json` — generated recipe index and source health.
+- `data/recipes.json` — Phase 1 manifest pointing at the search index/shards.
+- `data/search-index.json` — compact searchable records and source health.
+- `data/recipe-shards/shard-*.json` — full recipe bodies, 250 per shard.
+- `data/index-state.json` — backfill cursor, pending URLs and retry state.
 - `data/fetch-state.json` — ETag/Last-Modified state for conditional requests.
 - `scripts/indexer.py` — scheduled indexer/extractor.
 - `scripts/add_source_from_issue.py` — approved-source automation.

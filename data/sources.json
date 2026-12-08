@@ -1,60 +1,110 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "sources": [
     {
       "enabled": true,
+      "excludePathPatterns": [
+        "^/recipes(?:/|$)",
+        "^/(?:article|articles|collection|collections|gallery|galleries|how-to|kitchen-tips|news)(?:/|$)"
+      ],
       "feedUrls": [
         "https://www.allrecipes.com/feed/atom"
       ],
       "id": "allrecipes",
+      "includePathPatterns": [
+        "^/recipe/\\d+/[^/]+$",
+        "^/[^/]+-\\d{5,}$"
+      ],
       "name": "Allrecipes",
+      "processBudget": 25,
       "requestDelaySeconds": 1,
       "siteUrl": "https://www.allrecipes.com",
+      "sitemapFileLimit": 100,
+      "sitemapUrlLimit": 5000,
       "sitemapUrls": []
     },
     {
       "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:advertisement-features|competitions|articles|collections|features|guides|health|how-to|inspiration|news|reviews|videos)(?:/|$)",
+        "^/recipes/collection(?:/|$)"
+      ],
       "feedUrls": [
         "https://www.bbcgoodfood.com/feed/atom"
       ],
       "id": "bbc-good-food",
+      "includePathPatterns": [
+        "^/recipes/(?!collection(?:/|$))[^/]+$"
+      ],
       "name": "BBC Good Food",
-      "requestDelaySeconds": 1,
+      "processBudget": 400,
+      "requestDelaySeconds": 0.25,
       "siteUrl": "https://www.bbcgoodfood.com",
+      "sitemapFileLimit": 200,
+      "sitemapUrlLimit": 20000,
       "sitemapUrls": []
     },
     {
       "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|contact|feed|page|privacy|tag|wp-admin|wp-content|wp-json)(?:/|$)",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$"
+      ],
       "feedUrls": [
         "https://www.connoisseurusveg.com/feed"
       ],
       "id": "connoisseurus-veg",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
       "name": "Connoisseurus Veg",
-      "requestDelaySeconds": 1,
+      "processBudget": 150,
+      "requestDelaySeconds": 0.5,
       "siteUrl": "https://www.connoisseurusveg.com",
+      "sitemapFileLimit": 100,
+      "sitemapUrlLimit": 5000,
       "sitemapUrls": []
     },
     {
       "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|articles|collections|equipment|features|guides|how-to|news|recipes/collection|roundups|techniques)(?:/|$)"
+      ],
       "feedUrls": [
         "https://www.seriouseats.com/rss"
       ],
       "id": "serious-eats",
+      "includePathPatterns": [
+        "^/[^/]+-recipe-\\d+$",
+        "^/recipes/[^/]+$"
+      ],
       "name": "Serious Eats",
+      "processBudget": 25,
       "requestDelaySeconds": 1,
       "siteUrl": "https://www.seriouseats.com",
+      "sitemapFileLimit": 100,
+      "sitemapUrlLimit": 5000,
       "sitemapUrls": []
     },
     {
       "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|contact|feed|page|privacy|tag|wp-admin|wp-content|wp-json)(?:/|$)",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$"
+      ],
       "feedUrls": [
         "https://thecozycook.com/feed/"
       ],
       "id": "the-cozy-cook",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
       "name": "The Cozy Cook",
-      "note": "WordPress feed path; tag feeds under /feed/ were verified in search results, the main feed still needs its first live indexer run to confirm.",
-      "requestDelaySeconds": 1,
+      "processBudget": 150,
+      "requestDelaySeconds": 0.5,
       "siteUrl": "https://thecozycook.com",
+      "sitemapFileLimit": 100,
+      "sitemapUrlLimit": 5000,
       "sitemapUrls": []
     }
   ]
