@@ -33,19 +33,16 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Index recipe sources
-        env:
-          MAX_RECIPES_PER_SOURCE: "80"
-          MAX_SITEMAP_URLS: "300"
         run: python scripts/indexer.py
 
       - name: Commit updated recipe data
         run: |
-          if git diff --quiet -- data/recipes.json data/fetch-state.json; then
+          if [ -z "$(git status --porcelain -- data)" ]; then
             echo "Recipe data unchanged."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/recipes.json data/fetch-state.json
+            git add -A data
             git commit -m "Update recipe index [skip ci]"
             git push
           fi
@@ -55,7 +52,7 @@ jobs:
           mkdir -p _site/assets _site/data
           cp index.html index.js .nojekyll _site/
           cp assets/app.css assets/app.js _site/assets/
-          cp data/recipes.json data/sources.json _site/data/
+          cp -R data/. _site/data/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

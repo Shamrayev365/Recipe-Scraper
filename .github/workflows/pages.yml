@@ -29,7 +29,7 @@ jobs:
           mkdir -p _site/assets _site/data
           cp index.html index.js .nojekyll _site/
           cp assets/app.css assets/app.js _site/assets/
-          cp data/recipes.json data/sources.json _site/data/
+          cp -R data/. _site/data/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
