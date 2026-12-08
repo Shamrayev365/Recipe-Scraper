@@ -1,1 +1,1042 @@
-{}
+{
+  "https://thecozycook.com/": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:55:12 GMT"
+  },
+  "https://thecozycook.com/apple-carrot-dog-treats": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:39:25 GMT"
+  },
+  "https://thecozycook.com/bacon-brussels-sprouts": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:07:07 GMT"
+  },
+  "https://thecozycook.com/baked-bbq-chicken": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:33:31 GMT"
+  },
+  "https://thecozycook.com/beef-barley-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:12:10 GMT"
+  },
+  "https://thecozycook.com/beef-stroganoff-recipe": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:46:47 GMT"
+  },
+  "https://thecozycook.com/big-mac-salad": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:03:27 GMT"
+  },
+  "https://thecozycook.com/burrata-pasta": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:05:25 GMT"
+  },
+  "https://thecozycook.com/canned-tomatoes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 13:55:13 GMT"
+  },
+  "https://thecozycook.com/cherry-cheesecake-cupcakes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:04:04 GMT"
+  },
+  "https://thecozycook.com/chicken-alfredo-pasta": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:04:04 GMT"
+  },
+  "https://thecozycook.com/chicken-and-broccoli-stir-fry": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:16:59 GMT"
+  },
+  "https://thecozycook.com/chicken-fricassee": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:15:00 GMT"
+  },
+  "https://thecozycook.com/chicken-poblano-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:30:36 GMT"
+  },
+  "https://thecozycook.com/chicken-risotto": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:29:14 GMT"
+  },
+  "https://thecozycook.com/chinese-chicken-fingers": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:52:27 GMT"
+  },
+  "https://thecozycook.com/christmas-cookie-dip": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 13:55:14 GMT"
+  },
+  "https://thecozycook.com/copycat-texas-roadhouse-rolls": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:54:44 GMT"
+  },
+  "https://thecozycook.com/copycat-texas-roadhouse-steak-rub": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:58:40 GMT"
+  },
+  "https://thecozycook.com/corned-beef-and-cabbage": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:32:42 GMT"
+  },
+  "https://thecozycook.com/cream-of-mushroom-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:15:40 GMT"
+  },
+  "https://thecozycook.com/creamy-chicken-noodle-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:45:47 GMT"
+  },
+  "https://thecozycook.com/creamy-orange-fruit-salad": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:58:42 GMT"
+  },
+  "https://thecozycook.com/crock-pot-chicken-tacos": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:42:21 GMT"
+  },
+  "https://thecozycook.com/crock-pot-egg-scramble": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:05:15 GMT"
+  },
+  "https://thecozycook.com/denver-omelette-egg-bake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:58:24 GMT"
+  },
+  "https://thecozycook.com/easy-easter-egg-fudge": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:58:39 GMT"
+  },
+  "https://thecozycook.com/eggplant-parmesan": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:15:18 GMT"
+  },
+  "https://thecozycook.com/feed/": {
+    "etag": "",
+    "lastModified": "Sat, 05 Dec 2026 13:21:54 GMT"
+  },
+  "https://thecozycook.com/firecracker-cheez-its": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:22:24 GMT"
+  },
+  "https://thecozycook.com/french-bread-pizza-recipe": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 16:09:35 GMT"
+  },
+  "https://thecozycook.com/french-onion-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:48:36 GMT"
+  },
+  "https://thecozycook.com/french-onion-soup-meatballs": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:55:39 GMT"
+  },
+  "https://thecozycook.com/french-toast-sausage-roll-ups": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:25:34 GMT"
+  },
+  "https://thecozycook.com/garlic-butter-pasta": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:59:25 GMT"
+  },
+  "https://thecozycook.com/garlic-parmesan-chicken-pasta": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:51:28 GMT"
+  },
+  "https://thecozycook.com/guacamole": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:25:19 GMT"
+  },
+  "https://thecozycook.com/homemade-doggie-cake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:05:15 GMT"
+  },
+  "https://thecozycook.com/homemade-strawberry-banana-dog-treats": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:24:13 GMT"
+  },
+  "https://thecozycook.com/homemade-tortilla-chips": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:33:01 GMT"
+  },
+  "https://thecozycook.com/ihop-buttermilk-pancakes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:34:21 GMT"
+  },
+  "https://thecozycook.com/instant-pot-french-onion-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:55:28 GMT"
+  },
+  "https://thecozycook.com/instant-pot-hamburger-helper": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:24:14 GMT"
+  },
+  "https://thecozycook.com/jalapeno-popper-chicken": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:35:21 GMT"
+  },
+  "https://thecozycook.com/kielbasa-potato-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:25:22 GMT"
+  },
+  "https://thecozycook.com/lazy-lasagna": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 13:16:14 GMT"
+  },
+  "https://thecozycook.com/lemon-pepper-wings": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:58:47 GMT"
+  },
+  "https://thecozycook.com/lemon-ricotta-parmesan-pasta-chicken-spinach": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:25:35 GMT"
+  },
+  "https://thecozycook.com/loaded-mashed-potatoes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:35:24 GMT"
+  },
+  "https://thecozycook.com/make-ahead-freezer-breakfast-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:34:35 GMT"
+  },
+  "https://thecozycook.com/meatball-pasta": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:59:37 GMT"
+  },
+  "https://thecozycook.com/mexican-egg-scramble": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:55:27 GMT"
+  },
+  "https://thecozycook.com/mongolian-beef": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:28:59 GMT"
+  },
+  "https://thecozycook.com/nachos-recipe": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:40:11 GMT"
+  },
+  "https://thecozycook.com/olive-garden-salad-dressing": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:59:10 GMT"
+  },
+  "https://thecozycook.com/parmesan-crusted-tortellini-bites": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 13:54:53 GMT"
+  },
+  "https://thecozycook.com/pasta-milano": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:58:41 GMT"
+  },
+  "https://thecozycook.com/peanut-butter-bacon-dog-treats": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:39:31 GMT"
+  },
+  "https://thecozycook.com/peanut-butter-oatmeal-banana-dog-treats": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:52:53 GMT"
+  },
+  "https://thecozycook.com/pork-stew": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:05:33 GMT"
+  },
+  "https://thecozycook.com/post-sitemap.xml": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:58:26 GMT"
+  },
+  "https://thecozycook.com/rice-balls": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:25:21 GMT"
+  },
+  "https://thecozycook.com/robots.txt": {
+    "etag": "W/\"6a677940-8b\"",
+    "lastModified": "Mon, 27 Jul 2026 15:29:04 GMT"
+  },
+  "https://thecozycook.com/rotel-dip": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 16:09:59 GMT"
+  },
+  "https://thecozycook.com/sausage-gnocchi-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 13:35:55 GMT"
+  },
+  "https://thecozycook.com/sausage-rolls": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:50:55 GMT"
+  },
+  "https://thecozycook.com/sausage-spaghetti": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:13:20 GMT"
+  },
+  "https://thecozycook.com/sitemap_index.xml": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:58:22 GMT"
+  },
+  "https://thecozycook.com/slow-cooker-cheeseburger-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:05:31 GMT"
+  },
+  "https://thecozycook.com/slow-cooker-honey-sriracha-chicken-sliders": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:58:49 GMT"
+  },
+  "https://thecozycook.com/steak-diane": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:00:28 GMT"
+  },
+  "https://thecozycook.com/stuffed-pepper-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:43:59 GMT"
+  },
+  "https://thecozycook.com/sun-dried-tomato-pasta": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:40:32 GMT"
+  },
+  "https://thecozycook.com/sweet-cream-cheese-cranberry-tartlets": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:05:30 GMT"
+  },
+  "https://thecozycook.com/sweet-cream-cheese-wontons": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:05:31 GMT"
+  },
+  "https://thecozycook.com/sweet-potato-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 16:57:50 GMT"
+  },
+  "https://thecozycook.com/thai-basil-chicken-stir-fry": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:15:17 GMT"
+  },
+  "https://thecozycook.com/thai-chicken-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 14:07:23 GMT"
+  },
+  "https://thecozycook.com/tomato-spinach-pasta": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 16:17:53 GMT"
+  },
+  "https://thecozycook.com/tortellini-al-forno": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 13:45:11 GMT"
+  },
+  "https://thecozycook.com/turkey-shepherds-pie": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:44:22 GMT"
+  },
+  "https://thecozycook.com/turkey-white-bean-spinach-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 16:42:14 GMT"
+  },
+  "https://thecozycook.com/unstuffed-peppers": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:24:38 GMT"
+  },
+  "https://thecozycook.com/white-chicken-enchiladas": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:59:22 GMT"
+  },
+  "https://www.allrecipes.com/google-news-sitemap.xml": {
+    "etag": "",
+    "lastModified": ""
+  },
+  "https://www.allrecipes.com/robots.txt": {
+    "etag": "",
+    "lastModified": ""
+  },
+  "https://www.allrecipes.com/sitemap.xml": {
+    "etag": "",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/advertisement-features/wild-nutrition-magnesium": {
+    "etag": "32b5706841d5b9700f3cec4454e827ac7a80563a",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/competitions/hexclad-giveaway": {
+    "etag": "c91ad4422ac1cfad60fe6ee9195d46fa0408f394",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/feed/atom": {
+    "etag": "9612a01c3e437e01a9d7ba5b646f0cbee8f460bb",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/google-news.xml": {
+    "etag": "531a9fc37ecc8ce91fd46e5cf923e986224d0b07",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/howto/guide/ben-miller-on-flaming-sponges-and-the-dog-who-saved-christmas": {
+    "etag": "fb7db861d0d98859ff043bf24460c0bcabfb8814",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/howto/guide/christmas-food-swaps": {
+    "etag": "9fa71859e9b50b354c932165003ffb803a400aea",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/howto/guide/how-make-fruity-christmas-tree-decorations": {
+    "etag": "de4372494efb4c4fd3ba398cf4b6f326e6401200",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/howto/guide/how-temper-chocolate": {
+    "etag": "ca84018f279a2d0c0c598d9683e97f825d0b4b08",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/howto/guide/how-to-cook-turkey-crown": {
+    "etag": "30c59f54f6c56a19ca1d11e6da8b65c25923be75",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/howto/guide/how-to-keep-bread-fresh": {
+    "etag": "74c95ef9d7cfc8177da4d3eb04e4fb10a11e2ccd",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/howto/guide/how-to-make-cider": {
+    "etag": "8fe840538e3e94795d09fb33491b1525be678e00",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/howto/guide/oz-clarke-on-wild-wines-and-the-4000-bottle-he-forgot-to-drink": {
+    "etag": "61a3d75311c7a424397810cd80a24f46146971bd",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/howto/guide/sunday-dinner-ideas": {
+    "etag": "d659c3209ee3abffb24a330ac9f7efcf6558ea14",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/news-trends/budget-christmas-desserts": {
+    "etag": "32c9457c1b0282880cadf39edfd70c88b0f6bc36",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/news-trends/is-hexclad-worth-it": {
+    "etag": "8965ae5bd29d8c7f374f18a71a6c9657dca3fcad",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/news-trends/is-our-place-worth-it": {
+    "etag": "c86998b471a59ef97bb1f24b23cc216781f751b8",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/premium/gochujang-sausage-ragu-with-korean-rice-cakes": {
+    "etag": "8ad1ef48226a86a0314a96a53d33a112d77c66e3",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/premium/halloumi-giant-couscous-bake": {
+    "etag": "5a97d1153dc2cf022d1e8d6aceb1792ad4f19a12",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/premium/loaded-frittata-breakfast-muffins": {
+    "etag": "5a614fe94c37e1addcd099e2d1ace61b50f06418",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/premium/smashed-chicken-cutlet-with-piccata-sauce-butter-beans": {
+    "etag": "dba66b6f52acd24dcb22a30f598b6a8458a25bcd",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/baileys-cheesecake": {
+    "etag": "1b9df7bff8fa7adae9c4a74ff3a150f3c59c9103",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/balsamic-glaze": {
+    "etag": "a7c63baca327a62cccd56123dde2e149eb3be37f",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/banana-oat-muffins-with-mix-match-toppings": {
+    "etag": "3e7475e21af0d0905a5553d60be1f38106736fdd",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/best-ever-beef-bourguinon": {
+    "etag": "ea8f0a2c1c8539968bc87f9afa7b8ddf13acb030",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/coconut-rice": {
+    "etag": "949fc9eb92ef3546e510f0ce8332fa73dbe6c58f",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/creamy-mushroom-soup": {
+    "etag": "d15c0ce957174302c4f73d9a3295332ff3b817f0",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/creamy-salmon-leek-potato-traybake": {
+    "etag": "4c2ac8c2aa669f8bfd99f3dd9eb01b626d07e6b0",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/easiest-ever-seafood-risotto": {
+    "etag": "9cb77e5df08b9402505b887a7ebfaa6744d4c2be",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/flourless-chocolate-pear-cake": {
+    "etag": "6d3c44458cd19c71fc182c8aabff8c8a9db12605",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/healthy-bolognese": {
+    "etag": "5dd357af19531c3812fe795f59a7a7ce8d524be1",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/kale-salad": {
+    "etag": "408dc51cca104a1e63cf4736660435cadb082701",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/keto-brownies": {
+    "etag": "b2a06e795a96e7724de7e3507b86974afa5ee6a8",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/leek-potato-soup": {
+    "etag": "3543e591c975bb701146d49a2c363b2ec9e492a6",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/make-ahead-hearty-hotpot": {
+    "etag": "093245e01590410cc68db3cb5ed07035d4ba10c9",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/mini-cheese-onion-pasties": {
+    "etag": "c84a86019058dab9b8f3a0b55c88cb85afe21e94",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/next-level-sausage-rolls": {
+    "etag": "864c401ca6ed22e5dbcdd9d56abebec60be3ba03",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/nyc-style-hot-dogs-with-street-cart-onions": {
+    "etag": "cba6efecafa8b7bb4a3faa731d59bf1a1797ef9f",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/pbj-overnight-oats": {
+    "etag": "b34786213c5b6f38caf73f64b4b9902f99ade984",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/pesto-salmon-pasta-bake": {
+    "etag": "749d6ee0d68709f6e51edd824efc39c10480038c",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/pickled-onions": {
+    "etag": "d9b04d8f65697a63b58404426e69265fbfc3a1da",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/poached-eggs-smashed-avocado-tomatoes": {
+    "etag": "cce1ab48934a76acb847ba983b2241bc89beb331",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/roast-savoy-cabbage-with-lemon": {
+    "etag": "b83519792c717c58d8e27b70cb0a7a071433dd94",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/roasted-tomato-mascarpone-soup": {
+    "etag": "291da91d521c817b212d3c5172ba2b5b78da3139",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/roasted-vegetable-soup-with-halloumi-croutons": {
+    "etag": "5197f5bc8d6c19ee91e22203b8d6761b9bf6c979",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/scallion-pancakes": {
+    "etag": "ac049761e4db7fe7e47fa57d73813c81781433cc",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/slow-cooked-irish-stew": {
+    "etag": "61dfc6b029ed64bf9e6ffa8b4f8e584f05e21c6b",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/soy-chilli-chicken-with-peppers-peanuts": {
+    "etag": "9177b2002e071b90d7528a830a945b0709cf2a2b",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/spicy-mince-lettuce-cups": {
+    "etag": "f6ddbd7eeb854a8ad5de78e6e53e18a573ccccf9",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/spicy-red-lentil-chilli-with-guacamole-rice": {
+    "etag": "1d807e70699ff59ceeec5eeaa5489accb993644d",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/thai-green-curry-paste": {
+    "etag": "28c3d920363c848a2b4e39784b1aa0683cabbc95",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/ultimate-makeover-chocolate-mousse": {
+    "etag": "ecf7d9d4e57b4cf2bec3bbcc836f3028c2cfb7c9",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/vegan-cupcakes-2": {
+    "etag": "ad25b6e4fa1df2bb9a9e2e83bba1434288b37032",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/vegan-katsu-curry": {
+    "etag": "e194b150f433094af2fb2c0f529b4c4d5ef140a4",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/recipes/wild-mushroom-chicken-bacon-risotto": {
+    "etag": "3f60f35b60992f560b37121780c6ff101a532a08",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-air-fryers": {
+    "etag": "5182a247e2d718bc7d494412d6cd030852c4681e",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-bean-cup-coffee-machines": {
+    "etag": "5048c10e9ea6986654e257186b43ee80aadab358",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-bread-makers": {
+    "etag": "db14dd56293828988e51f025d5a6f69a411e8232",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-cast-iron-skillet-pans": {
+    "etag": "7e2b430674864802b290384063fdbe59ac484b64",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-cheese-hampers": {
+    "etag": "6c84ef9d97e4bfe65571ab99ba8954f5ddea13c3",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-coffee-beans": {
+    "etag": "f9d27ceaf4be5a994f10ae9a102e5b08e88d6950",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-coffee-grinders": {
+    "etag": "953cfb5b753e9c706a433185034e81d05b680584",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-coffee-machines": {
+    "etag": "b635671106958d76e6efdaabcb045f83bc2532e4",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-coffee-pod-machines": {
+    "etag": "553ca885978eacfad963e9281efd0fdb850c5d89",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-coffee-subscription": {
+    "etag": "5e40fe12071eb5db78132a42c83e8efd5600689a",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-dishwashers-buying-guide": {
+    "etag": "ffd9e895497c986743bbecd7be58fbfa4a144080",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-earplugs-for-sleeping": {
+    "etag": "69498e7dababf7657e2e75d2f4cfa6984434e229",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-food-processors": {
+    "etag": "e90e310d153cbb3dd908858051db703ace8622b6",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-hampers": {
+    "etag": "ab425474084bb9ad7c7ec6405a87cf8987543d96",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-juicers": {
+    "etag": "37994cad07ebe20f52d4d1d396ac2e34d4296175",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-kettles": {
+    "etag": "b401b5ff31fc275d47dfa39223b0555a2ceb5b56",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-knife-sets": {
+    "etag": "c45c5bfa0d5102d3b38c59d841b3020eb3990941",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-milk-frothers": {
+    "etag": "eb9620e90f25e4ff466bcd9b3ee666926a7908cc",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-mini-choppers": {
+    "etag": "ea2cb4f7fb26008fb6a02433a1db56bc0f894e88",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-non-stick-frying-pans": {
+    "etag": "6455b5e8ff9ef663e14f4458394b6b8fc7d05d70",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-ovens": {
+    "etag": "5544db35c009906bc5eb04cd769c47e058ce4aa5",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-pizza-ovens": {
+    "etag": "e14de7672e3fed72ae783972b5ae3928061b8454",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-protein-powders": {
+    "etag": "499357f2f601bab329765e4d3d82dd62e7e09815",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-sandwich-toaster-toastie-makers": {
+    "etag": "a76ff3f5bb115ae6db3a7604a45ded4787465c22",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-stand-mixers": {
+    "etag": "0b8c331decf5b84c8d90c9cbce4361e909625f77",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/best-toasters": {
+    "etag": "4fa8651ab66f7a4e37e7b4a54ba2b7ce8da025ac",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/review/gifts-foodies": {
+    "etag": "8f428c2b0b3a700e35cf49eeac53c7519796fa3c",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/robots.txt": {
+    "etag": "",
+    "lastModified": ""
+  },
+  "https://www.bbcgoodfood.com/sitemap.xml": {
+    "etag": "\"3d6e798f21e396b1f536445dab5e98b7\"",
+    "lastModified": "Wed, 25 Nov 2026 00:01:28 GMT"
+  },
+  "https://www.bbcgoodfood.com/sitemaps/2026-Q4-post.xml": {
+    "etag": "\"b182da257b8e3326cdb9f5b7cbf5e353\"",
+    "lastModified": "Wed, 25 Nov 2026 00:01:28 GMT"
+  },
+  "https://www.bbcgoodfood.com/sitemaps/2026-Q4-recipe.xml": {
+    "etag": "\"7c8fbc37de155425e451ec977c391eec\"",
+    "lastModified": "Wed, 25 Nov 2026 00:01:27 GMT"
+  },
+  "https://www.bbcgoodfood.com/travel/the-scandinavian-ski-resorts-that-make-family-holidays-surprisingly-easy": {
+    "etag": "1c69cc3f12cc72207104fa2be39433d4b7716750",
+    "lastModified": ""
+  },
+  "https://www.connoisseurusveg.com/anything-goes-vegan-sloppy-joes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:07:52 GMT"
+  },
+  "https://www.connoisseurusveg.com/baked-cauliflower-manchurian": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 04:54:49 GMT"
+  },
+  "https://www.connoisseurusveg.com/beer-bread": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 15:54:39 GMT"
+  },
+  "https://www.connoisseurusveg.com/black-bean-chilaquiles": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:04 GMT"
+  },
+  "https://www.connoisseurusveg.com/blackened-tempeh-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:35 GMT"
+  },
+  "https://www.connoisseurusveg.com/butternut-squash-gnocchi-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:00:03 GMT"
+  },
+  "https://www.connoisseurusveg.com/cabbage-steaks": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:08:20 GMT"
+  },
+  "https://www.connoisseurusveg.com/cauliflower-fried-rice": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:48 GMT"
+  },
+  "https://www.connoisseurusveg.com/chili-crisp-fried-rice": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:00:04 GMT"
+  },
+  "https://www.connoisseurusveg.com/chocolate-almond-butter-coconut-bombs": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:10:46 GMT"
+  },
+  "https://www.connoisseurusveg.com/dijon-herb-potato-salad": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:56:33 GMT"
+  },
+  "https://www.connoisseurusveg.com/dijon-sauteed-brussels-sprouts": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:12 GMT"
+  },
+  "https://www.connoisseurusveg.com/escarole-soup": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 11:44:27 GMT"
+  },
+  "https://www.connoisseurusveg.com/feed": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:56:41 GMT"
+  },
+  "https://www.connoisseurusveg.com/ginger-sesame-tempeh-lettuce-wraps": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:20:48 GMT"
+  },
+  "https://www.connoisseurusveg.com/green-goddess-melt-sandwich": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:10:49 GMT"
+  },
+  "https://www.connoisseurusveg.com/grilled-vegetable-fajias-with-creamy-jalapeno-sauce": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:52:49 GMT"
+  },
+  "https://www.connoisseurusveg.com/guacamole": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 16:04:07 GMT"
+  },
+  "https://www.connoisseurusveg.com/how-to-cook-quinoa": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 17:12:12 GMT"
+  },
+  "https://www.connoisseurusveg.com/hungarian-mushroom-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:32:37 GMT"
+  },
+  "https://www.connoisseurusveg.com/jackfruit-pulled-pork": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:11:42 GMT"
+  },
+  "https://www.connoisseurusveg.com/maple-buffalo-pulled-jackfruit-sandwiches": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:10:55 GMT"
+  },
+  "https://www.connoisseurusveg.com/mushroom-crostini": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 11:10:25 GMT"
+  },
+  "https://www.connoisseurusveg.com/mushroom-lemon-orzo-soup": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:11:13 GMT"
+  },
+  "https://www.connoisseurusveg.com/mushroom-scallopini": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:11 GMT"
+  },
+  "https://www.connoisseurusveg.com/old-fashioned-vegan-butterscotch-pudding": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 18:49:11 GMT"
+  },
+  "https://www.connoisseurusveg.com/portobello-steaks": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:10:53 GMT"
+  },
+  "https://www.connoisseurusveg.com/post-sitemap.xml": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:55:42 GMT"
+  },
+  "https://www.connoisseurusveg.com/potato-enchiladas": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:57:52 GMT"
+  },
+  "https://www.connoisseurusveg.com/potato-pizza": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:12:31 GMT"
+  },
+  "https://www.connoisseurusveg.com/roasted-brussels-sprouts": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:11:55 GMT"
+  },
+  "https://www.connoisseurusveg.com/roasted-garlic-hummus": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:33:54 GMT"
+  },
+  "https://www.connoisseurusveg.com/roasted-red-pepper-soup-with-tahini-swirl-and-garlic-bread-croutons": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:15 GMT"
+  },
+  "https://www.connoisseurusveg.com/robots.txt": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:55:35 GMT"
+  },
+  "https://www.connoisseurusveg.com/rosemary-lemon-vegan-pound-cake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:56:52 GMT"
+  },
+  "https://www.connoisseurusveg.com/sauteed-mushrooms-sage-toast": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:35:15 GMT"
+  },
+  "https://www.connoisseurusveg.com/sitemap_index.xml": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:55:36 GMT"
+  },
+  "https://www.connoisseurusveg.com/stuffed-spaghetti-squash": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:01 GMT"
+  },
+  "https://www.connoisseurusveg.com/sweet-potato-casserole-with-pecans": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 11:11:12 GMT"
+  },
+  "https://www.connoisseurusveg.com/tofu": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 12:07:56 GMT"
+  },
+  "https://www.connoisseurusveg.com/tofu-huevos-rancheros": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:13:26 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-blueberry-cornbread-pancakes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:21 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-buckeyes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:00:04 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-butterscotch-pie": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 07:24:55 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-cauliflower-chickpea-tikka-masala": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:28:29 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-cheddar-beer-soup": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:23 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-cheesecake-mango-lime-topping": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:10:43 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-chicken-nuggets": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:45:26 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-chocolate-banana-bread": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 12:13:36 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-chocolate-cheesecake": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:16:15 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-chocolate-cupcakes": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 16:05:07 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-chocolate-muffins": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 06:41:41 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-corny-corn-muffins": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:13:02 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-cranberry-jalapeno-dip": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:47:51 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-creamed-corn": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:44 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-creamed-spinach": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:50:09 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-egg-foo-young": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:48:44 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-eggplant-rollatini": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:11:40 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-enchilada-soup": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:11:09 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-fajitas": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 11:11:23 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-fish-sandwiches": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 13:31:31 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-french-onion-dip": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 03:57:01 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-gingerbread-loaf": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 08:33:33 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-jalapeno-poppers-sweet-potato-cheese": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:14:05 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-jello": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:11:27 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-keema-curry": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 09:00:03 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-manicotti": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:07 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-meatballs": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 17:12:04 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-migas": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 17:58:01 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-mozzarella-sticks": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 11:13:08 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-muffaletta": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:09:09 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-nachos": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 13:29:20 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-po-boy": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 05:10:44 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-pot-roast": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 16:29:06 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-roasted-garlic-cheddar-dill-mashed-potatoes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 01:27:06 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-ropa-vieja": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 17:12:40 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-sausage-pepper-ragu": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 17:12:09 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-savory-french-toast": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 13:20:21 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-spinach-dip": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 17:11:56 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-thanksgiving-sandwich": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:28 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-tomato-bisque": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:28:26 GMT"
+  },
+  "https://www.connoisseurusveg.com/vegan-twice-baked-potatoes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:10:57 GMT"
+  },
+  "https://www.connoisseurusveg.com/veggie-scallion-pancakes": {
+    "etag": "",
+    "lastModified": "Tue, 08 Dec 2026 02:11:51 GMT"
+  },
+  "https://www.connoisseurusveg.com/whole-wheat-pizza-dough": {
+    "etag": "",
+    "lastModified": "Mon, 07 Dec 2026 14:11:48 GMT"
+  },
+  "https://www.seriouseats.com/google-news-sitemap.xml": {
+    "etag": "",
+    "lastModified": ""
+  },
+  "https://www.seriouseats.com/robots.txt": {
+    "etag": "",
+    "lastModified": ""
+  },
+  "https://www.seriouseats.com/sitemap.xml": {
+    "etag": "",
+    "lastModified": ""
+  }
+}
