@@ -2,12 +2,14 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from add_source_from_issue import add_source, parse_issue_body  # noqa: E402
 from indexer import (  # noqa: E402
+    Fetcher,
     FetchError,
     build_shards,
     canonicalise_url,
@@ -21,6 +23,7 @@ from indexer import (  # noqa: E402
     parse_feed,
     parse_sitemap,
     prune_non_matching,
+    sitemap_url_matches,
     url_matches_source,
     validate_https_url,
     write_sharded_data,
@@ -243,8 +246,11 @@ BBC_SOURCE = {
     "id": "bbc-good-food", "name": "BBC Good Food",
     "siteUrl": "https://www.bbcgoodfood.com",
     "feedUrls": ["https://www.bbcgoodfood.com/feed/atom"],
-    "processBudget": 2, "sitemapUrlLimit": 100, "sitemapFileLimit": 10,
+    "processBudget": 2, "sitemapUrlLimit": 20000, "sitemapFileLimit": 200,
     "requestDelaySeconds": 0,
+    "sitemapUrls": ["https://www.bbcgoodfood.com/sitemap.xml"],
+    "sitemapIncludePatterns": [r"^/sitemaps/\d{4}-Q[1-4]-recipe\.xml$"],
+    "sitemapExcludePatterns": [r"google-news"],
     "includePathPatterns": [r"^/recipes/(?!collection(?:/|$))[^/]+$"],
     "excludePathPatterns": [
         r"^/(?:advertisement-features|competitions|articles|collections)(?:/|$)",
@@ -257,14 +263,23 @@ class FakeFetcher:
     def __init__(self, pages):
         self.pages = pages
         self.requested = []
+        self.calls = []
 
-    def fetch(self, url, *, accept, retries=2, delay=1.0):
+    def fetch(self, url, *, accept, retries=2, delay=1.0, conditional=True):
         self.requested.append(url)
+        self.calls.append((url, conditional))
         result = self.pages.get(url)
+        if callable(result):
+            result = result(conditional)
         if result is None:
             raise FetchError("HTTP 404", 404)
         if isinstance(result, Exception):
             raise result
+        if isinstance(result, tuple):
+            body, not_modified = result
+            if isinstance(body, str):
+                body = body.encode()
+            return body, url, not_modified
         if isinstance(result, str):
             result = result.encode()
         return result, url, False
@@ -302,10 +317,15 @@ class PhaseOneTests(unittest.TestCase):
         self.assertTrue(url_matches_source("https://www.allrecipes.com/recipe/123/soup", allrecipes))
         self.assertTrue(url_matches_source("https://www.allrecipes.com/vintage-candy-12292660", allrecipes))
         self.assertFalse(url_matches_source("https://www.allrecipes.com/recipes/123/dinner", allrecipes))
-        serious = {"includePathPatterns": [r"^/[^/]+-recipe-\d+$", r"^/recipes/[^/]+$"],
-                   "excludePathPatterns": [r"^/(?:roundups|collections)(?:/|$)"]}
+        serious = {"includePathPatterns": [r"^/[^/]+-recipe(?:-\d+)?$", r"^/recipes/[^/]+$"],
+                   "excludePathPatterns": [r"^/(?:about|articles|collections|equipment|features|guides|how-to|news|recipes/collection|roundups|techniques)(?:/|$)"]}
         self.assertTrue(url_matches_source("https://www.seriouseats.com/soup-recipe-123", serious))
+        # Older Serious Eats recipes have no numeric id.
+        self.assertTrue(url_matches_source(
+            "https://www.seriouseats.com/perfect-soft-boiled-eggs-recipe", serious))
         self.assertFalse(url_matches_source("https://www.seriouseats.com/roundups/best-soups", serious))
+        self.assertFalse(url_matches_source("https://www.seriouseats.com/best-soup-recipes-123", serious))
+        self.assertFalse(url_matches_source("https://www.seriouseats.com/articles/knife-guide", serious))
         blog = {"includePathPatterns": [r"^/[^/]+$"],
                 "excludePathPatterns": [r"^/(?:about|category|tag)(?:/|$)", r"^/about$"]}
         self.assertTrue(url_matches_source("https://example.com/lentil-soup", blog))
@@ -320,7 +340,7 @@ class PhaseOneTests(unittest.TestCase):
         </feed>"""
         pages = {
             "https://www.bbcgoodfood.com/feed/atom": feed,
-            "https://www.bbcgoodfood.com/robots.txt": "",
+            "https://www.bbcgoodfood.com/sitemap.xml": "<sitemapindex></sitemapindex>",
             "https://www.bbcgoodfood.com/recipes/one": recipe_page("One"),
             "https://www.bbcgoodfood.com/recipes/two": recipe_page("Two"),
             "https://www.bbcgoodfood.com/recipes/three": recipe_page("Three"),
@@ -348,7 +368,7 @@ class PhaseOneTests(unittest.TestCase):
         </feed>"""
         pages = {
             "https://www.bbcgoodfood.com/feed/atom": feed,
-            "https://www.bbcgoodfood.com/robots.txt": "",
+            "https://www.bbcgoodfood.com/sitemap.xml": "<sitemapindex></sitemapindex>",
             "https://www.bbcgoodfood.com/recipes/blocked": FetchError("HTTP 403", 403),
         }
         now = datetime(2026, 12, 8, tzinfo=timezone.utc)
@@ -386,6 +406,168 @@ class PhaseOneTests(unittest.TestCase):
         recipe = extract_recipe_from_html(dom, FALLBACK)
         self.assertEqual(recipe["ingredients"], ["1 onion"])
         self.assertEqual(recipe["method"], ["Fry gently."])
+
+    def test_fetcher_unconditional_omits_validators(self):
+        state = {"https://example.com/sitemap.xml": {"etag": '"abc"', "lastModified": "Wed, 01 Jan 2025 00:00:00 GMT"}}
+        captured = {}
+
+        class Response:
+            headers = {}
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def geturl(self):
+                return "https://example.com/sitemap.xml"
+            def read(self, _limit):
+                return b"<sitemapindex></sitemapindex>"
+
+        def fake_urlopen(request, timeout):
+            captured.update({key.lower(): value for key, value in request.header_items()})
+            return Response()
+
+        with mock.patch("indexer.urllib.request.urlopen", fake_urlopen):
+            body, _url, not_modified = Fetcher(state).fetch(
+                "https://example.com/sitemap.xml", accept="application/xml",
+                delay=0, conditional=False)
+        self.assertFalse(not_modified)
+        self.assertIn(b"sitemapindex", body)
+        self.assertNotIn("if-none-match", captured)
+        self.assertNotIn("if-modified-since", captured)
+
+    def test_bbc_sitemap_index_recipe_children_newest_first_within_budget(self):
+        self.assertTrue(sitemap_url_matches(
+            "https://www.bbcgoodfood.com/sitemap.xml", BBC_SOURCE, root=True))
+        self.assertTrue(sitemap_url_matches(
+            "https://www.bbcgoodfood.com/sitemaps/2026-Q4-recipe.xml", BBC_SOURCE))
+        for child in ("2026-Q4-post.xml", "2026-Q4-editorialList.xml",
+                      "2026-Q4-page.xml", "2026-Q4-review.xml",
+                      "2026-Q4-glossary.xml", "google-news.xml"):
+            self.assertFalse(sitemap_url_matches(
+                f"https://www.bbcgoodfood.com/sitemaps/{child}", BBC_SOURCE), child)
+
+        newest_urls = [
+            f"https://www.bbcgoodfood.com/recipes/new-{index:03d}" for index in range(405)
+        ]
+        index = "<sitemapindex>" + "".join(
+            f"<sitemap><loc>https://www.bbcgoodfood.com/sitemaps/{child}</loc></sitemap>"
+            for child in (
+                "2008-Q1-recipe.xml", "2026-Q4-post.xml", "2026-Q4-recipe.xml",
+                "2026-Q4-editorialList.xml", "2026-Q4-page.xml",
+                "2026-Q4-review.xml", "2026-Q4-glossary.xml", "google-news.xml",
+            )) + "</sitemapindex>"
+        newest = "<urlset>" + "".join(
+            f"<url><loc>{url}</loc></url>" for url in newest_urls) + "</urlset>"
+        oldest = ("<urlset><url><loc>https://www.bbcgoodfood.com/recipes/old-one</loc></url>"
+                  "</urlset>")
+        pages = {
+            "https://www.bbcgoodfood.com/feed/atom": "<feed xmlns='http://www.w3.org/2005/Atom'></feed>",
+            "https://www.bbcgoodfood.com/sitemap.xml": index,
+            "https://www.bbcgoodfood.com/sitemaps/2026-Q4-recipe.xml": newest,
+            "https://www.bbcgoodfood.com/sitemaps/2008-Q1-recipe.xml": oldest,
+        }
+        for url in newest_urls:
+            pages[url] = recipe_page(url.rsplit("/", 1)[-1])
+        pages["https://www.bbcgoodfood.com/recipes/old-one"] = recipe_page("Old one")
+        source = {**BBC_SOURCE, "processBudget": 400}
+        fetcher = FakeFetcher(pages)
+        output, health, state = index_source(
+            source, {}, fetcher, now=datetime(2026, 12, 8, tzinfo=timezone.utc))
+        # Only the index and the two recipe children were fetched, newest first.
+        sitemap_fetches = [url for url in fetcher.requested if "sitemap" in url]
+        self.assertEqual(sitemap_fetches, [
+            "https://www.bbcgoodfood.com/sitemap.xml",
+            "https://www.bbcgoodfood.com/sitemaps/2026-Q4-recipe.xml",
+            "https://www.bbcgoodfood.com/sitemaps/2008-Q1-recipe.xml",
+        ])
+        self.assertTrue(all(
+            conditional is False for url, conditional in fetcher.calls if "sitemap" in url))
+        self.assertEqual(health["sitemapFilesFetched"], 3)
+        self.assertEqual(health["sitemapFilesFilteredOut"], 6)
+        self.assertEqual(health["sitemapUrlsDiscovered"], 406)
+        self.assertEqual(health["processedThisRun"], 400)
+        self.assertEqual(health["unseenProcessed"], 400)
+        self.assertEqual(health["queuedRemaining"], 6)
+        self.assertEqual(output[0]["url"], newest_urls[0])
+        self.assertEqual(len(state["pendingUrls"]), 6)
+
+    def test_bbc_sitemap_reseeds_when_queue_empty_and_seen_nonempty(self):
+        # Migrated/broken state: queue empty, seen non-empty, complete false.
+        # Conditional discovery would 304 and strand the queue; the fix must
+        # reseed the configured root unconditionally.
+        def only_unconditional(body):
+            return lambda conditional: (b"", True) if conditional else body
+        pages = {
+            "https://www.bbcgoodfood.com/feed/atom": "<feed xmlns='http://www.w3.org/2005/Atom'></feed>",
+            "https://www.bbcgoodfood.com/sitemap.xml": only_unconditional(
+                "<sitemapindex><sitemap><loc>"
+                "https://www.bbcgoodfood.com/sitemaps/2026-Q4-recipe.xml"
+                "</loc></sitemap><sitemap><loc>"
+                "https://www.bbcgoodfood.com/sitemaps/2026-Q4-post.xml"
+                "</loc></sitemap></sitemapindex>"),
+            "https://www.bbcgoodfood.com/sitemaps/2026-Q4-recipe.xml": only_unconditional(
+                "<urlset><url><loc>https://www.bbcgoodfood.com/recipes/historical-soup</loc></url></urlset>"),
+            "https://www.bbcgoodfood.com/recipes/historical-soup": recipe_page("Historical soup"),
+        }
+        existing_url = "https://www.bbcgoodfood.com/recipes/known"
+        existing = {existing_url: {
+            "id": "known", "title": "Known", "url": existing_url,
+            "sourceId": "bbc-good-food", "sourceName": "BBC Good Food",
+            "ingredients": ["1 onion"], "method": ["Cook."],
+            "extractionStatus": "extracted", "lastCheckedAt": "2026-12-08T00:00:00Z",
+        }}
+        saved_state = {
+            "urls": {}, "pendingUrls": [],
+            "sitemap": {
+                "queue": ["https://www.bbcgoodfood.com/sitemaps/2026-Q4-post.xml"],
+                "seen": ["https://www.bbcgoodfood.com/sitemap.xml",
+                         "https://www.bbcgoodfood.com/sitemaps/2026-Q4-post.xml"],
+                "complete": False,
+            },
+        }
+        fetcher = FakeFetcher(pages)
+        output, health, _state = index_source(
+            BBC_SOURCE, existing, fetcher, source_state=saved_state,
+            now=datetime(2026, 12, 8, tzinfo=timezone.utc))
+        self.assertEqual([item["title"] for item in output], ["Historical soup"])
+        self.assertEqual(health["sitemapFilesFetched"], 2)
+        self.assertGreaterEqual(health["sitemapFilesFilteredOut"], 2)
+        self.assertTrue(all(
+            conditional is False for url, conditional in fetcher.calls if "sitemap" in url))
+
+    def test_robots_reseeds_unconditionally_when_seen_nonempty(self):
+        source = {
+            "id": "example", "name": "Example Kitchen",
+            "siteUrl": "https://example.com", "feedUrls": [],
+            "processBudget": 10, "sitemapUrlLimit": 100, "sitemapFileLimit": 10,
+            "requestDelaySeconds": 0,
+            "includePathPatterns": [r"^/recipes/[^/]+$"],
+            "excludePathPatterns": [],
+        }
+        def only_unconditional(body):
+            return lambda conditional: (b"", True) if conditional else body
+        pages = {
+            "https://example.com": "<html><head></head></html>",
+            "https://example.com/robots.txt": only_unconditional(
+                "Sitemap: https://example.com/sitemap.xml\n"
+                "Sitemap: https://example.com/sitemap.xml\n"),
+            "https://example.com/sitemap.xml": only_unconditional(
+                "<urlset><url><loc>https://example.com/recipes/soup</loc></url></urlset>"),
+            "https://example.com/recipes/soup": recipe_page("Soup"),
+        }
+        saved_state = {
+            "urls": {}, "pendingUrls": [],
+            "sitemap": {"queue": [], "seen": ["https://example.com/sitemap.xml"],
+                        "complete": True},
+        }
+        fetcher = FakeFetcher(pages)
+        output, health, _state = index_source(
+            source, {}, fetcher, source_state=saved_state,
+            now=datetime(2026, 12, 8, tzinfo=timezone.utc))
+        self.assertEqual([item["title"] for item in output], ["Soup"])
+        self.assertEqual(health["sitemapFilesFetched"], 1)
+        self.assertIn(("https://example.com/robots.txt", False), fetcher.calls)
+        self.assertIn(("https://example.com/sitemap.xml", False), fetcher.calls)
 
     def test_sharding_manifest_and_legacy_loading(self):
         recipes = [{

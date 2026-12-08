@@ -853,8 +853,16 @@ class Fetcher:
         self.max_bytes = max_bytes
         self.last_request_at: dict[str, float] = {}
 
-    def fetch(self, url: str, *, accept: str, retries: int = 2, delay: float = 1.0) -> tuple[bytes, str, bool]:
-        """Return (body, final URL, not_modified)."""
+    def fetch(
+        self, url: str, *, accept: str, retries: int = 2, delay: float = 1.0,
+        conditional: bool = True,
+    ) -> tuple[bytes, str, bool]:
+        """Return (body, final URL, not_modified).
+
+        Discovery fetches pass ``conditional=False``: a 304 for robots.txt or
+        a sitemap index contains no URLs, so honouring validators there can
+        permanently strand an empty backfill queue after a state migration.
+        """
         url = validate_https_url(url)
         host = urllib.parse.urlsplit(url).hostname or ""
         wait = delay - (time.monotonic() - self.last_request_at.get(host, 0))
@@ -866,9 +874,9 @@ class Fetcher:
             "Accept-Language": "en-GB,en;q=0.9",
         }
         cached = self.state.get(url, {}) if isinstance(self.state.get(url), dict) else {}
-        if cached.get("etag"):
+        if conditional and cached.get("etag"):
             headers["If-None-Match"] = cached["etag"]
-        if cached.get("lastModified"):
+        if conditional and cached.get("lastModified"):
             headers["If-Modified-Since"] = cached["lastModified"]
         last_error: Exception | None = None
         for attempt in range(retries + 1):
@@ -887,7 +895,9 @@ class Fetcher:
                     return body, final_url, False
             except urllib.error.HTTPError as error:
                 if error.code == 304:
-                    return b"", url, True
+                    if conditional:
+                        return b"", url, True
+                    raise FetchError("HTTP 304 to unconditional request", 304)
                 last_error = FetchError(f"HTTP {error.code}", error.code)
                 if error.code not in {408, 425, 429, 500, 502, 503, 504}:
                     break
@@ -990,6 +1000,51 @@ def _source_budget(source: dict[str, Any], key: str, default: int, override: int
     return max(0, value)
 
 
+
+def sitemap_url_matches(url: str, source: dict[str, Any], *, root: bool = False) -> bool:
+    """Apply child-sitemap include/exclude patterns.
+
+    Configured/robots-discovered roots bypass include patterns (they are
+    indexes, e.g. BBC's /sitemap.xml), while nested children must match
+    ``sitemapIncludePatterns`` when configured (BBC: only *-recipe.xml).
+    Exclude patterns apply to roots and children alike.
+    """
+    try:
+        path = urllib.parse.urlsplit(canonicalise_url(url)).path or "/"
+    except ValueError:
+        return False
+    for pattern in source.get("sitemapExcludePatterns") or []:
+        try:
+            if re.search(pattern, path, re.I):
+                return False
+        except re.error:
+            continue
+    if root:
+        return True
+    includes = source.get("sitemapIncludePatterns") or []
+    if not includes:
+        return True
+    for pattern in includes:
+        try:
+            if re.search(pattern, path, re.I):
+                return True
+        except re.error:
+            continue
+    return False
+
+
+def _sitemap_child_sort_key(url: str) -> tuple[int, int, str]:
+    """Newest dated child sitemap first (e.g. 2026-Q4 before 2008-Q1)."""
+    path = urllib.parse.urlsplit(url).path
+    match = re.search(r"(\d{4})-Q([1-4])", path, re.I)
+    if match:
+        return (-int(match.group(1)), -int(match.group(2)), url)
+    match = re.search(r"(\d{4})[-_/](\d{1,2})", path)
+    if match:
+        return (-int(match.group(1)), -int(match.group(2)), url)
+    return (0, 0, url)
+
+
 def _initial_source_state(
     source: dict[str, Any],
     existing_by_url: dict[str, dict[str, Any]],
@@ -1079,6 +1134,10 @@ def index_source(
         "metadataOnly": 0,
         "blocked": 0,
         "processBudget": process_budget,
+        "sitemapFilesFetched": 0,
+        "sitemapFilesQueued": 0,
+        "sitemapFilesFilteredOut": 0,
+        "sitemapUrlsDiscovered": 0,
     }
     errors: list[str] = []
     delay = float(source.get("requestDelaySeconds", 1))
@@ -1144,55 +1203,110 @@ def index_source(
         except Exception as error:
             errors.append(f"Feed {feed_url}: {error}")
 
-    # Sitemap traversal resumes from the saved queue.  Once complete, the
-    # next run starts again (conditional requests make this cheap) so new
-    # historical shards and new recipes are eventually discovered.
+    # Sitemap traversal resumes from the saved queue.  Discovery is always
+    # unconditional: robots.txt and sitemap indexes carry no candidate URLs
+    # in a 304 response, and honouring ETag/Last-Modified there stranded BBC
+    # with an empty queue after the Phase 1 state migration (the old fetch
+    # state already held validators for those URLs).  An empty queue is
+    # therefore reseeded from configured roots, or robots.txt, regardless of
+    # the saved seen set.
     sitemap_state = state["sitemap"]
     if sitemap_state.get("complete"):
         sitemap_state["queue"] = []
         sitemap_state["seen"] = []
         sitemap_state["complete"] = False
-    queue: list[str] = list(dict.fromkeys(sitemap_state.get("queue") or []))
-    seen_sitemaps: set[str] = set(sitemap_state.get("seen") or [])
-    configured = list(source.get("sitemapUrls") or [])
-    for url in configured:
-        if url not in queue and url not in seen_sitemaps:
-            queue.append(url)
-    if source.get("siteUrl") and not queue and not seen_sitemaps:
-        robots_url = urllib.parse.urljoin(source["siteUrl"].rstrip("/") + "/", "robots.txt")
+    configured: list[str] = []
+    for raw_url in source.get("sitemapUrls") or []:
         try:
-            body, final_url, not_modified = fetcher.fetch(
-                robots_url, accept="text/plain", retries=0, delay=delay,
-            )
-            if not not_modified:
-                for url in parse_robots_sitemaps(body.decode("utf-8", "replace"), final_url):
-                    if url not in queue:
-                        queue.append(url)
-        except Exception:
-            pass
+            url = canonicalise_url(raw_url)
+        except ValueError:
+            continue
+        if url not in configured:
+            configured.append(url)
+    sitemap_filtered = 0
+    queue: list[str] = []
+    for raw_url in dict.fromkeys(sitemap_state.get("queue") or []):
+        try:
+            url = canonicalise_url(raw_url)
+        except ValueError:
+            sitemap_filtered += 1
+            continue
+        if url in configured or sitemap_url_matches(url, source):
+            if url not in queue:
+                queue.append(url)
+        else:
+            # Drop stale non-recipe children saved by an earlier traversal
+            # (e.g. BBC post/editorialList/page/review/glossary sitemaps).
+            sitemap_filtered += 1
+    seen_sitemaps: set[str] = set()
+    for raw_url in sitemap_state.get("seen") or []:
+        try:
+            seen_sitemaps.add(canonicalise_url(raw_url))
+        except ValueError:
+            continue
+    if not queue:
+        # Fresh, completed, or broken/migrated state: forget seen files so
+        # the root index and its recipe children are traversed again.
+        seen_sitemaps = set()
+        roots = list(configured)
+        if not roots and source.get("siteUrl"):
+            robots_url = urllib.parse.urljoin(source["siteUrl"].rstrip("/") + "/", "robots.txt")
+            try:
+                body, final_url, not_modified = fetcher.fetch(
+                    robots_url, accept="text/plain", retries=0, delay=delay,
+                    conditional=False,
+                )
+                if not not_modified:
+                    roots = parse_robots_sitemaps(body.decode("utf-8", "replace"), final_url)
+            except Exception as error:
+                errors.append(f"Robots {robots_url}: {error}")
+        for url in roots:
+            if sitemap_url_matches(url, source, root=True):
+                if url not in queue:
+                    queue.append(url)
+            else:
+                sitemap_filtered += 1
+    else:
+        # A newly configured root (BBC sitemap.xml) must be traversed even
+        # if an older queue still holds child files.
+        for url in reversed(configured):
+            if url not in queue and url not in seen_sitemaps:
+                queue.insert(0, url)
     sitemap_pages_seen = 0
     files_fetched = 0
+    attempted: set[str] = set()
+    failed: list[str] = []
     while queue and files_fetched < sitemap_file_limit and sitemap_pages_seen < sitemap_url_limit:
         sitemap_url = queue.pop(0)
-        if sitemap_url in seen_sitemaps:
+        if sitemap_url in seen_sitemaps or sitemap_url in attempted:
             continue
-        seen_sitemaps.add(sitemap_url)
+        attempted.add(sitemap_url)
         files_fetched += 1
         try:
             body, _, not_modified = fetcher.fetch(
-                sitemap_url, accept="application/xml,text/xml", retries=1, delay=delay,
+                sitemap_url, accept="application/xml,text/xml", retries=1,
+                delay=delay, conditional=False,
             )
             if not_modified:
-                continue
+                raise FetchError("Sitemap returned 304 to unconditional request", 304)
             pages, nested = parse_sitemap(body)
+            allowed_nested: list[str] = []
             for url in nested:
-                if url not in seen_sitemaps and url not in queue:
-                    queue.append(url)
+                if sitemap_url_matches(url, source):
+                    if url not in seen_sitemaps and url not in queue and url not in attempted:
+                        allowed_nested.append(url)
+                else:
+                    sitemap_filtered += 1
+            # Newest recipe shards first, so a bounded run backfills recent
+            # historical recipes before decades-old ones.
+            for url in sorted(dict.fromkeys(allowed_nested), key=_sitemap_child_sort_key):
+                queue.append(url)
+            consumed = True
             for url in pages:
                 if sitemap_pages_seen >= sitemap_url_limit:
                     # Keep the remainder discoverable next run by not
                     # marking this sitemap as fully consumed.
-                    seen_sitemaps.discard(sitemap_url)
+                    consumed = False
                     if sitemap_url not in queue:
                         queue.insert(0, sitemap_url)
                     break
@@ -1205,12 +1319,24 @@ def index_source(
                     "publishedAt": "", "categories": [], "ingredients": [], "method": [],
                     "extractionStatus": "metadata", "extractionMethod": "sitemap",
                 })
+            if consumed:
+                seen_sitemaps.add(sitemap_url)
         except Exception as error:
             errors.append(f"Sitemap {sitemap_url}: {error}")
+            # Retry next run rather than marking a failed file as seen.
+            if sitemap_url not in failed:
+                failed.append(sitemap_url)
+    for url in failed:
+        if url not in queue:
+            queue.append(url)
     sitemap_state["queue"] = queue
     sitemap_state["seen"] = sorted(seen_sitemaps)
     sitemap_state["complete"] = not queue
     sitemap_state["lastTraversalAt"] = started
+    health["sitemapFilesFetched"] = files_fetched
+    health["sitemapFilesQueued"] = len(queue)
+    health["sitemapFilesFilteredOut"] = sitemap_filtered
+    health["sitemapUrlsDiscovered"] = sitemap_pages_seen
 
     health["candidatesDiscovered"] = len(candidates)
     health["filteredOut"] = len(filtered_urls)
@@ -1505,6 +1631,8 @@ def run_index(args: argparse.Namespace) -> int:
         index_state["sources"][source["id"]] = source_state
         print(
             f"  candidates={health['candidatesDiscovered']} filtered={health['filteredOut']} "
+            f"sitemaps={health['sitemapFilesFetched']}/{health['sitemapFilesQueued']}queued/"
+            f"{health['sitemapFilesFilteredOut']}filtered/{health['sitemapUrlsDiscovered']}urls "
             f"processed={health['processedThisRun']} queued={health['queuedRemaining']} "
             f"extracted={health['extracted']} partial={health['partial']} "
             f"metadata={health['metadataOnly']} status={health['status']}",

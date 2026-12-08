@@ -40,9 +40,17 @@
       "processBudget": 400,
       "requestDelaySeconds": 0.25,
       "siteUrl": "https://www.bbcgoodfood.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
       "sitemapFileLimit": 200,
+      "sitemapIncludePatterns": [
+        "^/sitemaps/\\d{4}-Q[1-4]-recipe\\.xml$"
+      ],
       "sitemapUrlLimit": 20000,
-      "sitemapUrls": []
+      "sitemapUrls": [
+        "https://www.bbcgoodfood.com/sitemap.xml"
+      ]
     },
     {
       "enabled": true,
@@ -75,7 +83,7 @@
       ],
       "id": "serious-eats",
       "includePathPatterns": [
-        "^/[^/]+-recipe-\\d+$",
+        "^/[^/]+-recipe(?:-\\d+)?$",
         "^/recipes/[^/]+$"
       ],
       "name": "Serious Eats",

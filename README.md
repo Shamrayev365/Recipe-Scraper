@@ -39,6 +39,14 @@ Phase 1 adds per-source recipe URL filtering, cursor-based backfill and
 selective budgets. BBC Good Food only indexes `/recipes/...` pages (not
 advertisements, competitions, articles or collections) and processes up to
 400 candidates per run, with up to 20,000 sitemap candidate URLs considered.
+BBC discovery starts from its configured `sitemap.xml` index and traverses
+only `sitemaps/{YYYY}-Q{1-4}-recipe.xml` child sitemaps, newest first,
+skipping post/editorial/page/review/glossary and Google News sitemaps.
+Robots and sitemap discovery are fetched unconditionally (no
+ETag/Last-Modified validators), and an empty sitemap queue is reseeded even
+when saved state already lists seen sitemap files, so a 304 or migrated
+state cannot strand historical backfill. Source health records sitemap
+files fetched/queued/filtered and sitemap URLs discovered.
 The Cozy Cook and Connoisseurus Veg process up to 150 each; Allrecipes and
 Serious Eats, which currently block GitHub Actions with HTTP 403, process up
 to 25 retries each. Budgets and URL patterns live in `data/sources.json`.
@@ -90,7 +98,9 @@ In the app, open **Sources → Add a source**.
 
 A feed URL is optional if a website URL is supplied: the indexer looks for an
 RSS/Atom feed advertised by the homepage and sitemaps advertised in
-`robots.txt`.
+`robots.txt`. Sources may also configure `sitemapUrls` plus
+`sitemapIncludePatterns`/`sitemapExcludePatterns` to traverse only
+recipe child sitemaps.
 
 ## Local development
 
