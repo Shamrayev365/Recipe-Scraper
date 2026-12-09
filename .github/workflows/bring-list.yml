@@ -8,13 +8,27 @@ permissions:
   contents: write
   issues: write
 
+# Prefilled issues carry the label at creation, firing both "opened" and
+# "labeled". Serialise runs per issue so the second cannot race the
+# fallback commit; direct re-send is idempotent (spec update).
+concurrency:
+  group: bring-list-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
 jobs:
   send-to-bring:
     # Only the repository owner's own bring-list issues may send items to
     # Bring or publish the fallback page; anyone else's issue is ignored.
+    # "opened" covers prefilled issues (label applied at creation);
+    # "labeled" only counts when applied after creation (manual retry),
+    # so one issue does not run twice.
     if: >-
       github.event.issue.user.login == 'Shamrayev365' &&
-      contains(github.event.issue.labels.*.name, 'bring-list')
+      contains(github.event.issue.labels.*.name, 'bring-list') &&
+      (github.event.action == 'opened' ||
+       (github.event.action == 'labeled' &&
+        github.event.label.name == 'bring-list' &&
+        github.event.issue.created_at != github.event.issue.updated_at))
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -63,6 +77,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Publish Bring shopping list"
+            git pull --rebase origin main
             git push
           fi
 
