@@ -72,6 +72,8 @@ def validate_payload(payload: dict) -> tuple[str, list[str]]:
     seen: set[str] = set()
     for raw in raw_items:
         item = _clean_text(raw, MAX_ITEM_CHARS, "item")
+        if item.lower().endswith(", as needed"):
+            item = item[: -len(", as needed")].strip()
         if not item:
             raise ValueError("Shopping list items must not be empty")
         key = item.lower()

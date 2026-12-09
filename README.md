@@ -205,8 +205,9 @@ term, and frozen vegetables merge with fresh. The original variant is
 kept in each dish's contribution note. Genuinely distinct products stay
 distinct: silken tofu, chickpea flour, coconut milk, chopped tomatoes,
 tomato puree, icing and brown sugar, and plain versus self-raising
-flour are not merged into their neighbours. Quantity-free lines are
-grouped as "as needed". Count-unit inversions merge too, so
+flour are not merged into their neighbours. Quantity-free lines list
+just the item name with no quantity text, and fold into a quantified
+item of the same name when one exists. Count-unit inversions merge too, so
 `2 garlic cloves` totals with `7 cloves garlic` as `9 cloves garlic`
 (likewise thyme sprigs, celery sticks and lasagna sheets), while a
 head of garlic stays separate. Water and ice are left off the list

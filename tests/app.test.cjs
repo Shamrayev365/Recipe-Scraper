@@ -7,7 +7,8 @@ const {
   parseShoppingIngredient, aggregateShoppingList, bringListPayload, bringItemFor, BRING_DEEPLINK_URL,
   canonicaliseIngredientName, ourGroceriesText, ourGroceriesCsv,
   encodeBase64Url, normaliseWorkerUrl, cleanBridgeSettings,
-  bringBridgePageUrl, bringBridgeDeeplink, ourGroceriesPayload
+  bringBridgePageUrl, bringBridgeDeeplink, ourGroceriesPayload,
+  cleanFavouriteIds, toggleFavouriteId
 } = require("../assets/app.js");
 
 test("metric conversion and scaling", () => {
@@ -205,7 +206,7 @@ test("shopping aggregation: no-quantity grouping and distinct ingredients", () =
       "salt", "400g tomatoes", "200g chickpeas", "1 red onion", "1 onion"] }
   ], ["500g potatoes", "washing-up liquid"]);
   const lines = items.map(item => item.line);
-  assert.ok(lines.includes("salt, as needed"), lines.join(", "));
+  assert.ok(lines.includes("salt"), lines.join(", "));
   assert.equal(items.find(item => item.line.startsWith("salt")).contributions.length, 2);
   assert.ok(lines.includes("100 g chickpea flour"), lines.join(", "));
   assert.ok(lines.includes("400 g chickpeas"), lines.join(", "));
@@ -214,7 +215,7 @@ test("shopping aggregation: no-quantity grouping and distinct ingredients", () =
   assert.ok(lines.includes("1 red onion"), lines.join(", "));
   assert.ok(lines.includes("1 onion"), lines.join(", "));
   assert.ok(lines.includes("500 g potatoes"), lines.join(", "));
-  assert.ok(lines.includes("washing-up liquid, as needed"), lines.join(", "));
+  assert.ok(lines.includes("washing-up liquid"), lines.join(", "));
   assert.equal(parseShoppingIngredient("For the dressing:"), null);
 });
 
@@ -234,7 +235,7 @@ test("Bring payload and deeplink", () => {
     { name: "Tofu", spec: "598 g" },
     { name: "Garlic", spec: "9 cloves" },
     { name: "Onions", spec: "2" },
-    { name: "Salt", spec: "as needed" }]);
+    { name: "Salt", spec: "" }]);
   assert.ok(BRING_DEEPLINK_URL.startsWith(
     "https://api.getbring.com/rest/bringrecipes/deeplink?url="));
   assert.ok(BRING_DEEPLINK_URL.includes(
@@ -301,11 +302,55 @@ test("shopping generalisation: manual and no-quantity items", () => {
     { title: "A", multiplier: 1, ingredients: ["vegan parmesan", "frozen peas"] }
   ], ["50g parmesan", "200g peas", "extra firm tofu"]);
   const lines = items.map(item => item.line);
-  assert.ok(lines.includes("parmesan, as needed"), lines.join(", "));
+  // Quantity-free mentions fold into the quantified item of the same name.
+  assert.ok(lines.includes("50 g parmesan"), lines.join(", "));
+  assert.ok(!lines.includes("parmesan"), lines.join(", "));
   assert.ok(lines.includes("200 g peas"), lines.join(", "));
-  assert.ok(lines.includes("tofu, as needed"), lines.join(", "));
+  // No quantity anywhere: just the item name, no "as needed" text.
+  assert.ok(lines.includes("tofu"), lines.join(", "));
+  assert.ok(!lines.some(line => line.includes("as needed")), lines.join(", "));
   const peas = items.find(item => item.line === "200 g peas");
-  assert.equal(peas.contributions.length, 1);
+  assert.equal(peas.contributions.length, 2);
+  const parmesan = items.find(item => item.line === "50 g parmesan");
+  assert.equal(parmesan.contributions.length, 2);
+  assert.deepEqual(
+    parmesan.contributions.map(c => c.amountText).sort(),
+    ["(vegan parmesan)", "50 g"]);
+});
+
+test("no-quantity items export name only everywhere", () => {
+  const items = aggregateShoppingList([
+    { id: "r1", title: "Pasta", multiplier: 1,
+      ingredients: ["parmesan", "salt to taste"] },
+    { id: "r2", title: "Salad", multiplier: 1,
+      ingredients: ["50 g parmesan"] }
+  ]);
+  assert.deepEqual(items.map(item => item.line), ["50 g parmesan", "salt"]);
+  assert.deepEqual(items.map(bringItemFor), [
+    { name: "Parmesan", spec: "50 g" },
+    { name: "Salt", spec: "" }]);
+  assert.deepEqual(bringListPayload(items).items, ["50 g parmesan", "salt"]);
+  assert.equal(ourGroceriesText(items), "50 g parmesan\nsalt");
+  assert.deepEqual(ourGroceriesPayload(items).items[1],
+    { name: "Salt", spec: "" });
+  const csv = ourGroceriesCsv(items);
+  assert.ok(!csv.includes("as needed"), csv);
+  assert.ok(csv.includes('"salt","","Pasta"'), csv);
+  // Contributions carry the dish id so the meal plan can link back.
+  assert.deepEqual(items[0].contributions.map(c => c.dishId).sort(),
+    ["r1", "r2"]);
+  assert.equal(items[1].contributions[0].dishId, "r1");
+});
+
+test("favourites id cleaning and toggling", () => {
+  assert.deepEqual(cleanFavouriteIds(null), []);
+  assert.deepEqual(cleanFavouriteIds([" a ", "a", "", 7, "local-abc123"]),
+    ["a", "7", "local-abc123"]);
+  assert.deepEqual(toggleFavouriteId([], "r1"), ["r1"]);
+  assert.deepEqual(toggleFavouriteId(["r1", "local-abc123"], "r1"),
+    ["local-abc123"]);
+  assert.deepEqual(toggleFavouriteId(["r1"], ""), ["r1"]);
+  assert.deepEqual(toggleFavouriteId("junk", "r2"), ["r2"]);
 });
 
 test("OurGroceries text and CSV export", () => {
@@ -404,6 +449,6 @@ test("ourgroceries payload uses structured name and spec", () => {
   ], []);
   assert.deepEqual(ourGroceriesPayload(items), { items: [
     { name: "Tofu", spec: "598 g" },
-    { name: "Salt", spec: "as needed" }
+    { name: "Salt", spec: "" }
   ] });
 });

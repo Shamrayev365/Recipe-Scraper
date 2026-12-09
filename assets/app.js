@@ -524,7 +524,8 @@ const BOOKMARKLET_CODE = `javascript:(${bookmarkletMain.toString()})();`;
 // tablespoons where tidy), and count units (cloves, tins, onions...) only
 // sum with the same unit.  A tin/can with a known weight counts as that
 // weight, so "400g tin chickpeas" + "200g chickpeas" totals 600 g.
-// Lines without a quantity are grouped as "as needed".
+// Lines without a quantity show just the item name (no quantity text),
+// and merge into a quantified item of the same name when one exists.
 
 const SHOPPING_QTY = String.raw`(?:\d+\s+\d+\/\d+|\d+\s*[¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\d+\/\d+|\d+(?:\.\d+)?|[¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])`;
 const SHOPPING_UNIT = String.raw`(?:fluid\s+ounces?|fl\.?\s*oz\.?|ounces?|oz\.?|pounds?|lbs?\.?|cups?|tablespoons?|tbsp\.?|teaspoons?|tsp\.?|pints?|quarts?|gallons?|kilograms?|kg|grams?|g|millilitres?|milliliters?|ml|litres?|liters?|l)`;
@@ -775,7 +776,7 @@ function formatShoppingAmount(amount, family) {
 // Parse one ingredient line at a multiplier.  Returns null for headings,
 // otherwise { name, family, unit, amount } where amount is grams (mass),
 // millilitres (volume), teaspoons (spoon), a count (count, with unit), or
-// null (as-needed).
+// null (no quantity; internal family "as-needed").
 function parseShoppingIngredient(line, multiplier = 1) {
   let text = String(line || "").replace(/\s+/g, " ").trim()
     .replace(/^[-•*]\s*/, "");
@@ -879,13 +880,13 @@ function parseShoppingIngredient(line, multiplier = 1) {
     const rest = match[2].replace(/^a\s+/i, "").trim();
     return finishCount(quantity, rest);
   }
-  // No quantity: grouped as needed.
+  // No quantity: name only, no quantity text.
   return finish(null, "as-needed", "", text);
 }
 
 function aggregateShoppingList(dishes, manualItems = []) {
   const byKey = new Map();
-  const add = (parsed, dishTitle) => {
+  const add = (parsed, dishTitle, dishId = "") => {
     if (!parsed) return;
     const key = `${parsed.family}|${parsed.unit}|${parsed.name}`;
     let item = byKey.get(key);
@@ -908,29 +909,55 @@ function aggregateShoppingList(dishes, manualItems = []) {
     if (showVariant && !item.variants.includes(variant)) {
       item.variants.push(variant);
     }
-    const amountText = parsed.family === "as-needed" ? "as needed"
+    const amountText = parsed.family === "as-needed" ? ""
       : parsed.family === "count"
         ? `${formatShoppingAmount(parsed.amount, "count")}${parsed.unit ? ` ${parsed.unit}${parsed.amount === 1 ? "" : "s"}` : ""}`
         : formatShoppingAmount(parsed.amount, parsed.family);
     item.contributions.push({
       title: dishTitle,
-      amountText: showVariant ? `${amountText} (${variant})` : amountText
+      dishId: dishId || "",
+      amountText: showVariant
+        ? (amountText ? `${amountText} (${variant})` : `(${variant})`)
+        : amountText
     });
   };
   for (const dish of dishes || []) {
     const multiplier = Number(dish.multiplier) > 0 ? Number(dish.multiplier) : 1;
     for (const line of dish.ingredients || []) {
-      add(parseShoppingIngredient(line, multiplier), dish.title || "Recipe");
+      add(parseShoppingIngredient(line, multiplier), dish.title || "Recipe", dish.id || "");
     }
   }
   for (const line of manualItems || []) {
     add(parseShoppingIngredient(line, 1), "Added manually");
   }
-  const items = [...byKey.values()];
+  // A quantity-free mention of an item that also has a summed quantity
+  // (e.g. "parmesan" in one dish, "50 g parmesan" in another) folds into
+  // the quantified item rather than listing twice.
+  const quantifiedByName = new Map();
+  for (const item of byKey.values()) {
+    if (item.family !== "as-needed" && !quantifiedByName.has(item.name)) {
+      quantifiedByName.set(item.name, item);
+    }
+  }
+  const items = [];
+  for (const item of byKey.values()) {
+    const quantified = item.family === "as-needed"
+      ? quantifiedByName.get(item.name) : null;
+    if (quantified) {
+      quantified.contributions.push(...item.contributions);
+      for (const variant of item.variants) {
+        if (!quantified.variants.includes(variant)) {
+          quantified.variants.push(variant);
+        }
+      }
+    } else {
+      items.push(item);
+    }
+  }
   for (const item of items) {
     const displayName = shoppingDisplayName(item.name, item.family, item.amount, item.unit);
     if (item.family === "as-needed") {
-      item.line = `${displayName}, as needed`;
+      item.line = displayName;
     } else if (item.family === "count") {
       const unitText = item.unit
         ? ` ${item.amount === 1 ? item.unit : pluraliseWord(item.unit)}` : "";
@@ -958,7 +985,7 @@ function bringItemFor(item) {
   const name = item.displayName || item.name;
   let spec = "";
   if (item.family === "as-needed") {
-    spec = "as needed";
+    spec = "";
   } else if (item.family === "count") {
     spec = item.unit
       ? `${formatShoppingAmount(item.amount, "count")} ` +
@@ -996,7 +1023,8 @@ function ourGroceriesCsv(items) {
   const rows = [["Item", "Category", "Note"]];
   for (const item of items) {
     rows.push([item.line, "",
-      item.contributions.map(c => `${c.title}: ${c.amountText}`).join("; ")]);
+      item.contributions.map(c =>
+        c.amountText ? `${c.title}: ${c.amountText}` : c.title).join("; ")]);
   }
   return rows.map(row => row.map(csvField).join(",")).join("\n") + "\n";
 }
@@ -1053,6 +1081,29 @@ function ourGroceriesPayload(items) {
   return { items: items.map(item => bringItemFor(item)) };
 }
 
+// --- Favourites -------------------------------------------------------
+// Favourite recipe ids (catalogue ids and local-capture ids alike) are
+// stored in this browser as a plain array of strings.
+function cleanFavouriteIds(value) {
+  if (!Array.isArray(value)) return [];
+  const ids = [];
+  for (const entry of value) {
+    const id = String(entry || "").trim().slice(0, 100);
+    if (id && !ids.includes(id)) ids.push(id);
+    if (ids.length >= 1000) break;
+  }
+  return ids;
+}
+
+function toggleFavouriteId(ids, id) {
+  const clean = cleanFavouriteIds(ids);
+  const key = String(id || "").trim().slice(0, 100);
+  if (!key) return clean;
+  return clean.includes(key)
+    ? clean.filter(entry => entry !== key)
+    : [...clean, key];
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     convertIngredient, convertMethodTemperature, isHttpsUrl, parseQuantity,
@@ -1065,7 +1116,7 @@ if (typeof module !== "undefined" && module.exports) {
     bringListPayload, bringItemFor, BRING_DEEPLINK_URL, BRING_LIST_PAGE_URL,
     ourGroceriesText, ourGroceriesCsv, encodeBase64Url, normaliseWorkerUrl,
     cleanBridgeSettings, bringBridgePageUrl, bringBridgeDeeplink,
-    ourGroceriesPayload
+    ourGroceriesPayload, cleanFavouriteIds, toggleFavouriteId
   };
 }
 
@@ -1081,8 +1132,70 @@ if (typeof document !== "undefined") {
     multiplier: 1,
     shardCache: new Map(),
     bodyCache: new Map(),
-    mealPlan: null
+    mealPlan: null,
+    favourites: loadFavourites()
   };
+
+  function loadFavourites() {
+    try {
+      return cleanFavouriteIds(JSON.parse(
+        localStorage.getItem("cleanrecipe.favourites") || "[]"));
+    } catch (_error) {
+      return [];
+    }
+  }
+
+  function saveFavourites() {
+    try {
+      localStorage.setItem("cleanrecipe.favourites",
+        JSON.stringify(state.favourites));
+    } catch (_error) { /* storage full; favourites work for this session */ }
+  }
+
+  function isFavourite(recipe) {
+    return Boolean(recipe && recipe.id &&
+      state.favourites.includes(recipe.id));
+  }
+
+  function updateFavouritesCount() {
+    const count = document.getElementById("favourites-count");
+    if (count) {
+      count.textContent = state.favourites.length
+        ? `(${state.favourites.length})` : "";
+    }
+  }
+
+  function paintFavouriteButton(button, recipe, withText = false) {
+    const favourite = isFavourite(recipe);
+    button.textContent = withText
+      ? (favourite ? "★ Favourited" : "☆ Favourite")
+      : (favourite ? "★" : "☆");
+    button.setAttribute("aria-pressed", String(favourite));
+    button.setAttribute("aria-label", favourite
+      ? `Remove ${recipe.title || "recipe"} from favourites`
+      : `Add ${recipe.title || "recipe"} to favourites`);
+    button.title = favourite ? "Remove from favourites" : "Add to favourites";
+  }
+
+  function toggleFavourite(recipe, button, withText = false) {
+    if (!recipe || !recipe.id) return;
+    state.favourites = toggleFavouriteId(state.favourites, recipe.id);
+    saveFavourites();
+    updateFavouritesCount();
+    if (button) paintFavouriteButton(button, recipe, withText);
+    // Keep the detail-page button in step when toggled from a card.
+    if (state.currentRecipe && state.currentRecipe.id === recipe.id) {
+      const detail = document.getElementById("favourite-button");
+      if (detail && detail !== button) {
+        paintFavouriteButton(detail, state.currentRecipe, true);
+      }
+    }
+    const favouritesOnly = document.getElementById("favourites-only");
+    if (favouritesOnly && favouritesOnly.checked &&
+        !document.getElementById("search-view").hidden) {
+      renderRecipes();
+    }
+  }
 
   function loadLocalSources() {
     try {
@@ -1248,13 +1361,15 @@ if (typeof document !== "undefined") {
     const sourceId = document.getElementById("source-filter").value;
     const status = document.getElementById("status-filter").value;
     const diets = [...document.querySelectorAll("[data-diet]:checked")].map(input => input.dataset.diet);
+    const favouritesOnly = document.getElementById("favourites-only").checked;
     const sort = document.getElementById("sort-select").value;
     const results = state.recipes.filter(recipe => {
       const text = searchableText(recipe);
       return tokens.every(token => text.includes(token)) &&
         (!sourceId || recipe.sourceId === sourceId) &&
         (!status || recipe.extractionStatus === status) &&
-        diets.every(diet => recipe.dietary && recipe.dietary[diet] === true);
+        diets.every(diet => recipe.dietary && recipe.dietary[diet] === true) &&
+        (!favouritesOnly || state.favourites.includes(recipe.id));
     });
     results.sort((a, b) => {
       if (sort === "title") return (a.title || "").localeCompare(b.title || "", "en-GB");
@@ -1294,7 +1409,18 @@ if (typeof document !== "undefined") {
         card.append(image);
       }
       const body = element("div", "card-body");
-      body.append(element("p", "eyebrow", recipe.sourceName || "Unknown source"));
+      const cardTop = element("div", "card-top");
+      cardTop.append(element("p", "eyebrow", recipe.sourceName || "Unknown source"));
+      const favouriteButton = element("button", "favourite-button");
+      favouriteButton.type = "button";
+      paintFavouriteButton(favouriteButton, recipe);
+      favouriteButton.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFavourite(recipe, favouriteButton);
+      });
+      cardTop.append(favouriteButton);
+      body.append(cardTop);
       const heading = element("h2");
       const link = element("a", "", recipe.title || "Untitled recipe");
       link.href = `#/recipe/${encodeURIComponent(recipe.id)}`;
@@ -1369,6 +1495,7 @@ if (typeof document !== "undefined") {
       image.removeAttribute("src");
       image.hidden = true;
     }
+    paintFavouriteButton(document.getElementById("favourite-button"), recipe, true);
     document.getElementById("metadata-warning").hidden =
       Boolean((recipe.ingredients || []).length || (recipe.method || []).length);
     renderRecipeQuantities();
@@ -1643,7 +1770,15 @@ if (typeof document !== "undefined") {
       !state.mealPlan.dishes.length && !state.mealPlan.manual.length;
     state.mealPlan.dishes.forEach((dish, index) => {
       const row = element("div", "source-row");
-      row.append(element("h3", "", dish.title));
+      const dishHeading = element("h3");
+      if (dish.id) {
+        const dishLink = element("a", "", dish.title);
+        dishLink.href = `#/recipe/${encodeURIComponent(dish.id)}`;
+        dishHeading.append(dishLink);
+      } else {
+        dishHeading.textContent = dish.title;
+      }
+      row.append(dishHeading);
       if (dish.sourceName) row.append(element("p", "hint", dish.sourceName));
       const actions = element("div", "button-row");
       const label = element("label", "", "Multiplier ");
@@ -1702,8 +1837,22 @@ if (typeof document !== "undefined") {
       const row = element("div", got ? "source-row shopping-row got" : "source-row shopping-row");
       const main = element("div", "shopping-main");
       main.append(element("span", "shopping-item", item.line));
-      main.append(element("p", "hint",
-        item.contributions.map(c => `${c.title}: ${c.amountText}`).join(" · ")));
+      const contributions = element("p", "hint");
+      item.contributions.forEach((contribution, index) => {
+        if (index) contributions.append(document.createTextNode(" · "));
+        if (contribution.dishId) {
+          const link = element("a", "", contribution.title);
+          link.href = `#/recipe/${encodeURIComponent(contribution.dishId)}`;
+          contributions.append(link);
+        } else {
+          contributions.append(document.createTextNode(contribution.title));
+        }
+        if (contribution.amountText) {
+          contributions.append(
+            document.createTextNode(`: ${contribution.amountText}`));
+        }
+      });
+      main.append(contributions);
       const button = element("button", "secondary got-button",
         got ? "Got ✓" : "Got");
       button.type = "button";
@@ -1808,6 +1957,15 @@ if (typeof document !== "undefined") {
     }
     document.querySelectorAll("[data-diet]").forEach(input =>
       input.addEventListener("change", renderRecipes));
+    document.getElementById("favourites-only")
+      .addEventListener("change", renderRecipes);
+    updateFavouritesCount();
+    document.getElementById("favourite-button")
+      .addEventListener("click", event => {
+        if (state.currentRecipe) {
+          toggleFavourite(state.currentRecipe, event.currentTarget, true);
+        }
+      });
 
     const multiplierRow = document.getElementById("multiplier-buttons");
     for (const multiplier of [0.5, 1, 2, 3, 4]) {

@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https:; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>CleanRecipe</title>
-  <link rel="stylesheet" href="assets/app.css?v=20261209-bridge">
-  <script src="assets/app.js?v=20261209-bridge" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261209-favourites">
+  <script src="assets/app.js?v=20261209-favourites" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -60,6 +60,7 @@
           <label><input type="checkbox" data-diet="vegan"> Vegan</label>
           <label><input type="checkbox" data-diet="eggFree"> Egg-free</label>
           <label><input type="checkbox" data-diet="glutenFree"> Gluten-free</label>
+          <label><input type="checkbox" id="favourites-only"> ★ Favourites only <span id="favourites-count"></span></label>
         </fieldset>
       </form>
 
@@ -96,6 +97,7 @@
           <label class="toggle"><input id="metric-toggle" type="checkbox" checked> Metric quantities</label>
           <button id="print-button" type="button">Print recipe</button>
           <button id="add-to-plan-button" type="button">Add to meal plan</button>
+          <button id="favourite-button" type="button" class="secondary" aria-pressed="false">☆ Favourite</button>
         </div>
 
         <div id="metadata-warning" class="notice" hidden>

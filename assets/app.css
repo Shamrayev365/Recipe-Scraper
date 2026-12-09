@@ -135,3 +135,13 @@ nav { flex-wrap: wrap; justify-content: flex-end; }
 .got-button { flex: 0 0 auto; min-width: 4.2rem; }
 .shopping-row.got .got-button { opacity: 0.75; }
 #manual-item-form { display: grid; gap: 0.7rem; margin-bottom: 0.5rem; }
+
+.card-top { align-items: flex-start; display: flex; gap: 0.5rem; justify-content: space-between; }
+.favourite-button {
+  background: transparent; color: #8a7a4a; flex: 0 0 auto;
+  font-size: 1.35rem; line-height: 1; padding: 0.1rem 0.35rem;
+}
+.favourite-button:hover { background: #f0e8d2; }
+.favourite-button[aria-pressed="true"] {
+  background: transparent; color: #b7791f; outline: none;
+}

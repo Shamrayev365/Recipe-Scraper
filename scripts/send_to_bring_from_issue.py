@@ -233,6 +233,8 @@ def items_from_payload(payload):
                 raise ValueError("bringItems entries must be objects")
             name = _clean_text(raw.get("name", ""), MAX_NAME_CHARS, "name")
             spec = _clean_text(raw.get("spec", ""), MAX_SPEC_CHARS, "spec")
+            if spec.lower() == "as needed":
+                spec = ""
             if not name:
                 raise ValueError("bringItems names must not be empty")
             items.append({"name": _capitalise(name), "spec": spec})
@@ -242,7 +244,7 @@ def items_from_payload(payload):
             if match:
                 name, spec = match.group("name"), match.group("spec")
             elif line.lower().endswith(", as needed"):
-                name, spec = line[: -len(", as needed")], "as needed"
+                name, spec = line[: -len(", as needed")], ""
             else:
                 name, spec = line, ""
             items.append({"name": _capitalise(name.strip()),

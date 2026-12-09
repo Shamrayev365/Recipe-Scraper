@@ -1388,7 +1388,7 @@ class DirectBringTests(unittest.TestCase):
         "bringItems": [
             {"name": "tofu", "spec": "598 g"},
             {"name": "Garlic", "spec": "9 cloves"},
-            {"name": "Salt", "spec": "as needed"},
+            {"name": "Salt", "spec": ""},
         ],
     }
 
@@ -1438,7 +1438,7 @@ class DirectBringTests(unittest.TestCase):
             [(c["itemId"], c["spec"], c["operation"]) for c in changes],
             [("Tofu", "598 g", "TO_PURCHASE"),
              ("Garlic", "9 cloves", "TO_PURCHASE"),
-             ("Salt", "as needed", "TO_PURCHASE")])
+             ("Salt", "", "TO_PURCHASE")])
         self.assertNotIn(b"secret", json.dumps(
             [(c[3] or b"").decode("utf-8", "ignore") for c in calls[1:]]).encode())
 
@@ -1491,7 +1491,7 @@ class DirectBringTests(unittest.TestCase):
             {"name": "Tofu", "spec": "598 g"},
             {"name": "Garlic", "spec": "9 cloves"},
             {"name": "Onions", "spec": "2"},
-            {"name": "Salt", "spec": "as needed"},
+            {"name": "Salt", "spec": ""},
             {"name": "Washing-up liquid", "spec": ""}])
 
 

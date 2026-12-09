@@ -241,7 +241,7 @@ export async function sendToOurGroceries(env, items, fetchImpl = fetch) {
       ? `${item.name} (${item.spec})` : item.name;
     const entry = { listId: target.id, value };
     if (categoryId) entry.categoryId = categoryId;
-    if (item.spec) entry.note = item.spec;
+    if (item.spec && item.spec !== "as needed") entry.note = item.spec;
     payloadItems.push(entry);
   }
 
