@@ -1,3 +1,4 @@
+import gzip
 import json
 import sys
 import tempfile
@@ -18,6 +19,7 @@ from indexer import (  # noqa: E402
     classify_dietary,
     convert_ingredient,
     convert_method_temperature,
+    dom_card_diagnostics,
     extract_recipe_from_html,
     index_source,
     load_existing_recipes,
@@ -260,6 +262,43 @@ class ExtractionTests(unittest.TestCase):
         recipe = extract_recipe_from_html(page, FALLBACK)
         self.assertEqual(recipe["extractionStatus"], "metadata")
         self.assertEqual(recipe["ingredients"], [])
+
+    def test_dom_recipe_card_by_class_despite_decorated_headings(self):
+        # Invented fixture: heading text is decorated and yield/time labels
+        # are absent, but the paired card section classes are present.
+        page = """<article><p>Intro prose.</p>
+        <div class="recipe-ingredients">
+          <div class="ingredients-header ingredients-or-method">INGREDIENTS PRINT</div>
+        </div>
+        <div class="ingredients-section">
+          <p>DRY INGREDIENTS</p>
+          <ul><li>200 g invented flour</li><li>1 tsp invented spice</li></ul>
+        </div>
+        <div class="method-section">
+          <div class="method-header ingredients-or-method">METHOD SHARE</div>
+          <ol><li>Mix invented ingredients.</li><li>Bake invented cake.</li></ol>
+        </div></article>"""
+        recipe = extract_recipe_from_html(page, FALLBACK)
+        self.assertEqual(recipe["extractionMethod"], "dom-recipe-card")
+        self.assertEqual(recipe["ingredients"], [
+            "Dry Ingredients: 200 g invented flour",
+            "Dry Ingredients: 1 tsp invented spice",
+        ])
+        self.assertEqual(len(recipe["method"]), 2)
+        diagnostics = dom_card_diagnostics(page)
+        self.assertEqual(diagnostics["ingredientsHeading"], 0)
+        self.assertEqual(diagnostics["ingredientSectionItems"], 2)
+        self.assertEqual(diagnostics["methodSectionItems"], 2)
+        self.assertEqual(diagnostics["classCard"], 1)
+
+    def test_dom_card_diagnostics_for_consent_like_page(self):
+        diagnostics = dom_card_diagnostics(
+            "<html><head><title>Invented</title></head>"
+            "<body><p>Please enable cookies.</p></body></html>")
+        self.assertEqual(diagnostics["pages"], 1)
+        self.assertEqual(diagnostics["ingredientsHeading"], 0)
+        self.assertEqual(diagnostics["methodHeading"], 0)
+        self.assertEqual(diagnostics["listItems"], 0)
 
     def test_metadata_fallback(self):
         page = """<meta property="og:title" content="Mystery dish">
@@ -618,6 +657,31 @@ class PhaseOneTests(unittest.TestCase):
         self.assertIn(b"sitemapindex", body)
         self.assertNotIn("if-none-match", captured)
         self.assertNotIn("if-modified-since", captured)
+
+    def test_fetcher_decompresses_gzip_body(self):
+        payload = gzip.compress(b"<html><body>Invented recipe</body></html>")
+        captured = {}
+
+        class Response:
+            headers = {"Content-Encoding": "gzip"}
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def geturl(self):
+                return "https://example.com/invented"
+            def read(self, _limit):
+                return payload
+
+        def fake_urlopen(request, timeout):
+            captured.update({key.lower(): value for key, value in request.header_items()})
+            return Response()
+
+        with mock.patch("indexer.urllib.request.urlopen", fake_urlopen):
+            body, _url, _not_modified = Fetcher({}).fetch(
+                "https://example.com/invented", accept="text/html", delay=0)
+        self.assertIn(b"Invented recipe", body)
+        self.assertIn("gzip", captured.get("accept-encoding", ""))
 
     def test_bbc_sitemap_index_recipe_children_newest_first_within_budget(self):
         self.assertTrue(sitemap_url_matches(

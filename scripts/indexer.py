@@ -11,6 +11,7 @@ recipe that was extracted successfully on an earlier run.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import html
 import json
@@ -19,6 +20,7 @@ import sys
 import time
 import unicodedata
 import urllib.error
+import zlib
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -605,12 +607,17 @@ class _RecipeCardParser(HTMLParser):
             self._ignored_depth += 1
         if tag in self._VOID_TAGS:
             return
+        attrs = {key.lower(): value or "" for key, value in attrs_list}
         self._order += 1
         self.stack.append({
             "tag": tag,
             "order": self._order,
             "text": [],
             "ignored": self._ignored_depth > 0,
+            "classes": set(attrs.get("class", "").lower().split()),
+            "id": attrs.get("id", "").lower(),
+            "ancestors": set().union(*(
+                frame["classes"] for frame in self.stack)) if self.stack else set(),
         })
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -642,6 +649,9 @@ class _RecipeCardParser(HTMLParser):
                 "tag": frame["tag"],
                 "order": frame["order"],
                 "text": text,
+                "classes": frame.get("classes", set()),
+                "id": frame.get("id", ""),
+                "ancestors": frame.get("ancestors", set()),
             })
 
     def finish(self) -> list[dict[str, Any]]:
@@ -652,6 +662,153 @@ class _RecipeCardParser(HTMLParser):
 
 def _normalised_heading(text: str) -> str:
     return re.sub(r"[^a-z]+", " ", text.lower()).strip()
+
+
+def _card_context_values(context: str) -> dict[str, Any]:
+    """Yield/prep/cook values from card-header context text."""
+    yield_match = re.search(
+        r"\b(?:serves?|servings?|makes|yield|portions?)\s*:?\s*"
+        r"([0-9][^.;]{0,39}?)(?=\s*\b(?:prep|preparation|cooking|cook time|total time)\b|$)",
+        context, re.I,
+    )
+    time_value = (
+        r"([0-9]+(?:\.[0-9]+)?(?:\s*[-–]\s*[0-9]+(?:\.[0-9]+)?)?\s*"
+        r"(?:hours?|hrs?|h|minutes?|mins?|m)\b"
+        r"(?:\s*[0-9]+(?:\.[0-9]+)?\s*(?:minutes?|mins?|m)\b)?)"
+    )
+    prep_match = re.search(
+        r"\b(?:prep|preparation)(?:\s+time)?\s*:?\s*" + time_value, context, re.I)
+    cook_match = re.search(
+        r"\b(?:cooking|cook)(?:\s+time)?\s*:?\s*" + time_value, context, re.I)
+    return {
+        "yield": clean_text(yield_match.group(1)) if yield_match else "",
+        "prepMinutes": duration_minutes(prep_match.group(1)) if prep_match else None,
+        "cookMinutes": duration_minutes(cook_match.group(1)) if cook_match else None,
+    }
+
+
+def _section_label(text: str) -> str:
+    label_text = re.sub(r"\([^)]*\)\s*$", "", text).strip().rstrip(":")
+    if (
+        2 <= len(text) <= 60
+        and label_text
+        and ((label_text == label_text.upper()
+              and any(char.isalpha() for char in label_text))
+             or text.endswith(":"))
+    ):
+        return clean_text(label_text.title())
+    return ""
+
+
+def _class_recipe_card(blocks: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Extract by recipe-card class names, independent of heading text.
+
+    Lazy Cat Kitchen's card uses ``ingredients-section`` /
+    ``method-section`` containers with ``ingredients-header`` /
+    ``method-header`` headings.  Keying on those classes survives heading
+    text being decorated (rating/print labels) or rendered differently to
+    automated fetches, while the paired-section requirement still rejects
+    roundups and article lists.
+    """
+    def in_section(block: dict[str, Any], names: set[str]) -> bool:
+        return bool((block.get("classes", set()) | block.get("ancestors", set())) & names)
+
+    has_headers = (
+        any("ingredients-header" in block.get("classes", set()) for block in blocks)
+        and any("method-header" in block.get("classes", set()) for block in blocks)
+    )
+    ingredients: list[str] = []
+    method: list[str] = []
+    ingredient_section = ""
+    method_section = ""
+    first_ingredient_index: int | None = None
+    for index, block in enumerate(blocks):
+        if in_section(block, {"ingredients-section", "recipe-ingredients"}) \
+                and not in_section(block, {"method-section"}):
+            if block["tag"] == "li" and 0 < len(block["text"]) < 500:
+                if first_ingredient_index is None:
+                    first_ingredient_index = index
+                text = (f"{ingredient_section}: {block['text']}"
+                        if ingredient_section else block["text"])
+                if text not in ingredients:
+                    ingredients.append(text)
+            elif block["tag"] in {"h2", "h3", "h4", "h5", "h6", "p", "div", "span"} \
+                    and "ingredients-header" not in block.get("classes", set()):
+                label = _section_label(block["text"])
+                if label and _normalised_heading(block["text"]) not in {
+                        "ingredients", "ingredient", "method"}:
+                    ingredient_section = label
+        elif in_section(block, {"method-section"}):
+            if block["tag"] == "li" and 0 < len(block["text"]) < 2500:
+                text = (f"{method_section}: {block['text']}"
+                        if method_section else block["text"])
+                if text not in method:
+                    method.append(text)
+            elif block["tag"] in {"h2", "h3", "h4", "h5", "h6", "p", "div", "span"} \
+                    and "method-header" not in block.get("classes", set()):
+                label = _section_label(block["text"])
+                if label and _normalised_heading(block["text"]) not in {
+                        "method", "notes", "note"}:
+                    method_section = label
+    if not has_headers or len(ingredients) < 2 or not method:
+        return None
+    context = ""
+    if first_ingredient_index is not None:
+        context = " ".join(
+            item["text"]
+            for item in blocks[max(0, first_ingredient_index - 80):first_ingredient_index])
+    return {
+        "ingredients": ingredients,
+        "method": method,
+        **_card_context_values(context),
+    }
+
+
+def _card_blocks(html_text: str) -> list[dict[str, Any]]:
+    parser = _RecipeCardParser()
+    try:
+        parser.feed(html_text)
+        parser.close()
+    except Exception:
+        pass
+    return parser.finish()
+
+
+def dom_card_diagnostics(html_text: str) -> dict[str, int]:
+    """Counts explaining a DOM-card miss, without logging recipe content."""
+    blocks = _card_blocks(html_text)
+    headings = [_normalised_heading(block["text"]) for block in blocks]
+    ingredients_heading = any(h in {"ingredients", "ingredient"} for h in headings)
+    method_heading = any(h in {"method", "instructions", "directions"} for h in headings)
+    context_ok = False
+    for start, heading in enumerate(headings):
+        if heading not in {"ingredients", "ingredient"}:
+            continue
+        context = " ".join(
+            item["text"] for item in blocks[max(0, start - 60):start]).lower()
+        has_yield = bool(re.search(r"\b(?:serves?|servings?|makes|yield|portions?)\b", context))
+        has_prep = bool(re.search(r"\b(?:prep|preparation)\b", context))
+        has_cook = bool(re.search(r"\b(?:cooking|cook time|cook)\b", context))
+        has_total = bool(re.search(r"\b(?:total time|ready in)\b", context))
+        if (has_yield and (has_prep or has_cook or has_total)) or (has_prep and has_cook):
+            context_ok = True
+            break
+    def section_items(names: set[str]) -> int:
+        return sum(
+            1 for block in blocks
+            if block["tag"] == "li"
+            and (block.get("classes", set()) | block.get("ancestors", set())) & names)
+    return {
+        "pages": 1,
+        "ingredientsHeading": int(ingredients_heading),
+        "methodHeading": int(method_heading),
+        "cardContext": int(context_ok),
+        "ingredientSectionItems": section_items({"ingredients-section", "recipe-ingredients"}),
+        "methodSectionItems": section_items({"method-section"}),
+        "classCard": int(_class_recipe_card(blocks) is not None),
+        "listItems": sum(1 for block in blocks if block["tag"] == "li"),
+        "replacementChars": html_text.count("\ufffd"),
+    }
 
 
 def extract_dom_recipe_card(html_text: str) -> dict[str, Any] | None:
@@ -665,13 +822,10 @@ def extract_dom_recipe_card(html_text: str) -> dict[str, Any] | None:
     between the times and the heading).  JSON-LD, embedded JSON and plugin
     markup are tried before this fallback by the caller.
     """
-    parser = _RecipeCardParser()
-    try:
-        parser.feed(html_text)
-        parser.close()
-    except Exception:
-        pass
-    blocks = parser.finish()
+    blocks = _card_blocks(html_text)
+    class_card = _class_recipe_card(blocks)
+    if class_card:
+        return class_card
 
     ingredient_headings = {"ingredients", "ingredient"}
     method_headings = {
@@ -756,34 +910,10 @@ def extract_dom_recipe_card(html_text: str) -> dict[str, Any] | None:
 
         if len(ingredients) < 2 or not method:
             continue
-        # Yield values are not always a bare number ("makes 2 lb cake",
-        # "serves 4-6 as side", "makes 200 g / 7 oz"): capture up to the
-        # following prep/cooking label, capped and digit-led so prose
-        # mentions of "makes" cannot swallow a sentence.
-        yield_match = re.search(
-            r"\b(?:serves?|servings?|makes|yield|portions?)\s*:?\s*"
-            r"([0-9][^.;]{0,39}?)(?=\s*\b(?:prep|preparation|cooking|cook time|total time)\b|$)",
-            context, re.I,
-        )
-        time_value = (
-            r"([0-9]+(?:\.[0-9]+)?(?:\s*[-–]\s*[0-9]+(?:\.[0-9]+)?)?\s*"
-            r"(?:hours?|hrs?|h|minutes?|mins?|m)\b"
-            r"(?:\s*[0-9]+(?:\.[0-9]+)?\s*(?:minutes?|mins?|m)\b)?)"
-        )
-        prep_match = re.search(
-            r"\b(?:prep|preparation)(?:\s+time)?\s*:?\s*" + time_value,
-            context, re.I,
-        )
-        cook_match = re.search(
-            r"\b(?:cooking|cook)(?:\s+time)?\s*:?\s*" + time_value,
-            context, re.I,
-        )
         candidate = {
             "ingredients": ingredients,
             "method": method,
-            "yield": clean_text(yield_match.group(1)) if yield_match else "",
-            "prepMinutes": duration_minutes(prep_match.group(1)) if prep_match else None,
-            "cookMinutes": duration_minutes(cook_match.group(1)) if cook_match else None,
+            **_card_context_values(context),
         }
         if best is None or (len(candidate["ingredients"]) + len(candidate["method"])) > (
             len(best["ingredients"]) + len(best["method"])
@@ -1129,6 +1259,11 @@ class Fetcher:
             "User-Agent": USER_AGENT,
             "Accept": accept,
             "Accept-Language": "en-GB,en;q=0.9",
+            # urllib does not decompress automatically.  Advertise only
+            # encodings we can decode, and decode below even if a CDN
+            # compresses without being asked: a gzipped body decoded as
+            # text yields metadata-only records with no fetch error.
+            "Accept-Encoding": "gzip, deflate",
         }
         cached = self.state.get(url, {}) if isinstance(self.state.get(url), dict) else {}
         if conditional and cached.get("etag"):
@@ -1143,6 +1278,20 @@ class Fetcher:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     final_url = validate_https_url(response.geturl())
                     body = response.read(self.max_bytes + 1)
+                    if len(body) > self.max_bytes:
+                        raise FetchError(f"Response exceeded {self.max_bytes} bytes")
+                    encoding = (response.headers.get("Content-Encoding", "")
+                                if response.headers else "").lower()
+                    try:
+                        if "gzip" in encoding or body[:2] == b"\x1f\x8b":
+                            body = gzip.decompress(body)
+                        elif "deflate" in encoding:
+                            try:
+                                body = zlib.decompress(body)
+                            except zlib.error:
+                                body = zlib.decompress(body, -zlib.MAX_WBITS)
+                    except (OSError, EOFError, zlib.error) as error:
+                        raise FetchError(f"Could not decompress response: {error}") from error
                     if len(body) > self.max_bytes:
                         raise FetchError(f"Response exceeded {self.max_bytes} bytes")
                     self.state[url] = {
@@ -1667,6 +1816,14 @@ def index_source(
         "rateLimited": False,
         "rateLimitStopped": False,
         "rateLimitRetryAfterSeconds": None,
+        # Why DOM-card extraction missed, aggregated over pages that ended
+        # metadata/partial this run.  Counts only; no recipe content.
+        "domCardDiagnostics": {
+            "pages": 0, "ingredientsHeading": 0, "methodHeading": 0,
+            "cardContext": 0, "ingredientSectionItems": 0,
+            "methodSectionItems": 0, "classCard": 0, "listItems": 0,
+            "replacementChars": 0,
+        },
     }
     errors: list[str] = []
     delay = float(source.get("requestDelaySeconds", 1))
@@ -1976,6 +2133,7 @@ def index_source(
         # count and per-source budget/delay are unchanged.
         conditional = bool(
             previous and previous.get("extractionStatus") == "extracted")
+        fetched_html = ""
         try:
             body, final_url, not_modified = fetcher.fetch(
                 url, accept="text/html,application/xhtml+xml", delay=delay,
@@ -1993,7 +2151,8 @@ def index_source(
                     recipe["lastError"] = "Redirected outside recipe URL pattern"
                     errors.append(f"{url}: redirected outside recipe URL pattern")
                 else:
-                    recipe = extract_recipe_from_html(body.decode("utf-8", "replace"), fallback)
+                    fetched_html = body.decode("utf-8", "replace")
+                    recipe = extract_recipe_from_html(fetched_html, fallback)
             recipe["lastCheckedAt"] = started
             if not recipe.get("lastError"):
                 recipe.pop("lastError", None)
@@ -2019,6 +2178,10 @@ def index_source(
             errors.append(f"{url}: {error}")
         if http_status is None:
             consecutive_429 = 0
+        if fetched_html and recipe.get("extractionStatus") != "extracted":
+            diagnostics = health["domCardDiagnostics"]
+            for key, value in dom_card_diagnostics(fetched_html).items():
+                diagnostics[key] = diagnostics.get(key, 0) + value
         recipe.setdefault("dietary", classify_dietary(recipe.get("ingredients", [])))
         output.append(recipe)
 

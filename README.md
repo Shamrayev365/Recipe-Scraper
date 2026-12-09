@@ -207,11 +207,19 @@ Extraction is attempted in this order:
 2. schema.org `Recipe` JSON-LD, including `@graph`, arrays and `mainEntity`.
 3. Embedded JSON such as `__NEXT_DATA__`, searched recursively for recipe data.
 4. Microdata, WP Recipe Maker/Tasty Recipes markup and BBC recipe DOM classes.
-5. A guarded visible recipe-card fallback: exact Ingredients and
-   Method/Instructions headings, list items, and nearby yield/prep/cooking
-   context (for Lazy Cat Kitchen-style cards without extractable schema,
-   including duplicated mobile/desktop headers and section labels).
+5. A guarded visible recipe-card fallback: paired
+   `ingredients-section`/`method-section` card classes, or exact
+   Ingredients and Method/Instructions headings with list items and nearby
+   yield/prep/cooking context (for Lazy Cat Kitchen-style cards without
+   extractable schema, including duplicated mobile/desktop headers and
+   section labels).
 6. Metadata-only fallback with a link to the original recipe.
+
+Fetches advertise and decode `gzip`/`deflate` bodies (urllib does not
+decompress automatically). Source health records `domCardDiagnostics`
+counts for pages that ended metadata/partial — heading, context, section
+list-item and class-card counts, with no recipe content — so a card miss
+can be distinguished from a consent/bot variant page.
 
 No indexer can guarantee access to a site that blocks automated requests,
 requires JavaScript or a login, or changes its markup. CleanRecipe records
