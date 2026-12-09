@@ -1081,6 +1081,355 @@ function ourGroceriesPayload(items) {
   return { items: items.map(item => bringItemFor(item)) };
 }
 
+// --- Suggested Recipes -------------------------------------------------
+// Suggestions use up likely leftovers from the meal plan: ingredients
+// where the planned quantity is less than a whole purchasable pack or
+// whole item (half a tofu block, part of a bag of spinach, half a
+// lemon).  Pack sizes are heuristics for typical UK supermarket packs;
+// dry store-cupboard staples are excluded because they keep.  Candidate
+// recipes are matched by canonical ingredient name (the same
+// generalisation as the shopping list, so vegan parmesan matches
+// parmesan and firm tofu matches tofu, while silken tofu stays
+// distinct), ranked by leftover/common-ingredient score, then by
+// favourite status.
+
+const STAPLE_NAME = /\b(flour|sugar|rice|pasta|spaghetti|noodle|oat|oil|vinegar|soy sauce|salt|black pepper|white pepper|pepper flake|chilli flake|chili flake|spice|stock cube|stock powder|cocoa|baking powder|baking soda|bicarbonate|yeast|coffee|tea bag|lentil|couscous|bulgur|quinoa|breadcrumb|panko|raisin|sultana|honey|syrup|peanut butter|tahini|jam|ketchup|mayonnaise|mustard|curry powder|paprika|cumin|turmeric|cinnamon|garam masala|dried|desiccated|vanilla|cornflour|cornstarch|polenta|semolina)\b/;
+
+function isStapleIngredient(name) {
+  return STAPLE_NAME.test(name) ||
+    /^(salt|pepper|water|ice)$/.test(name);
+}
+
+// pack = typical purchasable quantity in the item's family units
+// (grams, millilitres or count).  weight favours perishables.
+const LEFTOVER_PACKS = [
+  { names: ["tofu"], family: "mass", pack: 400, weight: 1.3 },
+  { names: ["silken tofu"], family: "mass", pack: 300, weight: 1.3 },
+  { names: ["tempeh"], family: "mass", pack: 200, weight: 1.2 },
+  { names: ["chickpea", "black bean", "kidney bean", "butter bean",
+      "cannellini bean", "mixed bean", "baked bean", "chopped tomato",
+      "crushed tomato", "passata"], family: "mass", pack: 400, weight: 0.9 },
+  { names: ["coconut milk"], family: "volume", pack: 400, weight: 1.0 },
+  { names: ["coconut milk"], family: "mass", pack: 400, weight: 1.0 },
+  { names: ["spinach", "kale", "rocket", "salad", "mixed salad",
+      "watercress"], family: "mass", pack: 200, weight: 1.5 },
+  { names: ["mushroom"], family: "mass", pack: 300, weight: 1.4 },
+  { names: ["carrot", "parsnip", "courgette", "aubergine", "pepper",
+      "red pepper", "green pepper", "yellow pepper", "orange pepper"],
+    family: "mass", pack: 500, weight: 1.2 },
+  { names: ["potato", "sweet potato", "onion", "red onion"],
+    family: "mass", pack: 1000, weight: 0.7 },
+  { names: ["tomato", "cherry tomato"], family: "mass", pack: 400, weight: 1.3 },
+  { names: ["broccoli"], family: "mass", pack: 500, weight: 1.3 },
+  { names: ["cauliflower", "cabbage", "red cabbage", "lettuce"],
+    family: "mass", pack: 800, weight: 1.3 },
+  { names: ["yoghurt", "greek yoghurt", "coconut yoghurt", "soy yoghurt"],
+    family: "mass", pack: 500, weight: 1.1 },
+  { names: ["yoghurt", "greek yoghurt"], family: "volume", pack: 500, weight: 1.1 },
+  { names: ["parmesan", "feta", "halloumi", "ricotta", "mascarpone",
+      "cream cheese", "goat cheese"], family: "mass", pack: 200, weight: 0.9 },
+  { names: ["cheddar", "cheese", "mozzarella"], family: "mass", pack: 350, weight: 0.9 },
+  { names: ["mozzarella"], family: "mass", pack: 125, weight: 1.1 },
+  { names: ["butter", "vegan butter", "margarine"], family: "mass", pack: 250, weight: 0.8 },
+  { names: ["cream", "double cream", "single cream", "sour cream",
+      "creme fraiche"], family: "volume", pack: 300, weight: 1.2 },
+  { names: ["milk", "oat milk", "soy milk", "almond milk"],
+    family: "volume", pack: 1000, weight: 0.8 },
+  { names: ["bread", "sourdough"], family: "mass", pack: 800, weight: 1.1 },
+  { names: ["hummus"], family: "mass", pack: 200, weight: 1.2 },
+  { names: ["pesto"], family: "mass", pack: 190, weight: 0.8 },
+  { names: ["ginger"], family: "mass", pack: 100, weight: 0.9 },
+  { names: ["basil", "coriander", "parsley", "mint", "dill", "chive",
+      "spring onion"], family: "mass", pack: 30, weight: 1.4 },
+  // Whole produce bought by count: using half leaves half.
+  { names: ["lemon", "lime", "onion", "red onion", "pepper", "red pepper",
+      "green pepper", "yellow pepper", "orange pepper", "aubergine",
+      "courgette", "avocado", "apple", "banana", "orange", "carrot",
+      "parsnip", "tomato", "potato", "sweet potato", "cucumber", "leek",
+      "celery", "fennel", "mango", "pear", "peach", "nectarine"],
+    family: "count", unit: "", pack: 1, weight: 1.25 },
+  { names: ["cabbage", "red cabbage", "cauliflower", "broccoli",
+      "lettuce", "garlic"], family: "count", unit: "head", pack: 1, weight: 1.3 },
+  { names: ["cabbage", "red cabbage", "cauliflower", "broccoli", "lettuce"],
+    family: "count", unit: "", pack: 1, weight: 1.3 },
+  { names: ["basil", "coriander", "parsley", "mint", "dill", "thyme",
+      "rosemary", "sage", "chive", "spring onion"],
+    family: "count", unit: "bunch", pack: 1, weight: 1.4 },
+  { names: ["thyme", "rosemary", "sage", "parsley", "coriander", "mint",
+      "basil", "dill"], family: "count", unit: "sprig", pack: 6, weight: 1.2 },
+  { names: ["garlic"], family: "count", unit: "clove", pack: 10, weight: 0.7 },
+  { names: ["garlic"], family: "count", unit: "bulb", pack: 1, weight: 0.9 },
+  { names: ["tortilla", "wrap"], family: "count", unit: "", pack: 8, weight: 1.0 },
+  { names: ["pitta", "pita", "naan", "flatbread"],
+    family: "count", unit: "", pack: 4, weight: 1.0 },
+  { names: ["bagel", "bread roll", "roll", "bun", "burger bun"],
+    family: "count", unit: "", pack: 4, weight: 1.0 },
+  { names: ["tofu", "silken tofu"], family: "count", unit: "block", pack: 1, weight: 1.3 },
+  { names: ["spinach", "kale", "salad"], family: "count", unit: "bag", pack: 1, weight: 1.5 }
+];
+
+function leftoverPackFor(item) {
+  if (!item || isStapleIngredient(item.name)) return null;
+  let best = null;
+  for (const rule of LEFTOVER_PACKS) {
+    if (rule.family !== item.family || !rule.names.includes(item.name)) continue;
+    if (rule.unit !== undefined && rule.unit !== (item.unit || "")) continue;
+    // Prefer the smallest pack that fits the rule set (e.g. mozzarella).
+    if (!best || rule.pack < best.pack) best = rule;
+  }
+  return best;
+}
+
+function formatLeftoverAmount(entry) {
+  if (entry.family === "count") {
+    const amount = formatShoppingAmount(entry.leftoverAmount, "count");
+    return entry.unit
+      ? `${amount} ${entry.leftoverAmount === 1 ? entry.unit : pluraliseWord(entry.unit)}`
+      : amount;
+  }
+  return formatShoppingAmount(entry.leftoverAmount, entry.family);
+}
+
+// From aggregated shopping items, work out likely leftovers.  Every
+// non-staple item is also a "common" ingredient worth matching, but
+// only items with a pack heuristic and a part-used pack count as
+// leftovers.  Spoon quantities are almost always staples/seasoning.
+function computeLeftovers(items) {
+  const entries = [];
+  for (const item of items || []) {
+    if (!item || !item.name || item.family === "spoon") continue;
+    if (isStapleIngredient(item.name)) continue;
+    const rule = leftoverPackFor(item);
+    let leftoverAmount = 0;
+    let leftoverFraction = 0;
+    if (rule && item.amount !== null && item.amount > 0) {
+      const remainder = item.amount % rule.pack;
+      const tolerance = Math.max(0.01, rule.pack * 0.01);
+      if (remainder > tolerance && rule.pack - remainder > tolerance) {
+        leftoverAmount = rule.pack - remainder;
+        leftoverFraction = leftoverAmount / rule.pack;
+      }
+    }
+    entries.push({
+      name: item.name,
+      displayName: item.displayName || item.name,
+      family: item.family,
+      unit: item.unit || "",
+      plannedAmount: item.amount,
+      packSize: rule ? rule.pack : null,
+      leftoverAmount,
+      leftoverFraction,
+      isLeftover: leftoverAmount > 0,
+      weight: rule ? rule.weight : 0.8
+    });
+  }
+  entries.sort((a, b) =>
+    (b.isLeftover - a.isLeftover) ||
+    (b.weight * b.leftoverFraction - a.weight * a.leftoverFraction) ||
+    a.name.localeCompare(b.name, "en-GB"));
+  return entries;
+}
+
+function escapeRegExp(text) {
+  return String(text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function normaliseCandidateText(text) {
+  let value = String(text || "").toLowerCase()
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[-_/]/g, " ")
+    .replace(/\s+/g, " ");
+  for (const [pattern, replacement] of NAME_SYNONYMS) {
+    value = value.replace(pattern, replacement);
+  }
+  return value;
+}
+
+// Phrases that would otherwise false-match a plainer ingredient name.
+const MISLEADING_PHRASES = {
+  tofu: [/\b(?:silken|soft) tofu\b/g],
+  milk: [/\b(?:coconut|oat|soy|almond|rice|cashew|hazelnut) milk\b/g],
+  tomato: [/\b(?:chopped|crushed|tinned|canned) tomatoes?\b/g,
+    /\btomato (?:puree|paste)\b/g],
+  pepper: [/\b(?:black|white) pepper\b/g, /\bpepper flakes?\b/g,
+    /\b(?:chilli|chili) pepper\b/g],
+  onion: [/\bspring onions?\b/g],
+  cheese: [/\b(?:cream|goat) cheese\b/g],
+  cream: [/\bcream cheese\b/g, /\bcoconut cream\b/g],
+  spinach: [],
+  bean: [/\b(?:black|kidney|butter|cannellini|baked|mixed|green) beans?\b/g]
+};
+
+const candidateNameRegexCache = new Map();
+
+function candidateNameRegex(name) {
+  let regex = candidateNameRegexCache.get(name);
+  if (regex) return regex;
+  const words = name.split(" ");
+  const variants = new Set([name]);
+  const plural = [...words];
+  plural[plural.length - 1] = pluraliseWord(plural[plural.length - 1]);
+  variants.add(plural.join(" "));
+  // "parmesan cheese" in a candidate still uses parmesan, etc.
+  if (words.length === 1) variants.add(`${name} cheese`);
+  regex = new RegExp(
+    `(?<![a-z])(?:${[...variants].map(escapeRegExp).join("|")})(?![a-z])`);
+  candidateNameRegexCache.set(name, regex);
+  return regex;
+}
+
+function normalisedTextMatchesName(haystack, name) {
+  if (!haystack.includes(name.split(" ")[0])) return false;
+  let text = haystack;
+  for (const pattern of MISLEADING_PHRASES[name] || []) {
+    text = text.replace(pattern, " ");
+  }
+  return candidateNameRegex(name).test(text);
+}
+
+function candidateTextMatchesName(text, name) {
+  return normalisedTextMatchesName(normaliseCandidateText(text), name);
+}
+
+// Match one candidate recipe against leftover/common entries.  Uses
+// parsed ingredient lines when available (quantities known), otherwise
+// the search index's ingredientText (names only).
+const candidateTextCache = new WeakMap();
+const candidateParsedCache = new WeakMap();
+
+function matchCandidateIngredients(recipe, entries) {
+  const byName = new Map();
+  const consider = (entry, candidateAmount) => {
+    const current = byName.get(entry.name);
+    const score = scoreLeftoverMatch(entry, candidateAmount);
+    if (!current || score > current.score) {
+      byName.set(entry.name, { entry, candidateAmount, score });
+    }
+  };
+  if (Array.isArray(recipe.ingredients) && recipe.ingredients.length) {
+    let parsed = candidateParsedCache.get(recipe);
+    if (!parsed) {
+      parsed = recipe.ingredients
+        .map(line => parseShoppingIngredient(line, 1)).filter(Boolean);
+      candidateParsedCache.set(recipe, parsed);
+    }
+    for (const entry of entries) {
+      let amount = null;
+      let matched = false;
+      for (const item of parsed) {
+        if (item.name !== entry.name) continue;
+        matched = true;
+        if (item.family === entry.family &&
+            (item.unit || "") === (entry.unit || "") &&
+            item.amount !== null) {
+          amount = (amount || 0) + item.amount;
+        }
+      }
+      if (matched) consider(entry, amount);
+    }
+  } else if (recipe.ingredientText) {
+    let haystack = candidateTextCache.get(recipe);
+    if (!haystack) {
+      haystack = normaliseCandidateText(recipe.ingredientText);
+      candidateTextCache.set(recipe, haystack);
+    }
+    for (const entry of entries) {
+      if (normalisedTextMatchesName(haystack, entry.name)) {
+        consider(entry, null);
+      }
+    }
+  }
+  return [...byName.values()].sort((a, b) => b.score - a.score);
+}
+
+function scoreLeftoverMatch(entry, candidateAmount) {
+  let score = entry.weight; // common planned ingredient
+  if (entry.isLeftover) {
+    score += entry.weight * (2 + 3 * entry.leftoverFraction);
+    if (candidateAmount !== null && candidateAmount !== undefined &&
+        entry.leftoverAmount > 0) {
+      score += entry.weight * 2 *
+        Math.min(candidateAmount, entry.leftoverAmount) / entry.leftoverAmount;
+    } else {
+      score += entry.weight * 0.75; // quantity unknown from the index
+    }
+  }
+  return score;
+}
+
+function suggestionReason(matches) {
+  const leftovers = matches.filter(match => match.entry.isLeftover);
+  const common = matches.filter(match => !match.entry.isLeftover);
+  const parts = [];
+  if (leftovers.length) {
+    parts.push("Uses leftover " + leftovers.slice(0, 4).map(match =>
+      `${match.entry.displayName} (~${formatLeftoverAmount(match.entry)})`
+    ).join(", "));
+  }
+  if (common.length) {
+    const names = common.slice(0, 4).map(match => match.entry.displayName)
+      .join(", ");
+    parts.push(leftovers.length
+      ? `and ${names} from your plan`
+      : `Uses ${names} from your plan`);
+  }
+  return parts.join(" ");
+}
+
+// Rank candidate recipes.  Primary: leftover/common score (number and
+// quantity of matched ingredients).  Then favourite status, then
+// matched-ingredient count, then title for stability.
+function suggestRecipes(recipes, entries, options = {}) {
+  const plannedIds = new Set(options.plannedIds || []);
+  const plannedUrls = new Set((options.plannedUrls || []).filter(Boolean));
+  const favouriteIds = new Set(options.favouriteIds || []);
+  const diets = options.diets || [];
+  const limit = options.limit || 8;
+  if (!entries || !entries.length) return [];
+  const suggestions = [];
+  for (const recipe of recipes || []) {
+    if (!recipe || !recipe.id || plannedIds.has(recipe.id)) continue;
+    if (recipe.url && plannedUrls.has(recipe.url)) continue;
+    if (recipe.extractionStatus === "metadata") continue;
+    if (!(recipe.ingredients || []).length && !recipe.ingredientText) continue;
+    if (!diets.every(diet => recipe.dietary && recipe.dietary[diet] === true)) {
+      continue;
+    }
+    const matches = matchCandidateIngredients(recipe, entries);
+    if (!matches.length) continue;
+    const score = matches.reduce((total, match) => total + match.score, 0);
+    suggestions.push({
+      recipe,
+      matches,
+      score,
+      favourite: favouriteIds.has(recipe.id),
+      reason: suggestionReason(matches)
+    });
+  }
+  suggestions.sort((a, b) =>
+    (b.score - a.score) ||
+    (b.favourite - a.favourite) ||
+    (b.matches.length - a.matches.length) ||
+    String(a.recipe.title || "").localeCompare(
+      String(b.recipe.title || ""), "en-GB"));
+  return suggestions.slice(0, limit);
+}
+
+function suggestedRecipesForPlan(recipes, dishes, manualItems, options = {}) {
+  const items = aggregateShoppingList(dishes, manualItems);
+  const excluded = new Set(options.excludedKeys || []);
+  const entries = computeLeftovers(
+    items.filter(item => !excluded.has(item.key)));
+  return {
+    entries,
+    suggestions: suggestRecipes(recipes, entries, {
+      ...options,
+      plannedIds: (dishes || []).map(dish => dish.id).filter(Boolean),
+      plannedUrls: (dishes || []).map(dish => dish.url).filter(Boolean)
+    })
+  };
+}
+
 // --- Favourites -------------------------------------------------------
 // Favourite recipe ids (catalogue ids and local-capture ids alike) are
 // stored in this browser as a plain array of strings.
@@ -1116,7 +1465,11 @@ if (typeof module !== "undefined" && module.exports) {
     bringListPayload, bringItemFor, BRING_DEEPLINK_URL, BRING_LIST_PAGE_URL,
     ourGroceriesText, ourGroceriesCsv, encodeBase64Url, normaliseWorkerUrl,
     cleanBridgeSettings, bringBridgePageUrl, bringBridgeDeeplink,
-    ourGroceriesPayload, cleanFavouriteIds, toggleFavouriteId
+    ourGroceriesPayload, cleanFavouriteIds, toggleFavouriteId,
+    isStapleIngredient, leftoverPackFor, computeLeftovers,
+    formatLeftoverAmount, candidateTextMatchesName,
+    matchCandidateIngredients, scoreLeftoverMatch, suggestionReason,
+    suggestRecipes, suggestedRecipesForPlan
   };
 }
 
@@ -1133,7 +1486,9 @@ if (typeof document !== "undefined") {
     shardCache: new Map(),
     bodyCache: new Map(),
     mealPlan: null,
-    favourites: loadFavourites()
+    favourites: loadFavourites(),
+    suggestionEnriched: new Set(),
+    suggestionToken: 0
   };
 
   function loadFavourites() {
@@ -1195,6 +1550,7 @@ if (typeof document !== "undefined") {
         !document.getElementById("search-view").hidden) {
       renderRecipes();
     }
+    renderSuggestions();
   }
 
   function loadLocalSources() {
@@ -1749,6 +2105,7 @@ if (typeof document !== "undefined") {
       });
     }
     saveMealPlan();
+    renderSuggestions();
     if (button) {
       button.textContent = "Added to meal plan ✓";
       setTimeout(() => { button.textContent = "Add to meal plan"; }, 2500);
@@ -1869,6 +2226,109 @@ if (typeof document !== "undefined") {
       row.append(main, button);
       shopping.append(row);
     }
+    renderSuggestions();
+  }
+
+  // --- Suggested Recipes ----------------------------------------------
+  function activeDietaryFilters() {
+    return [...document.querySelectorAll("[data-diet]:checked")]
+      .map(input => input.dataset.diet);
+  }
+
+  function renderSuggestionList(container, suggestions) {
+    container.replaceChildren();
+    container.className = "suggested-list";
+    for (const suggestion of suggestions) {
+      const recipe = suggestion.recipe;
+      const card = element("article", "suggestion-card");
+      const cardTop = element("div", "card-top");
+      cardTop.append(element("p", "eyebrow",
+        recipe.sourceName || "Unknown source"));
+      const favouriteButton = element("button", "favourite-button");
+      favouriteButton.type = "button";
+      paintFavouriteButton(favouriteButton, recipe);
+      favouriteButton.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFavourite(recipe, favouriteButton);
+      });
+      cardTop.append(favouriteButton);
+      card.append(cardTop);
+      const heading = element("h3");
+      const link = element("a", "", recipe.title || "Untitled recipe");
+      link.href = `#/recipe/${encodeURIComponent(recipe.id)}`;
+      heading.append(link);
+      card.append(heading);
+      card.append(element("p", "suggestion-reason", suggestion.reason));
+      card.append(element("div", "spacer"));
+      const addToPlan = element("button", "secondary", "Add to meal plan");
+      addToPlan.type = "button";
+      addToPlan.addEventListener("click", async () => {
+        addToPlan.disabled = true;
+        const added = await addRecipeToPlan(recipe, 1, addToPlan);
+        if (added) {
+          // Plan changed: re-render shopping list and re-rank.
+          renderMealPlan();
+        } else {
+          addToPlan.disabled = false;
+        }
+      });
+      card.append(addToPlan);
+      container.append(card);
+    }
+  }
+
+  function renderSuggestions() {
+    const searchList = document.getElementById("suggested-search-list");
+    const mealList = document.getElementById("suggested-meal-list");
+    if (!searchList || !mealList || !state.mealPlan) return;
+    const token = ++state.suggestionToken;
+    const searchEmpty = document.getElementById("suggested-search-empty");
+    const mealEmpty = document.getElementById("suggested-meal-empty");
+    if (!state.mealPlan.dishes.length) {
+      searchList.replaceChildren();
+      mealList.replaceChildren();
+      const text = "Add dishes to your meal plan first and " +
+        "suggestions will appear here.";
+      searchEmpty.textContent = text;
+      mealEmpty.textContent = text;
+      searchEmpty.hidden = false;
+      mealEmpty.hidden = false;
+      return;
+    }
+    const { suggestions } = suggestedRecipesForPlan(
+      state.recipes, state.mealPlan.dishes, state.mealPlan.manual, {
+        favouriteIds: state.favourites,
+        diets: activeDietaryFilters(),
+        excludedKeys: state.mealPlan.excluded,
+        limit: 8
+      });
+    renderSuggestionList(searchList, suggestions);
+    renderSuggestionList(mealList, suggestions);
+    const emptyText = !state.recipes.length
+      ? "Loading recipes…"
+      : "No suggestions yet — your planned quantities use whole packs, " +
+        "or no other recipe uses those ingredients.";
+    searchEmpty.textContent = emptyText;
+    mealEmpty.textContent = emptyText;
+    searchEmpty.hidden = suggestions.length !== 0;
+    mealEmpty.hidden = suggestions.length !== 0;
+    // Enrich top candidates with real ingredient quantities from their
+    // shards (cached), then re-rank once.  Each recipe is fetched at
+    // most once per session.
+    const toEnrich = suggestions
+      .map(suggestion => suggestion.recipe)
+      .filter(recipe => recipe.shard && !recipe.ingredients &&
+        !state.suggestionEnriched.has(recipe.id))
+      .slice(0, 8);
+    if (toEnrich.length) {
+      for (const recipe of toEnrich) state.suggestionEnriched.add(recipe.id);
+      Promise.allSettled(toEnrich.map(recipe => loadRecipeBody(recipe)))
+        .then(() => {
+          if (state.suggestionToken === token) renderSuggestions();
+        })
+        .catch(() => {});
+    }
   }
 
   function githubBringIssueUrl(items) {
@@ -1946,6 +2406,7 @@ if (typeof document !== "undefined") {
     }
     showView("search");
     renderRecipes();
+    renderSuggestions();
   }
 
   function initialiseControls() {
@@ -1956,7 +2417,10 @@ if (typeof document !== "undefined") {
       document.getElementById(id).addEventListener("change", renderRecipes);
     }
     document.querySelectorAll("[data-diet]").forEach(input =>
-      input.addEventListener("change", renderRecipes));
+      input.addEventListener("change", () => {
+        renderRecipes();
+        renderSuggestions();
+      }));
     document.getElementById("favourites-only")
       .addEventListener("change", renderRecipes);
     updateFavouritesCount();

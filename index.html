@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https:; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>CleanRecipe</title>
-  <link rel="stylesheet" href="assets/app.css?v=20261209-favourites">
-  <script src="assets/app.js?v=20261209-favourites" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261209-suggested">
+  <script src="assets/app.js?v=20261209-suggested" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -63,6 +63,15 @@
           <label><input type="checkbox" id="favourites-only"> ★ Favourites only <span id="favourites-count"></span></label>
         </fieldset>
       </form>
+
+      <section id="suggested-search" class="panel suggested" aria-labelledby="suggested-search-heading">
+        <h2 id="suggested-search-heading">Suggested Recipes</h2>
+        <p class="hint">Recipes that use up likely leftovers from your
+           meal plan, ranked by how much they use, then favourites.</p>
+        <div id="suggested-search-list"></div>
+        <p id="suggested-search-empty" class="hint">Add dishes to your
+           meal plan first and suggestions will appear here.</p>
+      </section>
 
       <p id="result-summary" class="summary" role="status" aria-live="polite">Loading recipes…</p>
       <div id="recipe-grid" class="recipe-grid"></div>
@@ -208,6 +217,17 @@
           <p id="meal-message" role="status" aria-live="polite"></p>
         </section>
       </div>
+
+      <section id="suggested-meal" class="panel suggested" aria-labelledby="suggested-meal-heading">
+        <h2 id="suggested-meal-heading">Suggested Recipes</h2>
+        <p class="hint">Recipes that use up likely leftovers from your
+           planned dishes — part-used packs and whole items — ranked by
+           how much they use, then favourites. Adding one updates the
+           plan and re-ranks the suggestions.</p>
+        <div id="suggested-meal-list"></div>
+        <p id="suggested-meal-empty" class="hint">Add dishes to your
+           meal plan first and suggestions will appear here.</p>
+      </section>
     </section>
 
     <section id="sources-view" aria-labelledby="sources-heading" hidden>

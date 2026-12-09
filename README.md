@@ -218,6 +218,27 @@ copied or published list (tap again to undo); the heading counts how
 many items are still to buy versus got. Manual items can be added
 and the list copied as text.
 
+### Suggested Recipes
+
+Both the search page and the meal-plan page show **Suggested
+Recipes**: dishes that use up likely leftovers from the plan.
+Aggregated quantities are compared with typical UK pack sizes
+(400 g tofu block or tin, 400 ml coconut milk, 200 g spinach bag,
+500 g yoghurt tub, herb bunch, whole lemon/onion/pepper and so on);
+the part of the last pack the plan does not use counts as a
+leftover. Dry store-cupboard staples (flour, rice, pasta, oils,
+spices) are excluded because they keep. Candidate recipes are
+matched by generalised ingredient name — vegan parmesan matches
+parmesan, firm tofu matches tofu, silken tofu stays distinct —
+using the search index, with top candidates enriched from their
+shards for real quantities. Ranking is by number and quantity of
+leftover/common planned ingredients used (perishables weighted
+higher), then favourite status; already-planned and metadata-only
+recipes are excluded and active dietary filters are respected.
+Each suggestion shows its reason, a favourite star and an
+**Add to meal plan** button; adding one re-ranks the list. Pack
+sizes are heuristics, so treat leftovers as estimates.
+
 ### Send to Bring (one tap) and OurGroceries (backup)
 
 Both go through a small Cloudflare Worker in `worker/` (see

@@ -8,7 +8,8 @@ const {
   canonicaliseIngredientName, ourGroceriesText, ourGroceriesCsv,
   encodeBase64Url, normaliseWorkerUrl, cleanBridgeSettings,
   bringBridgePageUrl, bringBridgeDeeplink, ourGroceriesPayload,
-  cleanFavouriteIds, toggleFavouriteId
+  cleanFavouriteIds, toggleFavouriteId, computeLeftovers,
+  candidateTextMatchesName, suggestRecipes, suggestedRecipesForPlan
 } = require("../assets/app.js");
 
 test("metric conversion and scaling", () => {
@@ -451,4 +452,120 @@ test("ourgroceries payload uses structured name and spec", () => {
     { name: "Tofu", spec: "598 g" },
     { name: "Salt", spec: "" }
   ] });
+});
+
+test("leftovers: part-used packs and whole items, staples excluded", () => {
+  const items = aggregateShoppingList([
+    { id: "p1", title: "Plan", multiplier: 1, ingredients: [
+      "200g firm tofu", "80g spinach", "200g chickpeas",
+      "200ml coconut milk", "half a lemon", "1 onion",
+      "400g chopped tomatoes", "500g plain flour", "2 tbsp olive oil",
+      "1 tsp cumin", "100g silken tofu", "50g vegan parmesan",
+      "600g tofu"] }
+  ]);
+  const entries = computeLeftovers(items);
+  const byName = Object.fromEntries(entries.map(e => [e.name, e]));
+  // 200 + 600 g tofu = two 400 g blocks exactly: no leftover.
+  assert.equal(byName.tofu.isLeftover, false);
+  assert.equal(byName.spinach.leftoverAmount, 120);
+  assert.equal(byName.chickpea.leftoverAmount, 200);
+  assert.equal(byName["coconut milk"].leftoverAmount, 200);
+  assert.equal(byName.lemon.leftoverAmount, 0.5);
+  assert.equal(byName.onion.isLeftover, false); // whole onion used
+  assert.equal(byName["chopped tomato"].isLeftover, false); // whole tin
+  assert.equal(byName["silken tofu"].leftoverAmount, 200);
+  assert.equal(byName.parmesan.leftoverAmount, 150);
+  assert.ok(!byName["plain flour"], "flour is a staple");
+  assert.ok(!byName["olive oil"], "oil is a staple");
+  assert.ok(!byName.cumin, "spices are staples");
+  const partBlock = computeLeftovers(aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: ["200g extra firm tofu"] }]));
+  assert.equal(partBlock[0].name, "tofu");
+  assert.equal(partBlock[0].leftoverAmount, 200);
+  const bunch = computeLeftovers(aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: ["1/2 bunch coriander"] }]));
+  assert.equal(bunch[0].leftoverAmount, 0.5);
+});
+
+test("suggestions: ranking, favourite tiebreak and exclusions", () => {
+  const dishes = [{ id: "planned", title: "Planned", multiplier: 1,
+    url: "https://example.com/planned",
+    ingredients: ["200g firm tofu", "80g spinach", "half a lemon"] }];
+  const recipes = [
+    { id: "planned", title: "Planned again",
+      ingredientText: "200 g tofu 100 g spinach",
+      extractionStatus: "extracted" },
+    { id: "same-url", title: "Same URL",
+      url: "https://example.com/planned",
+      ingredientText: "200 g tofu", extractionStatus: "extracted" },
+    { id: "both", title: "Tofu and spinach",
+      ingredientText: "200 g tofu 100 g spinach 1 onion",
+      extractionStatus: "extracted", dietary: { vegan: true } },
+    { id: "one", title: "Just tofu",
+      ingredientText: "200 g tofu", extractionStatus: "extracted",
+      dietary: { vegan: true } },
+    { id: "silken", title: "Silken only",
+      ingredientText: "300 g silken tofu", extractionStatus: "extracted" },
+    { id: "meta", title: "Metadata tofu",
+      ingredientText: "200 g tofu", extractionStatus: "metadata" },
+    { id: "empty", title: "No ingredients", extractionStatus: "partial" },
+    { id: "meaty", title: "Tofu but not vegan",
+      ingredientText: "200 g tofu 100 g spinach",
+      extractionStatus: "extracted", dietary: { vegan: false } }
+  ];
+  const { suggestions } = suggestedRecipesForPlan(recipes, dishes, [], {
+    diets: ["vegan"]
+  });
+  assert.deepEqual(suggestions.map(s => s.recipe.id), ["both", "one"]);
+  assert.ok(suggestions[0].reason.includes("leftover spinach (~120 g)"),
+    suggestions[0].reason);
+  assert.ok(suggestions[0].reason.includes("tofu (~200 g)"),
+    suggestions[0].reason);
+  // Equal scores: favourite wins the tiebreak.
+  const tied = [
+    { id: "a-plain", title: "A plain", ingredientText: "200 g tofu",
+      extractionStatus: "extracted" },
+    { id: "z-fav", title: "Z favourite", ingredientText: "200 g tofu",
+      extractionStatus: "extracted" }
+  ];
+  const ranked = suggestedRecipesForPlan(tied, dishes, [], {
+    favouriteIds: ["z-fav"]
+  }).suggestions;
+  assert.deepEqual(ranked.map(s => s.recipe.id), ["z-fav", "a-plain"]);
+  assert.equal(ranked[0].score, ranked[1].score);
+  assert.equal(ranked[0].favourite, true);
+});
+
+test("suggestions: candidate quantities and name matching", () => {
+  const dishes = [{ id: "p", title: "Plan", multiplier: 1,
+    ingredients: ["80g spinach", "50g vegan parmesan"] }];
+  const recipes = [
+    { id: "uses-all", title: "Uses all spinach",
+      ingredients: ["120g spinach", "30g parmesan"],
+      extractionStatus: "extracted" },
+    { id: "uses-little", title: "Uses little spinach",
+      ingredients: ["10g spinach", "30g parmesan"],
+      extractionStatus: "extracted" },
+    { id: "index-only", title: "Index only",
+      ingredientText: "spinach parmesan cheese",
+      extractionStatus: "extracted" }
+  ];
+  const { suggestions } = suggestedRecipesForPlan(recipes, dishes, []);
+  assert.equal(suggestions[0].recipe.id, "uses-all");
+  assert.ok(suggestions.findIndex(s => s.recipe.id === "uses-all") <
+    suggestions.findIndex(s => s.recipe.id === "uses-little"));
+  assert.ok(suggestions.some(s => s.recipe.id === "index-only"));
+  // Misleading phrases do not match plainer names.
+  assert.equal(candidateTextMatchesName("300 g silken tofu", "tofu"), false);
+  assert.equal(candidateTextMatchesName("200 g firm tofu", "tofu"), true);
+  assert.equal(candidateTextMatchesName("400 ml coconut milk", "milk"), false);
+  assert.equal(candidateTextMatchesName("400 g chopped tomatoes", "tomato"), false);
+  assert.equal(candidateTextMatchesName("2 spring onions", "onion"), false);
+  assert.equal(candidateTextMatchesName("1 tsp black pepper", "pepper"), false);
+  assert.equal(candidateTextMatchesName("1 red pepper", "pepper"), true);
+  assert.equal(candidateTextMatchesName("50 g vegan parmesan", "parmesan"), true);
+  // Empty plan: no entries, no suggestions.
+  assert.deepEqual(suggestRecipes(recipes, []), []);
+  assert.deepEqual(
+    suggestedRecipesForPlan(recipes, [], []).suggestions, []);
 });
