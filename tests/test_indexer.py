@@ -10,6 +10,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from add_source_from_issue import add_source, parse_issue_body  # noqa: E402
 from import_recipe_from_issue import import_recipes, parse_issue_body as parse_import_issue_body  # noqa: E402
+from send_to_bring_from_issue import (  # noqa: E402
+    BringClient,
+    BringError,
+    items_from_payload as bring_items_from_payload,
+    send as send_to_bring,
+)
 from publish_bring_list_from_issue import (  # noqa: E402
     parse_issue_body as parse_bring_issue_body,
     publish as publish_bring_list,
@@ -1372,6 +1378,102 @@ class BlockedSourceTests(unittest.TestCase):
                     {**CAPTURED, "url": "javascript:alert(1)"}]})
         with self.assertRaises(ValueError):
             parse_import_issue_body("no json here")
+
+
+
+class DirectBringTests(unittest.TestCase):
+    PAYLOAD = {
+        "schemaVersion": 1,
+        "items": ["598 g tofu", "9 cloves garlic", "salt, as needed"],
+        "bringItems": [
+            {"name": "tofu", "spec": "598 g"},
+            {"name": "Garlic", "spec": "9 cloves"},
+            {"name": "Salt", "spec": "as needed"},
+        ],
+    }
+
+    def fake_transport(self, calls, lists=None, login_status=200):
+        def transport(method, url, headers, body):
+            calls.append((method, url, headers, body))
+            if url.endswith("v2/bringauth"):
+                if login_status != 200:
+                    return login_status, "{}"
+                return 200, json.dumps({
+                    "uuid": "user-1", "publicUuid": "pub-1",
+                    "bringListUUID": "list-default",
+                    "access_token": "tok", "token_type": "Bearer",
+                    "expires_in": 3600})
+            if url.endswith("bringusers/user-1/lists"):
+                return 200, json.dumps({"lists": lists or [
+                    {"listUuid": "list-other", "name": "Holiday",
+                     "theme": "x"},
+                    {"listUuid": "list-default", "name": "Weekly shop",
+                     "theme": "x"}]})
+            if "/items" in url:
+                return 200, "{}"
+            raise AssertionError(url)
+        return transport
+
+    def test_send_logs_in_and_batch_adds_to_default_list(self):
+        calls = []
+        name, count = send_to_bring(
+            self.PAYLOAD, "a@example.com", "secret",
+            transport=self.fake_transport(calls))
+        self.assertEqual((name, count), ("Weekly shop", 3))
+        method, url, headers, body = calls[0]
+        self.assertEqual((method, url),
+                         ("POST", "https://api.getbring.com/rest/v2/bringauth"))
+        self.assertIn(b"email=a%40example.com", body)
+        method, url, headers, body = calls[-1]
+        self.assertEqual(method, "PUT")
+        self.assertTrue(url.endswith(
+            "v2/bringlists/list-default/items"), url)
+        self.assertEqual(headers["Authorization"], "Bearer tok")
+        self.assertEqual(headers["X-BRING-USER-UUID"], "user-1")
+        changes = json.loads(body)["changes"]
+        self.assertEqual(
+            [(c["itemId"], c["spec"], c["operation"]) for c in changes],
+            [("Tofu", "598 g", "TO_PURCHASE"),
+             ("Garlic", "9 cloves", "TO_PURCHASE"),
+             ("Salt", "as needed", "TO_PURCHASE")])
+        self.assertNotIn(b"secret", json.dumps(
+            [(c[3] or b"").decode("utf-8", "ignore") for c in calls[1:]]).encode())
+
+    def test_list_name_matching_case_insensitive_and_missing(self):
+        calls = []
+        name, _ = send_to_bring(
+            self.PAYLOAD, "a@example.com", "secret",
+            list_name="holiday", transport=self.fake_transport(calls))
+        self.assertEqual(name, "Holiday")
+        self.assertIn("list-other", calls[-1][1])
+        with self.assertRaises(BringError) as ctx:
+            send_to_bring(self.PAYLOAD, "a@example.com", "secret",
+                          list_name="Nope",
+                          transport=self.fake_transport([]))
+        self.assertIn("Weekly shop", str(ctx.exception))
+
+    def test_missing_secrets_and_login_failure(self):
+        with self.assertRaises(BringError) as ctx:
+            send_to_bring(self.PAYLOAD, "", "")
+        self.assertIn("BRING_EMAIL", str(ctx.exception))
+        with self.assertRaises(BringError) as ctx:
+            send_to_bring(self.PAYLOAD, "a@example.com", "wrong",
+                          transport=self.fake_transport(
+                              [], login_status=401))
+        self.assertIn("BRING_PASSWORD", str(ctx.exception))
+        self.assertNotIn("wrong", str(ctx.exception))
+
+    def test_items_derived_from_lines_without_structured_payload(self):
+        items = bring_items_from_payload({
+            "schemaVersion": 1,
+            "items": ["598 g tofu", "9 cloves garlic", "2 onions",
+                      "salt, as needed", "washing-up liquid"]})
+        self.assertEqual(items, [
+            {"name": "Tofu", "spec": "598 g"},
+            {"name": "Garlic", "spec": "9 cloves"},
+            {"name": "Onions", "spec": "2"},
+            {"name": "Salt", "spec": "as needed"},
+            {"name": "Washing-up liquid", "spec": ""}])
 
 
 if __name__ == "__main__":

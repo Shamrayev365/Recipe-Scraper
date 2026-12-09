@@ -951,11 +951,31 @@ const BRING_LIST_PAGE_URL =
 const BRING_DEEPLINK_URL = "https://api.getbring.com/rest/bringrecipes/deeplink" +
   `?url=${encodeURIComponent(BRING_LIST_PAGE_URL)}&source=web`;
 
+// Structured name/spec for direct-to-Bring: Bring matches itemId against
+// its catalogue (capitalised names match best) and shows spec as the
+// quantity detail, so the unit must not be duplicated in the name.
+function bringItemFor(item) {
+  const name = item.displayName || item.name;
+  let spec = "";
+  if (item.family === "as-needed") {
+    spec = "as needed";
+  } else if (item.family === "count") {
+    spec = item.unit
+      ? `${formatShoppingAmount(item.amount, "count")} ` +
+        `${item.amount === 1 ? item.unit : pluraliseWord(item.unit)}`
+      : formatShoppingAmount(item.amount, "count");
+  } else {
+    spec = formatShoppingAmount(item.amount, item.family);
+  }
+  return { name: name.charAt(0).toUpperCase() + name.slice(1), spec };
+}
+
 function bringListPayload(items) {
   return {
     schemaVersion: 1,
     title: "CleanRecipe shopping list",
-    items: items.map(item => item.line)
+    items: items.map(item => item.line),
+    bringItems: items.map(bringItemFor)
   };
 }
 
@@ -990,7 +1010,7 @@ if (typeof module !== "undefined" && module.exports) {
     recipeRichness, classifyDietaryJs, bookmarkletMain, BOOKMARKLET_CODE,
     parseShoppingIngredient, aggregateShoppingList, normaliseIngredientName,
     canonicaliseIngredientName, cleanIngredientVariant,
-    bringListPayload, BRING_DEEPLINK_URL, BRING_LIST_PAGE_URL,
+    bringListPayload, bringItemFor, BRING_DEEPLINK_URL, BRING_LIST_PAGE_URL,
     ourGroceriesText, ourGroceriesCsv
   };
 }
@@ -1650,16 +1670,16 @@ if (typeof document !== "undefined") {
 
   function githubBringIssueUrl(items) {
     const body = [
-      "Publish this CleanRecipe shopping list for Bring import.",
+      "Send this CleanRecipe shopping list directly to Bring.",
       "",
       "```json",
       JSON.stringify(bringListPayload(items), null, 2),
       "```",
       "",
-      "Only issues opened by the repository owner with the `bring-list` label are published."
+      "Only issues opened by the repository owner with the `bring-list` label are sent."
     ].join("\n");
     const params = new URLSearchParams({
-      title: "Publish Bring shopping list",
+      title: "Send shopping list to Bring",
       body,
       labels: "bring-list"
     });
@@ -1915,25 +1935,25 @@ if (typeof document !== "undefined") {
       const message = document.getElementById("meal-message");
       const items = includedShoppingItems();
       if (!items.length) {
-        message.textContent = "Add a dish or item first; there is nothing to publish.";
+        message.textContent = "Add a dish or item first; there is nothing to send.";
         return;
       }
       const issueUrl = githubBringIssueUrl(items);
       if (issueUrl.length <= 7000) {
         window.open(issueUrl, "_blank", "noopener,noreferrer");
         message.textContent =
-          "Submit the GitHub issue, wait a minute or two for deployment, then use Import into Bring.";
+          "Submit the GitHub issue and the items will be sent straight to your Bring list (the issue comments when done).";
         return;
       }
       const copied = await copyText(JSON.stringify(bringListPayload(items), null, 2));
       const params = new URLSearchParams({
-        title: "Publish Bring shopping list",
+        title: "Send shopping list to Bring",
         labels: "bring-list"
       });
       window.open(`https://github.com/Shamrayev365/Recipe-Scraper/issues/new?${params}`,
         "_blank", "noopener,noreferrer");
       message.textContent = copied
-        ? "That list is too large for a prefilled link, so its JSON was copied. Paste it into the issue inside a ```json fenced block, submit, wait for deployment, then use Import into Bring."
+        ? "That list is too large for a prefilled link, so its JSON was copied. Paste it into the issue inside a ```json fenced block and submit; the items will be sent straight to Bring."
         : "That list is too large for a prefilled link and copying failed. Remove some items and try again.";
     });
 

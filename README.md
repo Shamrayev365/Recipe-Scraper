@@ -223,29 +223,38 @@ to paste into **Import items** on the OurGroceries website.
 **Download OurGroceries CSV** downloads `Item,Category,Note` rows, with
 dish contributions (including original variants) in the note column.
 
-### Import into Bring
+### Send to Bring
 
-Bring has no public API for pushing shopping-list items. Its deeplink
-(`https://api.getbring.com/rest/bringrecipes/deeplink?url=...&source=web`)
-fetches a public page and parses schema.org `Recipe` JSON-LD
-`recipeIngredient` lines, so the aggregated list is published as such a
-page first:
+Bring has no public API for pushing shopping-list items, so direct
+sending uses the unofficial API the Bring app itself uses (as documented
+by the MIT-licensed `bring-api` package). One-time setup: in the
+repository go to **Settings → Secrets and variables → Actions** and add
+`BRING_EMAIL` and `BRING_PASSWORD` secrets with your Bring login.
+Optionally add `BRING_LIST_NAME` to choose a list by name
+(case-insensitive); without it your default Bring list is used. The
+credentials are only read by the workflow and never printed, but they do
+live in GitHub Actions secrets, and the unofficial API could break if
+Bring changes it.
 
-1. **Publish list for Bring** opens a prefilled GitHub issue (label
-   `bring-list`) containing the aggregated items as JSON; submit it. Lists
-   too large for a prefilled link are copied for pasting into the issue.
+1. **Send to Bring** opens a prefilled GitHub issue (label `bring-list`)
+   containing the aggregated items as JSON (name + quantity spec; Got
+   items excluded); submit it. Lists too large for a prefilled link are
+   copied for pasting into the issue.
 2. `.github/workflows/bring-list.yml` runs only for `bring-list` issues
-   opened by the repository owner. It validates/sanitises the payload with
-   `scripts/publish_bring_list_from_issue.py`, writes
-   `data/bring-shopping-list.html` (copied into the Pages deployment like
-   the rest of `data/`), commits without `[skip ci]` so Pages redeploys,
-   then comments and closes the issue.
-3. After a minute or two for deployment, **Import into Bring** opens the
-   Bring deeplink for the published page; confirm the items in the app.
+   opened by the repository owner. `scripts/send_to_bring_from_issue.py`
+   logs in with the secrets and batch-adds the items directly to the
+   shared Bring list (re-adding an item updates its quantity instead of
+   duplicating it), then comments the result on the issue and closes it.
+3. Fallback: if the direct send fails (for example before the secrets are
+   set up), the workflow instead publishes the list as a public
+   schema.org page (`data/bring-shopping-list.html`) for Bring's
+   deeplink import
+   (`https://api.getbring.com/rest/bringrecipes/deeplink?url=...&source=web`).
+   After a minute or two for deployment, use **Import into Bring** in the
+   app's fallback section. That published list is public until replaced,
+   so it is only written when the direct send fails.
 
-Publishing makes the list visible at a public page until a different list
-is published, so only publish lists you are happy to share. Bring import
-itself can only be verified on a phone with the Bring app installed.
+Direct sending can only be verified against a real Bring account.
 
 ## Local development
 
@@ -354,10 +363,12 @@ them as a finding aid rather than an allergen guarantee.
 - `scripts/indexer.py` — scheduled indexer/extractor.
 - `scripts/add_source_from_issue.py` — approved-source automation.
 - `scripts/import_recipe_from_issue.py` — approved captured-recipe import.
-- `scripts/publish_bring_list_from_issue.py` — publishes the aggregated
-  shopping list page for Bring import.
+- `scripts/send_to_bring_from_issue.py` — sends the aggregated shopping
+  list directly to Bring via its unofficial API (Actions secrets).
+- `scripts/publish_bring_list_from_issue.py` — fallback: publishes the
+  aggregated shopping list page for Bring deeplink import.
 - `data/bring-shopping-list.html` — published shopping list (created by
   the Bring workflow; absent until first publish).
 - `.github/workflows/` — indexing, Pages deployment, source approval,
-  captured-recipe import and Bring list publishing.
+  captured-recipe import and Bring list sending.
 - `index.js` — retained legacy note; the former Cloudflare open proxy is gone.

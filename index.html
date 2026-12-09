@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>CleanRecipe</title>
-  <link rel="stylesheet" href="assets/app.css?v=20261209-stock-check">
-  <script src="assets/app.js?v=20261209-stock-check" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261209-direct-bring">
+  <script src="assets/app.js?v=20261209-direct-bring" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -167,24 +167,38 @@
             <button id="download-ourgroceries-csv" type="button" class="secondary">Download OurGroceries CSV</button>
           </div>
 
-          <h3>Import into Bring</h3>
-          <p>Bring cannot accept items pushed directly, so CleanRecipe
-             publishes the list as a public page that Bring reads:</p>
-          <ol>
-            <li>Choose <strong>Publish list for Bring</strong> and submit the
-                prefilled GitHub issue it opens.</li>
-            <li>Wait a minute or two for the list page to deploy.</li>
-            <li>Choose <strong>Import into Bring</strong> and confirm the
-                items in the Bring app.</li>
-          </ol>
+          <h3>Send to Bring</h3>
+          <p>Choose <strong>Send to Bring</strong> and submit the prefilled
+             GitHub issue it opens; a workflow then adds the items straight
+             to your shared Bring list. Items marked Got are left out.</p>
           <div class="button-row">
-            <button id="publish-bring-list" type="button">Publish list for Bring</button>
-            <a id="bring-import-link" class="bookmarklet-link" target="_blank"
-               rel="noopener noreferrer">Import into Bring</a>
+            <button id="publish-bring-list" type="button">Send to Bring</button>
           </div>
-          <p class="hint">Publishing makes this shopping list visible at a
-             public CleanRecipe page until you publish a different list.
-             Only publish lists you are happy to share.</p>
+          <details>
+            <summary>One-time Bring setup</summary>
+            <p>Bring has no public API, so this uses its unofficial app API
+               with your Bring login stored as GitHub Actions secrets. In
+               the repository, go to
+               <a href="https://github.com/Shamrayev365/Recipe-Scraper/settings/secrets/actions"
+                  target="_blank" rel="noopener noreferrer">Settings &gt;
+               Secrets and variables &gt; Actions</a> and add
+               <code>BRING_EMAIL</code> and <code>BRING_PASSWORD</code>.
+               Optionally add <code>BRING_LIST_NAME</code> to choose a list
+               by name; without it your default Bring list is used.</p>
+          </details>
+          <details>
+            <summary>Fallback: import via published page</summary>
+            <p>If the direct send fails (for example before the secrets are
+               set up), the workflow instead publishes the list as a public
+               page. Wait a minute or two for it to deploy, then choose
+               <strong>Import into Bring</strong> and confirm the items in
+               the Bring app. The published list stays visible at a public
+               CleanRecipe page until a different list replaces it.</p>
+            <div class="button-row">
+              <a id="bring-import-link" class="bookmarklet-link" target="_blank"
+                 rel="noopener noreferrer">Import into Bring</a>
+            </div>
+          </details>
           <p id="meal-message" role="status" aria-live="polite"></p>
         </section>
       </div>

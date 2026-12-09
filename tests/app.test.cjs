@@ -4,7 +4,7 @@ const {
   convertIngredient, convertMethodTemperature, isHttpsUrl,
   normaliseDataPayload, mergeRecipeBody, validateImportPayload,
   mergeImportedRecipes, sanitiseImportedRecipe, bookmarkletMain, BOOKMARKLET_CODE,
-  parseShoppingIngredient, aggregateShoppingList, bringListPayload, BRING_DEEPLINK_URL,
+  parseShoppingIngredient, aggregateShoppingList, bringListPayload, bringItemFor, BRING_DEEPLINK_URL,
   canonicaliseIngredientName, ourGroceriesText, ourGroceriesCsv
 } = require("../assets/app.js");
 
@@ -221,7 +221,18 @@ test("Bring payload and deeplink", () => {
     { title: "A", multiplier: 1, ingredients: ["600g chickpeas"] }]);
   assert.deepEqual(bringListPayload(items), {
     schemaVersion: 1, title: "CleanRecipe shopping list",
-    items: ["600 g chickpeas"] });
+    items: ["600 g chickpeas"],
+    bringItems: [{ name: "Chickpeas", spec: "600 g" }] });
+  const mixed = aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: [
+      "400g extra firm tofu", "4 cloves garlic", "salt"] },
+    { title: "B", multiplier: 1, ingredients: [
+      "198g firm tofu", "5 garlic cloves", "2 onions"] }]);
+  assert.deepEqual(mixed.map(bringItemFor), [
+    { name: "Tofu", spec: "598 g" },
+    { name: "Garlic", spec: "9 cloves" },
+    { name: "Onions", spec: "2" },
+    { name: "Salt", spec: "as needed" }]);
   assert.ok(BRING_DEEPLINK_URL.startsWith(
     "https://api.getbring.com/rest/bringrecipes/deeplink?url="));
   assert.ok(BRING_DEEPLINK_URL.includes(
