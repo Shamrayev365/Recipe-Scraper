@@ -1,0 +1,53 @@
+name: Publish Bring shopping list
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish-bring-list:
+    # Only the repository owner's own bring-list issues may publish the
+    # public shopping-list page; anyone else's issue is ignored.
+    if: >-
+      github.event.issue.user.login == 'Shamrayev365' &&
+      contains(github.event.issue.labels.*.name, 'bring-list')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish shopping list page from issue
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python scripts/publish_bring_list_from_issue.py
+
+      # Deliberately no [skip ci]: the push must trigger the Pages
+      # deployment so the published page goes live for Bring to fetch.
+      - name: Commit shopping list page
+        run: |
+          git add data/bring-shopping-list.html
+          if git diff --cached --quiet; then
+            echo "Shopping list page unchanged."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish Bring shopping list"
+            git push
+          fi
+
+      - name: Comment on issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Shopping list published. Once the Pages deployment finishes (usually a minute or two), use **Import into Bring** in CleanRecipe under Meal Planning & Shopping List."
+          gh issue close "$ISSUE_NUMBER" --reason completed
