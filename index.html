@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https:; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>CleanRecipe</title>
-  <link rel="stylesheet" href="assets/app.css?v=20261209-direct-bring">
-  <script src="assets/app.js?v=20261209-direct-bring" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261209-bridge">
+  <script src="assets/app.js?v=20261209-bridge" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -157,46 +157,50 @@
             <button id="copy-shopping-list" type="button" class="secondary">Copy list as text</button>
           </div>
 
-          <h3>Import into OurGroceries</h3>
-          <p>Copy the list (one item per line) and paste it into
-             <strong>Import items</strong> on the OurGroceries website, or
-             download a CSV with dish notes for its CSV import. Items
-             marked Got are left out.</p>
+          <h3>Send shopping list</h3>
+          <p>One tap sends the list (Got items left out) to your shared
+             shopping app via your bridge Worker.</p>
           <div class="button-row">
-            <button id="copy-ourgroceries" type="button" class="secondary">Copy for OurGroceries</button>
-            <button id="download-ourgroceries-csv" type="button" class="secondary">Download OurGroceries CSV</button>
+            <button id="send-bring-bridge" type="button">Send to Bring</button>
+            <button id="send-ourgroceries" type="button" class="secondary">Send to OurGroceries</button>
           </div>
 
-          <h3>Send to Bring</h3>
-          <p>Choose <strong>Send to Bring</strong> and submit the prefilled
-             GitHub issue it opens; a workflow then adds the items straight
-             to your shared Bring list. Items marked Got are left out.</p>
-          <div class="button-row">
-            <button id="publish-bring-list" type="button">Send to Bring</button>
-          </div>
-          <details>
-            <summary>One-time Bring setup</summary>
-            <p>Bring has no public API, so this uses its unofficial app API
-               with your Bring login stored as GitHub Actions secrets. In
-               the repository, go to
-               <a href="https://github.com/Shamrayev365/Recipe-Scraper/settings/secrets/actions"
-                  target="_blank" rel="noopener noreferrer">Settings &gt;
-               Secrets and variables &gt; Actions</a> and add
-               <code>BRING_EMAIL</code> and <code>BRING_PASSWORD</code>.
-               Optionally add <code>BRING_LIST_NAME</code> to choose a list
-               by name; without it your default Bring list is used.</p>
+          <details id="shopping-settings">
+            <summary>Shopping settings (one-time setup)</summary>
+            <p>Deploy the bridge Worker once, then paste its URL and key
+               here. They are saved in this browser only. Full steps:
+               <a href="https://github.com/Shamrayev365/Recipe-Scraper/blob/main/worker/README.md"
+                  target="_blank" rel="noopener noreferrer">worker/README.md</a>
+               in the repository.</p>
+            <form id="bridge-settings-form">
+              <label class="field"><span>Bridge Worker URL</span>
+                <input id="bridge-worker-url" type="url" inputmode="url"
+                       placeholder="https://cleanrecipe-bridge.example.workers.dev">
+              </label>
+              <label class="field"><span>OurGroceries key (CLEANRECIPE_KEY)</span>
+                <input id="bridge-key" type="password" autocomplete="off"
+                       placeholder="The key you set as a Worker secret">
+              </label>
+              <button type="submit" class="secondary">Save shopping settings</button>
+            </form>
           </details>
+
           <details>
-            <summary>Fallback: import via published page</summary>
-            <p>If the direct send fails (for example before the secrets are
-               set up), the workflow instead publishes the list as a public
-               page. Wait a minute or two for it to deploy, then choose
-               <strong>Import into Bring</strong> and confirm the items in
-               the Bring app. The published list stays visible at a public
-               CleanRecipe page until a different list replaces it.</p>
+            <summary>Fallbacks: copy, CSV and GitHub issue</summary>
+            <p>Copy the list (one item per line) and paste it into
+               <strong>Import items</strong> on the OurGroceries website,
+               or download a CSV with dish notes for its CSV import.</p>
             <div class="button-row">
+              <button id="copy-ourgroceries" type="button" class="secondary">Copy for OurGroceries</button>
+              <button id="download-ourgroceries-csv" type="button" class="secondary">Download OurGroceries CSV</button>
+            </div>
+            <p>Or submit a prefilled GitHub issue; a workflow then tries
+               to add the items to Bring directly, or publishes the list
+               as a public page for manual import.</p>
+            <div class="button-row">
+              <button id="publish-bring-list" type="button" class="secondary">Send via GitHub issue</button>
               <a id="bring-import-link" class="bookmarklet-link" target="_blank"
-                 rel="noopener noreferrer">Import into Bring</a>
+                 rel="noopener noreferrer">Import published list into Bring</a>
             </div>
           </details>
           <p id="meal-message" role="status" aria-live="polite"></p>

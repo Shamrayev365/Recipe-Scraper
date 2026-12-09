@@ -1,0 +1,14 @@
+name = "cleanrecipe-bridge"
+main = "cleanrecipe-bridge.js"
+compatibility_date = "2026-12-09"
+workers_dev = true
+
+# Secrets are set separately, never in this file:
+#   npx wrangler secret put CLEANRECIPE_KEY
+#   npx wrangler secret put OUR_GROCERIES_EMAIL
+#   npx wrangler secret put OUR_GROCERIES_PASSWORD
+#
+# Optional plain variables:
+# [vars]
+# OUR_GROCERIES_LIST_NAME = "Groceries"
+# ALLOWED_ORIGIN = "https://shamrayev365.github.io"

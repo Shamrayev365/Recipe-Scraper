@@ -7,8 +7,9 @@ with photo, ingredients, method, metric conversion and serving multipliers.
 
 ## Architecture
 
-CleanRecipe deliberately avoids a separate server, database and Cloudflare
-Worker:
+The recipe index deliberately avoids a separate server and database;
+an optional Cloudflare Worker (`worker/`) bridges shopping lists to
+Bring and OurGroceries:
 
 ```text
 Recipe sources
@@ -216,45 +217,33 @@ copied or published list (tap again to undo); the heading counts how
 many items are still to buy versus got. Manual items can be added
 and the list copied as text.
 
-### Import into OurGroceries
+### Send to Bring (one tap) and OurGroceries (backup)
 
-**Copy for OurGroceries** copies the included items one per line, ready
-to paste into **Import items** on the OurGroceries website.
-**Download OurGroceries CSV** downloads `Item,Category,Note` rows, with
-dish contributions (including original variants) in the note column.
+Both go through a small Cloudflare Worker in `worker/` (see
+`worker/README.md` for the one-time deploy and secret setup). Paste
+the Worker URL and key into **Shopping settings** on the meal-plan
+page; they are saved in that browser only.
 
-### Send to Bring
+- **Send to Bring** encodes the aggregated list into a Worker URL
+  that renders a schema.org Recipe page, then opens Bring's import
+  deeplink for it. Confirm the items in Bring and they land on the
+  shared list. No Bring email/password and no GitHub issue involved;
+  the list is not stored by the Worker.
+- **Send to OurGroceries** posts the items to the Worker, which adds
+  them to the shared OurGroceries list via its unofficial web API
+  (credentials held as Worker secrets), using OurGroceries' own
+  category guess with a keyword aisle fallback. The app reports how
+  many items were added and to which list.
 
-Bring has no public API for pushing shopping-list items, so direct
-sending uses the unofficial API the Bring app itself uses (as documented
-by the MIT-licensed `bring-api` package). One-time setup: in the
-repository go to **Settings → Secrets and variables → Actions** and add
-`BRING_EMAIL` and `BRING_PASSWORD` secrets with your Bring login.
-Optionally add `BRING_LIST_NAME` to choose a list by name
-(case-insensitive); without it your default Bring list is used. The
-credentials are only read by the workflow and never printed, but they do
-live in GitHub Actions secrets, and the unofficial API could break if
-Bring changes it.
-
-1. **Send to Bring** opens a prefilled GitHub issue (label `bring-list`)
-   containing the aggregated items as JSON (name + quantity spec; Got
-   items excluded); submit it. Lists too large for a prefilled link are
-   copied for pasting into the issue.
-2. `.github/workflows/bring-list.yml` runs only for `bring-list` issues
-   opened by the repository owner. `scripts/send_to_bring_from_issue.py`
-   logs in with the secrets and batch-adds the items directly to the
-   shared Bring list (re-adding an item updates its quantity instead of
-   duplicating it), then comments the result on the issue and closes it.
-3. Fallback: if the direct send fails (for example before the secrets are
-   set up), the workflow instead publishes the list as a public
-   schema.org page (`data/bring-shopping-list.html`) for Bring's
-   deeplink import
-   (`https://api.getbring.com/rest/bringrecipes/deeplink?url=...&source=web`).
-   After a minute or two for deployment, use **Import into Bring** in the
-   app's fallback section. That published list is public until replaced,
-   so it is only written when the direct send fails.
-
-Direct sending can only be verified against a real Bring account.
+Fallbacks remain under **Fallbacks: copy, CSV and GitHub issue**:
+**Copy for OurGroceries** (paste into **Import items** on its
+website), **Download OurGroceries CSV** (`Item,Category,Note` rows
+with dish contributions in the note), and the older GitHub-issue
+route, where a workflow tries Bring's unofficial API with
+`BRING_EMAIL`/`BRING_PASSWORD` Actions secrets and otherwise
+publishes `data/bring-shopping-list.html` for manual deeplink
+import. The Worker routes can only be fully verified once deployed
+against the real accounts.
 
 ## Local development
 
@@ -263,7 +252,7 @@ Run the tests:
 ```sh
 python -m unittest discover -s tests -v
 node --check assets/app.js
-node --test tests/app.test.cjs
+node --test tests/app.test.cjs tests/worker.test.mjs
 ```
 
 Serve the static app locally:
@@ -371,4 +360,5 @@ them as a finding aid rather than an allergen guarantee.
   the Bring workflow; absent until first publish).
 - `.github/workflows/` — indexing, Pages deployment, source approval,
   captured-recipe import and Bring list sending.
+- `worker/` — Cloudflare bridge Worker for Bring/OurGroceries sending.
 - `index.js` — retained legacy note; the former Cloudflare open proxy is gone.

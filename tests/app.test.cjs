@@ -5,7 +5,9 @@ const {
   normaliseDataPayload, mergeRecipeBody, validateImportPayload,
   mergeImportedRecipes, sanitiseImportedRecipe, bookmarkletMain, BOOKMARKLET_CODE,
   parseShoppingIngredient, aggregateShoppingList, bringListPayload, bringItemFor, BRING_DEEPLINK_URL,
-  canonicaliseIngredientName, ourGroceriesText, ourGroceriesCsv
+  canonicaliseIngredientName, ourGroceriesText, ourGroceriesCsv,
+  encodeBase64Url, normaliseWorkerUrl, cleanBridgeSettings,
+  bringBridgePageUrl, bringBridgeDeeplink, ourGroceriesPayload
 } = require("../assets/app.js");
 
 test("metric conversion and scaling", () => {
@@ -360,4 +362,48 @@ test("shopping list excludes water and ice but not flavoured waters", () => {
   assert.ok(lines.includes("1 tbsp rose water"), lines.join(", "));
   assert.ok(lines.includes("100 g water chestnut"), lines.join(", "));
   assert.equal(lines.length, 3);
+});
+
+test("bridge worker URL and settings cleaning", () => {
+  assert.equal(normaliseWorkerUrl(" https://bridge.example.workers.dev/ "),
+    "https://bridge.example.workers.dev");
+  assert.equal(normaliseWorkerUrl("http://bridge.example.workers.dev"), "");
+  assert.equal(normaliseWorkerUrl("not a url"), "");
+  assert.deepEqual(cleanBridgeSettings(
+    { workerUrl: "https://x.workers.dev/", key: "  abc  " }),
+    { workerUrl: "https://x.workers.dev", key: "abc" });
+  assert.deepEqual(cleanBridgeSettings(null), { workerUrl: "", key: "" });
+});
+
+test("bring bridge encoding and deeplink", () => {
+  const items = [{ line: "598 g tofu" }, { line: "9 cloves garlic — crème" }];
+  const pageUrl = bringBridgePageUrl("https://bridge.example.workers.dev/", items);
+  assert.ok(pageUrl.startsWith("https://bridge.example.workers.dev/bring/"));
+  const encoded = pageUrl.split("/bring/")[1];
+  assert.ok(!/[+/=]/.test(encoded));
+  const decoded = JSON.parse(
+    Buffer.from(encoded, "base64url").toString("utf8"));
+  assert.deepEqual(decoded, {
+    title: "CleanRecipe shopping list",
+    items: ["598 g tofu", "9 cloves garlic — crème"]
+  });
+  const deeplink = bringBridgeDeeplink("https://bridge.example.workers.dev", items);
+  assert.ok(deeplink.startsWith(
+    "https://api.getbring.com/rest/bringrecipes/deeplink?url="));
+  assert.ok(deeplink.endsWith("&source=web"));
+  assert.equal(decodeURIComponent(
+    deeplink.split("url=")[1].split("&")[0]), pageUrl);
+  assert.equal(bringBridgeDeeplink("", items), "");
+  assert.equal(encodeBase64Url("✓"), "4pyT");
+});
+
+test("ourgroceries payload uses structured name and spec", () => {
+  const items = aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: ["400g extra firm tofu"] },
+    { title: "B", multiplier: 1, ingredients: ["198g firm tofu", "salt"] }
+  ], []);
+  assert.deepEqual(ourGroceriesPayload(items), { items: [
+    { name: "Tofu", spec: "598 g" },
+    { name: "Salt", spec: "as needed" }
+  ] });
 });

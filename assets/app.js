@@ -1001,6 +1001,58 @@ function ourGroceriesCsv(items) {
   return rows.map(row => row.map(csvField).join(",")).join("\n") + "\n";
 }
 
+// --- Bridge Worker (Bring one-tap + OurGroceries backup) -------------
+function encodeBase64Url(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+function normaliseWorkerUrl(value) {
+  const text = String(value || "").trim().replace(/\/+$/, "");
+  if (!text) return "";
+  try {
+    const url = new URL(text);
+    if (url.protocol !== "https:") return "";
+    return (url.origin + url.pathname).replace(/\/+$/, "");
+  } catch (_error) {
+    return "";
+  }
+}
+
+function cleanBridgeSettings(value) {
+  const source = value && typeof value === "object" ? value : {};
+  return {
+    workerUrl: normaliseWorkerUrl(source.workerUrl),
+    key: String(source.key || "").trim().slice(0, 200)
+  };
+}
+
+function bringBridgePageUrl(workerUrl, items) {
+  const base = normaliseWorkerUrl(workerUrl);
+  if (!base) return "";
+  const payload = {
+    title: "CleanRecipe shopping list",
+    items: items.map(item => item.line)
+  };
+  return `${base}/bring/${encodeBase64Url(JSON.stringify(payload))}`;
+}
+
+function bringBridgeDeeplink(workerUrl, items) {
+  const pageUrl = bringBridgePageUrl(workerUrl, items);
+  if (!pageUrl) return "";
+  return "https://api.getbring.com/rest/bringrecipes/deeplink" +
+    `?url=${encodeURIComponent(pageUrl)}&source=web`;
+}
+
+function ourGroceriesPayload(items) {
+  return { items: items.map(item => bringItemFor(item)) };
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     convertIngredient, convertMethodTemperature, isHttpsUrl, parseQuantity,
@@ -1011,7 +1063,9 @@ if (typeof module !== "undefined" && module.exports) {
     parseShoppingIngredient, aggregateShoppingList, normaliseIngredientName,
     canonicaliseIngredientName, cleanIngredientVariant,
     bringListPayload, bringItemFor, BRING_DEEPLINK_URL, BRING_LIST_PAGE_URL,
-    ourGroceriesText, ourGroceriesCsv
+    ourGroceriesText, ourGroceriesCsv, encodeBase64Url, normaliseWorkerUrl,
+    cleanBridgeSettings, bringBridgePageUrl, bringBridgeDeeplink,
+    ourGroceriesPayload
   };
 }
 
@@ -1686,6 +1740,29 @@ if (typeof document !== "undefined") {
     return `https://github.com/Shamrayev365/Recipe-Scraper/issues/new?${params}`;
   }
 
+
+  function loadBridgeSettings() {
+    try {
+      return cleanBridgeSettings(JSON.parse(
+        localStorage.getItem("cleanrecipe.bridge") || "{}"));
+    } catch (_error) {
+      return cleanBridgeSettings({});
+    }
+  }
+
+  function saveBridgeSettings(settings) {
+    try {
+      localStorage.setItem("cleanrecipe.bridge",
+        JSON.stringify(cleanBridgeSettings(settings)));
+    } catch (_error) { /* storage full; settings work for this session */ }
+  }
+
+  function fillBridgeSettingsForm() {
+    const settings = loadBridgeSettings();
+    document.getElementById("bridge-worker-url").value = settings.workerUrl;
+    document.getElementById("bridge-key").value = settings.key;
+  }
+
   function showView(name) {
     document.getElementById("search-view").hidden = name !== "search";
     document.getElementById("recipe-view").hidden = name !== "recipe";
@@ -1931,6 +2008,88 @@ if (typeof document !== "undefined") {
       message.textContent =
         "OurGroceries CSV downloaded: import it on the OurGroceries website.";
     });
+
+    fillBridgeSettingsForm();
+    document.getElementById("bridge-settings-form")
+      .addEventListener("submit", event => {
+        event.preventDefault();
+        const settings = cleanBridgeSettings({
+          workerUrl: document.getElementById("bridge-worker-url").value,
+          key: document.getElementById("bridge-key").value
+        });
+        saveBridgeSettings(settings);
+        fillBridgeSettingsForm();
+        document.getElementById("meal-message").textContent =
+          settings.workerUrl
+            ? "Shopping settings saved in this browser."
+            : "Worker URL must be a valid https:// address; not saved.";
+      });
+    document.getElementById("send-bring-bridge")
+      .addEventListener("click", () => {
+        const message = document.getElementById("meal-message");
+        const items = includedShoppingItems();
+        if (!items.length) {
+          message.textContent = "Add a dish or item first; there is nothing to send.";
+          return;
+        }
+        const settings = loadBridgeSettings();
+        const deeplink = bringBridgeDeeplink(settings.workerUrl, items);
+        if (!deeplink) {
+          message.textContent =
+            "Set your bridge Worker URL in Shopping settings below first " +
+            "(one-time setup; see the worker README in the repository).";
+          document.getElementById("shopping-settings").open = true;
+          document.getElementById("bridge-worker-url").focus();
+          return;
+        }
+        window.open(deeplink, "_blank", "noopener,noreferrer");
+        message.textContent =
+          "Opening Bring: confirm the items there to add them to your list.";
+      });
+    document.getElementById("send-ourgroceries")
+      .addEventListener("click", async event => {
+        const message = document.getElementById("meal-message");
+        const items = includedShoppingItems();
+        if (!items.length) {
+          message.textContent = "Add a dish or item first; there is nothing to send.";
+          return;
+        }
+        const settings = loadBridgeSettings();
+        if (!settings.workerUrl || !settings.key) {
+          message.textContent =
+            "Set your bridge Worker URL and key in Shopping settings " +
+            "below first (one-time setup).";
+          document.getElementById("shopping-settings").open = true;
+          return;
+        }
+        const button = event.currentTarget;
+        button.disabled = true;
+        message.textContent = "Sending to OurGroceries…";
+        try {
+          const response = await fetch(`${settings.workerUrl}/ourgroceries`, {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              "x-cleanrecipe-key": settings.key
+            },
+            body: JSON.stringify(ourGroceriesPayload(items))
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(data.error || `Worker returned ${response.status}`);
+          }
+          message.textContent =
+            `Sent ${data.added} item${data.added === 1 ? "" : "s"} to ` +
+            `OurGroceries${data.list ? ` list “${data.list}”` : ""}.`;
+        } catch (error) {
+          message.textContent =
+            `OurGroceries send failed: ${error.message}. ` +
+            "Copy/CSV import below still works.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+
     document.getElementById("publish-bring-list").addEventListener("click", async () => {
       const message = document.getElementById("meal-message");
       const items = includedShoppingItems();
