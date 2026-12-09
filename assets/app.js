@@ -1430,6 +1430,20 @@ function suggestedRecipesForPlan(recipes, dishes, manualItems, options = {}) {
   };
 }
 
+// Metadata-only entries stay visible/searchable but rank after any
+// extracted or partial recipe, whatever the chosen sort order.
+function metadataRank(recipe) {
+  return recipe && recipe.extractionStatus === "metadata" ? 1 : 0;
+}
+function compareSearchResults(a, b, sort, tokens, relevanceFn) {
+  const demoted = metadataRank(a) - metadataRank(b);
+  if (demoted) return demoted;
+  if (sort === "title") return (a.title || "").localeCompare(b.title || "", "en-GB");
+  if (sort === "newest") return String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""));
+  return relevanceFn(b, tokens) - relevanceFn(a, tokens) ||
+    String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""));
+}
+
 // --- Favourites -------------------------------------------------------
 // Favourite recipe ids (catalogue ids and local-capture ids alike) are
 // stored in this browser as a plain array of strings.
@@ -1465,7 +1479,7 @@ if (typeof module !== "undefined" && module.exports) {
     bringListPayload, bringItemFor, BRING_DEEPLINK_URL, BRING_LIST_PAGE_URL,
     ourGroceriesText, ourGroceriesCsv, encodeBase64Url, normaliseWorkerUrl,
     cleanBridgeSettings, bringBridgePageUrl, bringBridgeDeeplink,
-    ourGroceriesPayload, cleanFavouriteIds, toggleFavouriteId,
+    ourGroceriesPayload, cleanFavouriteIds, toggleFavouriteId, metadataRank, compareSearchResults,
     isStapleIngredient, leftoverPackFor, computeLeftovers,
     formatLeftoverAmount, candidateTextMatchesName,
     matchCandidateIngredients, scoreLeftoverMatch, suggestionReason,
@@ -1727,12 +1741,7 @@ if (typeof document !== "undefined") {
         diets.every(diet => recipe.dietary && recipe.dietary[diet] === true) &&
         (!favouritesOnly || state.favourites.includes(recipe.id));
     });
-    results.sort((a, b) => {
-      if (sort === "title") return (a.title || "").localeCompare(b.title || "", "en-GB");
-      if (sort === "newest") return String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""));
-      return relevance(b, tokens) - relevance(a, tokens) ||
-        String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""));
-    });
+    results.sort((a, b) => compareSearchResults(a, b, sort, tokens, relevance));
     return results;
   }
 

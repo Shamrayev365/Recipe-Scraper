@@ -2003,10 +2003,25 @@ def index_source(
     max_sitemap_urls: int | None = None,
     source_state: dict[str, Any] | None = None,
     now: datetime | None = None,
+    clock: Any = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
     now = now or datetime.now(timezone.utc)
     started = iso_after(now)
     process_budget = _source_budget(source, "processBudget", 80, max_recipes)
+    try:
+        time_budget = float(source.get("timeBudgetSeconds", 900))
+    except (TypeError, ValueError):
+        time_budget = 900.0
+    time_budget = max(1.0, time_budget)
+    try:
+        blocked_stop_after = int(source.get("blockedStopAfter", 10))
+    except (TypeError, ValueError):
+        blocked_stop_after = 10
+    blocked_stop_after = max(1, blocked_stop_after)
+    clock = clock or time.monotonic
+    source_started_at = clock()
+    def time_budget_exceeded() -> bool:
+        return clock() - source_started_at >= time_budget
     sitemap_url_limit = _source_budget(source, "sitemapUrlLimit", 300, max_sitemap_urls)
     sitemap_file_limit = _source_budget(source, "sitemapFileLimit", 20, None)
     # Cap stored pending URLs so a suddenly accessible huge sitemap cannot
@@ -2045,6 +2060,11 @@ def index_source(
         "rateLimited": False,
         "rateLimitStopped": False,
         "rateLimitRetryAfterSeconds": None,
+        "timeBudgetSeconds": time_budget,
+        "elapsedSeconds": 0,
+        "timeBudgetExceeded": False,
+        "blockedStopAfter": blocked_stop_after,
+        "blockedStopped": False,
         # Why DOM-card extraction missed, aggregated over pages that ended
         # metadata/partial this run.  Counts only; no recipe content.
         "domCardDiagnostics": {
@@ -2122,6 +2142,10 @@ def index_source(
         except Exception as error:
             errors.append(f"Feed discovery: {error}")
     for feed_url in feed_urls:
+        if time_budget_exceeded():
+            health["timeBudgetExceeded"] = True
+            errors.append(f"Time budget {time_budget:g}s exceeded during discovery")
+            break
         try:
             body, _, not_modified = fetcher.fetch(
                 feed_url,
@@ -2209,6 +2233,10 @@ def index_source(
     attempted: set[str] = set()
     failed: list[str] = []
     while queue and files_fetched < sitemap_file_limit and sitemap_pages_seen < sitemap_url_limit:
+        if time_budget_exceeded():
+            health["timeBudgetExceeded"] = True
+            errors.append(f"Time budget {time_budget:g}s exceeded during sitemap discovery")
+            break
         sitemap_url = queue.pop(0)
         if sitemap_url in seen_sitemaps or sitemap_url in attempted:
             continue
@@ -2357,10 +2385,17 @@ def index_source(
         rate_limit_stop_after = 3
     rate_limit_stop_after = max(1, rate_limit_stop_after)
     consecutive_429 = 0
+    consecutive_blocked = 0
     attempted_urls: list[str] = []
 
     output: list[dict[str, Any]] = []
     for url in selected_urls:
+        if time_budget_exceeded():
+            health["timeBudgetExceeded"] = True
+            errors.append(
+                f"Time budget {time_budget:g}s exceeded; stopping this "
+                "source for the run and keeping remaining candidates queued")
+            break
         attempted_urls.append(url)
         metadata = candidates[url]
         previous = existing_for_source.get(url)
@@ -2502,6 +2537,11 @@ def index_source(
             errors.append(f"{url}: {error}")
         if http_status is None:
             consecutive_429 = 0
+            consecutive_blocked = 0
+        elif http_status in {401, 403}:
+            consecutive_blocked += 1
+        else:
+            consecutive_blocked = 0
         if fetched_html and recipe.get("extractionStatus") != "extracted":
             diagnostics = health["domCardDiagnostics"]
             for key, value in dom_card_diagnostics(fetched_html).items():
@@ -2539,6 +2579,13 @@ def index_source(
                 "candidates queued"
             )
             break
+        if consecutive_blocked >= blocked_stop_after:
+            health["blockedStopped"] = True
+            errors.append(
+                f"Blocked (HTTP 401/403) {consecutive_blocked} times in a row; "
+                "stopping this source for the run and keeping remaining "
+                "candidates queued")
+            break
 
     attempted_set = set(attempted_urls)
     health["processedThisRun"] = len(attempted_urls)
@@ -2555,6 +2602,7 @@ def index_source(
     state["pendingUrls"] = pending[:pending_limit]
     health["pendingStored"] = len(state["pendingUrls"])
 
+    health["elapsedSeconds"] = round(max(0.0, clock() - source_started_at), 3)
     catalogue = merge_recipes(list(existing_for_source.values()), output)
     health["extracted"] = sum(item.get("extractionStatus") == "extracted" for item in catalogue)
     health["partial"] = sum(item.get("extractionStatus") == "partial" for item in catalogue)

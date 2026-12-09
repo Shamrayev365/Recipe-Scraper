@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "sources": [
     {
+      "blockedStopAfter": 3,
       "enabled": true,
       "excludePathPatterns": [
         "^/recipes(?:/|$)",
@@ -31,7 +32,8 @@
       "sitemapUrlLimit": 20000,
       "sitemapUrls": [
         "https://www.allrecipes.com/sitemap.xml"
-      ]
+      ],
+      "timeBudgetSeconds": 60
     },
     {
       "enabled": true,
@@ -61,7 +63,8 @@
       "sitemapUrlLimit": 20000,
       "sitemapUrls": [
         "https://www.bbcgoodfood.com/sitemap.xml"
-      ]
+      ],
+      "timeBudgetSeconds": 1800
     },
     {
       "enabled": true,
@@ -84,6 +87,39 @@
       "sitemapFileLimit": 100,
       "sitemapUrlLimit": 5000,
       "sitemapUrls": [],
+      "wordpressRest": true
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$"
+      ],
+      "feedUrls": [
+        "https://cookieandkate.com/feed/"
+      ],
+      "id": "cookie-and-kate",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Cookie and Kate",
+      "pendingUrlLimit": 10000,
+      "processBudget": 50,
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://cookieandkate.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://cookieandkate.com/sitemap_index.xml"
+      ],
+      "timeBudgetSeconds": 600,
       "wordpressRest": true
     },
     {
@@ -124,6 +160,39 @@
       "excludePathPatterns": [
         "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
         "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$"
+      ],
+      "feedUrls": [
+        "https://jessicainthekitchen.com/feed/"
+      ],
+      "id": "jessica-in-the-kitchen",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Jessica in the Kitchen",
+      "pendingUrlLimit": 10000,
+      "processBudget": 50,
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://jessicainthekitchen.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://jessicainthekitchen.com/sitemap_index.xml"
+      ],
+      "timeBudgetSeconds": 600,
+      "wordpressRest": true
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
         "^/(?:about|contact|privacy-policy|recipe-index|recipes)$",
         "^/print-version(?:/|$)"
       ],
@@ -151,6 +220,39 @@
       "sitemapUrls": [
         "https://www.lazycatkitchen.com/sitemap_index.xml"
       ],
+      "wordpressRest": true
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$"
+      ],
+      "feedUrls": [
+        "https://www.loveandlemons.com/feed/"
+      ],
+      "id": "love-and-lemons",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Love and Lemons",
+      "pendingUrlLimit": 10000,
+      "processBudget": 50,
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://www.loveandlemons.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://www.loveandlemons.com/sitemap_index.xml"
+      ],
+      "timeBudgetSeconds": 600,
       "wordpressRest": true
     },
     {
@@ -288,6 +390,7 @@
       "wordpressRest": true
     },
     {
+      "blockedStopAfter": 3,
       "enabled": true,
       "excludePathPatterns": [
         "^/(?:about|articles|collections|equipment|features|guides|how-to|news|recipes/collection|roundups|techniques)(?:/|$)",
@@ -316,7 +419,8 @@
       "sitemapUrlLimit": 20000,
       "sitemapUrls": [
         "https://www.seriouseats.com/sitemap.xml"
-      ]
+      ],
+      "timeBudgetSeconds": 60
     },
     {
       "enabled": true,
@@ -339,6 +443,63 @@
       "sitemapFileLimit": 100,
       "sitemapUrlLimit": 5000,
       "sitemapUrls": [],
+      "wordpressRest": true
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:search|p)(?:/|$)"
+      ],
+      "feedUrls": [
+        "https://www.tinnedtomatoes.com/feeds/posts/default?alt=rss"
+      ],
+      "id": "tinned-tomatoes",
+      "includePathPatterns": [
+        "^/\\d{4}/\\d{2}/[^/]+\\.html$"
+      ],
+      "name": "Tinned Tomatoes",
+      "pendingUrlLimit": 10000,
+      "processBudget": 50,
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://www.tinnedtomatoes.com",
+      "sitemapFileLimit": 10,
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://www.tinnedtomatoes.com/sitemap.xml"
+      ],
+      "timeBudgetSeconds": 600
+    },
+    {
+      "enabled": true,
+      "excludePathPatterns": [
+        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
+        "^/\\d+-",
+        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$"
+      ],
+      "feedUrls": [
+        "https://veganhuggs.com/feed/"
+      ],
+      "id": "vegan-huggs",
+      "includePathPatterns": [
+        "^/[^/]+$"
+      ],
+      "name": "Vegan Huggs",
+      "pendingUrlLimit": 10000,
+      "processBudget": 50,
+      "requestDelaySeconds": 1,
+      "siteUrl": "https://veganhuggs.com",
+      "sitemapExcludePatterns": [
+        "google-news"
+      ],
+      "sitemapFileLimit": 10,
+      "sitemapIncludePatterns": [
+        "^/post-sitemap\\d*\\.xml$"
+      ],
+      "sitemapUrlLimit": 5000,
+      "sitemapUrls": [
+        "https://veganhuggs.com/sitemap_index.xml"
+      ],
+      "timeBudgetSeconds": 600,
       "wordpressRest": true
     },
     {

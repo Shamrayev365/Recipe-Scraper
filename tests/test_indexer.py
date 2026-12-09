@@ -1130,9 +1130,10 @@ class WordPressRestTests(unittest.TestCase):
         # (Allrecipes, Serious Eats), BBC and the rate-limited sources
         # (Vegan Richa, Easy Cheesy Vegetarian) deliberately do not.
         self.assertEqual(opted_in, [
-            "connoisseurus-veg", "lazy-cat-kitchen", "madeleine-olivia",
+            "connoisseurus-veg", "cookie-and-kate", "jessica-in-the-kitchen",
+            "lazy-cat-kitchen", "love-and-lemons", "madeleine-olivia",
             "minimalist-baker", "rainbow-plant-life", "school-night-vegan",
-            "the-cozy-cook"])
+            "the-cozy-cook", "vegan-huggs"])
         lazy = next(item for item in sources["sources"]
                     if item["id"] == "lazy-cat-kitchen")
         self.assertTrue(lazy["prioritiseMetadataRetries"])
@@ -1493,6 +1494,40 @@ class DirectBringTests(unittest.TestCase):
             {"name": "Onions", "spec": "2"},
             {"name": "Salt", "spec": ""},
             {"name": "Washing-up liquid", "spec": ""}])
+
+
+class TimeBudgetAndBlockedTests(unittest.TestCase):
+    def _source(self, **extra):
+        return {"id":"blocked","name":"Blocked","siteUrl":"https://blocked.example.com",
+          "feedUrls":["https://blocked.example.com/feed"],"sitemapUrls":[],
+          "includePathPatterns":[r"^/[^/]+$"],"excludePathPatterns":[r"^/feed$"],
+          "processBudget":10,"requestDelaySeconds":0,**extra}
+    def _pages(self, error):
+        entries="".join(f"<entry><title>R{i}</title><link href=\"https://blocked.example.com/r{i}\"/></entry>" for i in range(6))
+        pages={"https://blocked.example.com/feed":f"<feed xmlns=\"http://www.w3.org/2005/Atom\">{entries}</feed>",
+               "https://blocked.example.com/robots.txt":"User-agent: *\n"}
+        for i in range(6): pages[f"https://blocked.example.com/r{i}"]=error
+        return pages
+    def test_blocked_circuit_breaker(self):
+        fetcher=FakeFetcher(self._pages(FetchError("HTTP 403",403)))
+        output,health,state=index_source(self._source(blockedStopAfter=3,timeBudgetSeconds=60),{},fetcher,now=datetime(2026,12,9,tzinfo=timezone.utc))
+        self.assertEqual(len(output),3); self.assertTrue(health["blockedStopped"])
+        self.assertEqual(health["blocked"],3); self.assertEqual(health["queuedRemaining"],3)
+        self.assertNotIn("https://blocked.example.com/r3",fetcher.requested)
+    def test_time_budget_stops_source(self):
+        ticks=iter([0,0,0,0,0,100,100,100,100,100,100,100])
+        fetcher=FakeFetcher(self._pages(FetchError("HTTP 500",500)))
+        output,health,state=index_source(self._source(timeBudgetSeconds=10),{},fetcher,now=datetime(2026,12,9,tzinfo=timezone.utc),clock=lambda: next(ticks,100))
+        self.assertTrue(health["timeBudgetExceeded"]); self.assertLess(len(output),6)
+        self.assertGreaterEqual(health["elapsedSeconds"],10)
+    def test_blocked_source_config(self):
+        sources=json.loads((Path(__file__).resolve().parents[1]/"data"/"sources.json").read_text())
+        by={s["id"]:s for s in sources["sources"]}
+        for sid in ("allrecipes","serious-eats"):
+            self.assertEqual(by[sid]["timeBudgetSeconds"],60)
+            self.assertEqual(by[sid]["blockedStopAfter"],3)
+        for sid in ("love-and-lemons","cookie-and-kate","tinned-tomatoes","jessica-in-the-kitchen","vegan-huggs"):
+            self.assertIn(sid,by)
 
 
 if __name__ == "__main__":

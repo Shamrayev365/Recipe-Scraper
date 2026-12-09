@@ -8,7 +8,7 @@ const {
   canonicaliseIngredientName, ourGroceriesText, ourGroceriesCsv,
   encodeBase64Url, normaliseWorkerUrl, cleanBridgeSettings,
   bringBridgePageUrl, bringBridgeDeeplink, ourGroceriesPayload,
-  cleanFavouriteIds, toggleFavouriteId, computeLeftovers,
+  cleanFavouriteIds, toggleFavouriteId, compareSearchResults, computeLeftovers,
   candidateTextMatchesName, suggestRecipes, suggestedRecipesForPlan
 } = require("../assets/app.js");
 
@@ -568,4 +568,18 @@ test("suggestions: candidate quantities and name matching", () => {
   assert.deepEqual(suggestRecipes(recipes, []), []);
   assert.deepEqual(
     suggestedRecipesForPlan(recipes, [], []).suggestions, []);
+});
+
+test("metadata-only results demoted but visible", () => {
+  const recipes = [
+    { id: "meta", title: "Aardvark soup", extractionStatus: "metadata", publishedAt: "2026-01-01" },
+    { id: "full", title: "Zebra soup", extractionStatus: "extracted", publishedAt: "2020-01-01" },
+    { id: "part", title: "Middle soup", extractionStatus: "partial", publishedAt: "2021-01-01" }
+  ];
+  const relevance = () => 0;
+  for (const sort of ["relevance", "title", "newest"]) {
+    const ranked = [...recipes].sort((a,b)=>compareSearchResults(a,b,sort,[],relevance));
+    assert.equal(ranked[ranked.length-1].id, "meta", sort);
+    assert.equal(ranked.length, 3);
+  }
 });

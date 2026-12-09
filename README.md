@@ -83,6 +83,21 @@ and Lazy Cat Kitchen (75 candidates/run each; Lazy Cat prioritises due
 metadata retries), Rainbow Plant Life, Minimalist Baker and Madeleine
 Olivia (50 each), plus Vegan Richa and Easy Cheesy Vegetarian (25 each with
 longer request delays after HTTP 429 rate limiting in the first live run).
+Second-wave sources added 9 December 2026: Love and Lemons, Cookie and Kate
+and Tinned Tomatoes, plus Jessica in the Kitchen and Vegan Huggs after audit
+(both show WP Recipe Maker print routes, suggesting structured recipe data).
+Trial/deferred after audit: It Doesn't Taste Like Chicken and Nora Cooks
+(named AI crawlers disallowed), Pick Up Limes (no feed, premium/app content,
+text/data-mining reservation), The Veg Space (schema/copyright concerns),
+Chocolate Covered Katie (dessert-heavy, many nutrition/duplicate pages),
+Oh My Veggies (older roundup/aggregator content), Oh She Glows and
+Hurry The Food Up (see source audit). Metadata-only results are demoted
+below extracted/partial recipes in search but remain visible. Each source
+has a `timeBudgetSeconds` wall-clock budget (Allrecipes and Serious Eats:
+60s, with a circuit breaker stopping after 3 consecutive HTTP 401/403
+responses); source health records elapsed time and whether the time budget
+or blocked circuit breaker stopped the source.
+
 All of the WordPress-blog sources except the two rate-limited ones opt in
 to the WordPress REST cascade step below; Vegan Richa and Easy Cheesy
 Vegetarian stay opted out so the fallback's extra requests cannot worsen
