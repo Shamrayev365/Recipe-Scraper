@@ -73,15 +73,16 @@ class BringClient:
             "X-BRING-API-KEY": BRING_API_KEY,
             "X-BRING-CLIENT": "android",
             "X-BRING-APPLICATION": "bring",
-            "X-BRING-COUNTRY": "GB",
+            "X-BRING-COUNTRY": "DE",
             "X-BRING-USER-UUID": "",
             "X-BRING-PUBLIC-USER-UUID": "",
         }
         self.uuid = ""
         self.default_list_uuid = ""
 
-    def _call(self, method, path, body=None, content_type=None):
-        headers = dict(self._headers)
+    def _call(self, method, path, body=None, content_type=None,
+              headers=None):
+        headers = dict(self._headers if headers is None else headers)
         if content_type:
             headers["Content-Type"] = content_type
         status, text = self._transport(
@@ -99,18 +100,50 @@ class BringClient:
             raise BringError(f"Bring {what} returned an unexpected response.")
         return data
 
+    @staticmethod
+    def _error_detail(text):
+        """Short sanitised server detail; never echoes credentials."""
+        detail = ""
+        try:
+            data = json.loads(text)
+        except (json.JSONDecodeError, TypeError):
+            data = None
+        if isinstance(data, dict):
+            for key in ("message", "error", "error_description", "detail"):
+                if data.get(key):
+                    detail = str(data[key])
+                    break
+        if not detail:
+            detail = re.sub(r"<[^>]+>", " ", text or "")
+        detail = re.sub(r"\s+", " ", detail).strip()[:160]
+        # Defence in depth: drop anything token/credential-shaped.
+        detail = re.sub(r"(?i)(bearer|token|password)\S*", r"\1…", detail)
+        return f" Server said: {detail}" if detail else ""
+
     def login(self):
         body = urllib.parse.urlencode(
             {"email": self._email, "password": self._password}).encode()
+        # Match bring-api: login POST carries NO Bring client headers
+        # (no Authorization/X-BRING-*); those are only sent afterwards.
         status, text = self._call(
             "POST", "v2/bringauth", body,
-            "application/x-www-form-urlencoded")
-        if status in (400, 401, 403):
+            "application/x-www-form-urlencoded", headers={})
+        if status == 400:
             raise BringError(
-                "Bring login failed; check the BRING_EMAIL and "
-                "BRING_PASSWORD secrets.")
+                "Bring login rejected the request (HTTP 400); check "
+                "BRING_EMAIL is the account email address."
+                + self._error_detail(text))
+        if status in (401, 403):
+            raise BringError(
+                f"Bring login failed (HTTP {status}): credentials "
+                "rejected. Check BRING_EMAIL/BRING_PASSWORD; if the "
+                "Bring account uses Google/Apple sign-in, set a Bring "
+                "password in the app first."
+                + self._error_detail(text))
         if status != 200:
-            raise BringError(f"Bring login failed (HTTP {status}).")
+            raise BringError(
+                f"Bring login failed (HTTP {status})."
+                + self._error_detail(text))
         data = self._json(text, "login")
         try:
             self.uuid = str(data["uuid"])
@@ -223,6 +256,9 @@ def items_from_payload(payload):
 
 
 def send(payload, email, password, list_name="", transport=None):
+    email = (email or "").strip()
+    password = (password or "").strip()
+    list_name = (list_name or "").strip()
     if not email or not password:
         raise BringError(
             "BRING_EMAIL / BRING_PASSWORD secrets are not set, so the "

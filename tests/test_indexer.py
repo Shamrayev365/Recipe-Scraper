@@ -1424,6 +1424,9 @@ class DirectBringTests(unittest.TestCase):
         self.assertEqual((method, url),
                          ("POST", "https://api.getbring.com/rest/v2/bringauth"))
         self.assertIn(b"email=a%40example.com", body)
+        # Login must not carry Bring client headers (bring-api parity).
+        self.assertNotIn("Authorization", headers)
+        self.assertNotIn("X-BRING-API-KEY", headers)
         method, url, headers, body = calls[-1]
         self.assertEqual(method, "PUT")
         self.assertTrue(url.endswith(
@@ -1461,6 +1464,22 @@ class DirectBringTests(unittest.TestCase):
                           transport=self.fake_transport(
                               [], login_status=401))
         self.assertIn("BRING_PASSWORD", str(ctx.exception))
+        self.assertNotIn("wrong", str(ctx.exception))
+
+    def test_secret_whitespace_stripped_and_error_detail(self):
+        calls = []
+        send_to_bring(self.PAYLOAD, "  a@example.com\n", " secret \n",
+                      transport=self.fake_transport(calls))
+        self.assertIn(b"email=a%40example.com", calls[0][3])
+        self.assertIn(b"password=secret", calls[0][3])
+        def bad(method, url, headers, body):
+            return 401, '{"message": "invalid credentials"}'
+        with self.assertRaises(BringError) as ctx:
+            send_to_bring(self.PAYLOAD, "a@example.com", "wrong",
+                          transport=bad)
+        self.assertIn("HTTP 401", str(ctx.exception))
+        self.assertIn("invalid credentials", str(ctx.exception))
+        self.assertIn("Google/Apple", str(ctx.exception))
         self.assertNotIn("wrong", str(ctx.exception))
 
     def test_items_derived_from_lines_without_structured_payload(self):
