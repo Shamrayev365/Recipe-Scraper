@@ -4,7 +4,8 @@ const {
   convertIngredient, convertMethodTemperature, isHttpsUrl,
   normaliseDataPayload, mergeRecipeBody, validateImportPayload,
   mergeImportedRecipes, sanitiseImportedRecipe, bookmarkletMain, BOOKMARKLET_CODE,
-  parseShoppingIngredient, aggregateShoppingList, bringListPayload, BRING_DEEPLINK_URL
+  parseShoppingIngredient, aggregateShoppingList, bringListPayload, BRING_DEEPLINK_URL,
+  canonicaliseIngredientName, ourGroceriesText, ourGroceriesCsv
 } = require("../assets/app.js");
 
 test("metric conversion and scaling", () => {
@@ -225,4 +226,84 @@ test("Bring payload and deeplink", () => {
     "https://api.getbring.com/rest/bringrecipes/deeplink?url="));
   assert.ok(BRING_DEEPLINK_URL.includes(
     encodeURIComponent("https://shamrayev365.github.io/Recipe-Scraper/data/bring-shopping-list.html")));
+});
+
+test("shopping generalisation: screenshot variants merge with notes", () => {
+  const items = aggregateShoppingList([
+    { title: "Sticky Sesame Tofu", multiplier: 1, ingredients: [
+      "400 g extra firm tofu", "60 g soft light brown sugar",
+      "100 ml low sodium soy sauce"] },
+    { title: "Vegan Spinach Lasagna Roll-Ups", multiplier: 1, ingredients: [
+      "198 g firm tofu", "255 g frozen spinach", "120 ml basil",
+      "50 g vegan parmesan"] },
+    { title: "Truffle & parmesan roast potatoes", multiplier: 1, ingredients: [
+      "1.5 kg maris piper or king edward potatoes peeled and cut into 5cm chunk",
+      "50 g parmesan or vegetarian hard cheese"] }
+  ]);
+  const lines = items.map(item => item.line);
+  assert.ok(lines.includes("598 g tofu"), lines.join(", "));
+  assert.ok(lines.includes("100 g parmesan"), lines.join(", "));
+  assert.ok(lines.includes("1.5 kg potatoes"), lines.join(", "));
+  assert.ok(lines.includes("60 g brown sugar"), lines.join(", "));
+  assert.ok(lines.includes("255 g spinach"), lines.join(", "));
+  assert.ok(lines.includes("100 ml soy sauce"), lines.join(", "));
+  const tofu = items.find(item => item.line === "598 g tofu");
+  assert.deepEqual(tofu.contributions.map(c => c.amountText),
+    ["400 g (extra firm tofu)", "198 g (firm tofu)"]);
+  assert.deepEqual(tofu.variants, ["extra firm tofu", "firm tofu"]);
+  const parmesan = items.find(item => item.line === "100 g parmesan");
+  assert.ok(parmesan.contributions[0].amountText.includes("(vegan parmesan)"));
+  assert.equal(canonicaliseIngredientName("plant-based butter"), "butter");
+  assert.equal(canonicaliseIngredientName("vegetarian hard cheese"), "hard cheese");
+  assert.equal(canonicaliseIngredientName("red or white onion"), "red onion");
+  assert.equal(canonicaliseIngredientName("baby spinach leaves"), "spinach");
+  assert.equal(canonicaliseIngredientName("extra virgin olive oil"), "olive oil");
+});
+
+test("shopping generalisation: distinct products stay distinct", () => {
+  const items = aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: [
+      "100g silken tofu", "100g firm tofu", "100g chickpea flour",
+      "100g chickpeas", "200ml coconut milk", "200ml milk",
+      "200ml oat milk", "100g tomato purée", "400g chopped tomatoes",
+      "400g tomatoes", "100g icing sugar", "100g caster sugar",
+      "100g soft light brown sugar", "200g plain flour",
+      "200g self-raising flour", "500g sweet potatoes", "500g new potatoes"] }
+  ]);
+  const lines = items.map(item => item.line);
+  for (const expected of [
+    "100 g silken tofu", "100 g tofu", "100 g chickpea flour",
+    "100 g chickpeas", "200 ml coconut milk", "200 ml milk",
+    "200 ml oat milk", "100 g tomato puree", "400 g chopped tomatoes",
+    "400 g tomatoes", "100 g icing sugar", "100 g sugar",
+    "100 g brown sugar", "200 g plain flour", "200 g self-raising flour",
+    "500 g sweet potatoes", "500 g potatoes"
+  ]) {
+    assert.ok(lines.includes(expected), `${expected} in ${lines.join(", ")}`);
+  }
+});
+
+test("shopping generalisation: manual and no-quantity items", () => {
+  const items = aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: ["vegan parmesan", "frozen peas"] }
+  ], ["50g parmesan", "200g peas", "extra firm tofu"]);
+  const lines = items.map(item => item.line);
+  assert.ok(lines.includes("parmesan, as needed"), lines.join(", "));
+  assert.ok(lines.includes("200 g peas"), lines.join(", "));
+  assert.ok(lines.includes("tofu, as needed"), lines.join(", "));
+  const peas = items.find(item => item.line === "200 g peas");
+  assert.equal(peas.contributions.length, 1);
+});
+
+test("OurGroceries text and CSV export", () => {
+  const items = aggregateShoppingList([
+    { title: "Sticky Sesame Tofu", multiplier: 1,
+      ingredients: ["400 g extra firm tofu"] },
+    { title: "Lasagna", multiplier: 1, ingredients: ["198 g firm tofu"] }
+  ]);
+  assert.equal(ourGroceriesText(items), "598 g tofu");
+  const csv = ourGroceriesCsv(items);
+  assert.ok(csv.startsWith('"Item","Category","Note"\n'));
+  assert.ok(csv.includes(
+    '"598 g tofu","","Sticky Sesame Tofu: 400 g (extra firm tofu); Lasagna: 198 g (firm tofu)"'));
 });

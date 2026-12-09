@@ -195,13 +195,27 @@ ingredient within a unit family — mass in grams/kilograms, volume in
 millilitres/litres, spoons in teaspoons/tablespoons, and count units
 (cloves, tins, onions) only with the same unit. A tin or can with a known
 weight counts as that weight, so `400g tin chickpeas` plus `200g
-chickpeas` totals `600 g chickpeas`. Preparation notes after commas are
-stripped and names singularised for matching, without merging distinct
-ingredients (chickpea flour stays separate from chickpeas, chopped
-tomatoes from tomatoes). Quantity-free lines are grouped as "as needed".
-Each list item shows which dishes contributed to it, and items can be
-unticked (already in the cupboard) to leave them out of the copied or
-published list. Manual items can be added and the list copied as text.
+chickpeas` totals `600 g chickpeas`. Preparation notes are stripped and
+names are generalised to the item you would buy, so variants merge and
+waste is cut: extra-firm and firm tofu total as tofu, vegan parmesan
+lists as parmesan (sourcing alternatives is your choice), potato
+varieties become potatoes, "X or Y" alternatives shop for the first
+term, and frozen vegetables merge with fresh. The original variant is
+kept in each dish's contribution note. Genuinely distinct products stay
+distinct: silken tofu, chickpea flour, coconut milk, chopped tomatoes,
+tomato puree, icing and brown sugar, and plain versus self-raising
+flour are not merged into their neighbours. Quantity-free lines are
+grouped as "as needed". Each list item shows which dishes contributed
+to it, and items can be unticked (already in the cupboard) to leave
+them out of the copied or published list. Manual items can be added
+and the list copied as text.
+
+### Import into OurGroceries
+
+**Copy for OurGroceries** copies the included items one per line, ready
+to paste into **Import items** on the OurGroceries website.
+**Download OurGroceries CSV** downloads `Item,Category,Note` rows, with
+dish contributions (including original variants) in the note column.
 
 ### Import into Bring
 

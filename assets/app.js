@@ -546,7 +546,13 @@ const NAME_SYNONYMS = [
   [/\bscallions?\b/g, "spring onions"],
   [/\bzucchini\b/g, "courgette"],
   [/\beggplants?\b/g, "aubergine"],
-  [/\bcilantro\b/g, "fresh coriander"]
+  [/\bcilantro\b/g, "coriander"],
+  [/\ball[- ]purpose flour\b/g, "plain flour"],
+  [/\bwhole wheat flour\b/g, "wholemeal flour"],
+  [/\bpowdered sugar\b/g, "icing sugar"],
+  [/\bconfectioners'? sugar\b/g, "icing sugar"],
+  [/\btomato paste\b/g, "tomato puree"],
+  [/\byogurt\b/g, "yoghurt"]
 ];
 
 function parseShoppingQuantity(text) {
@@ -573,27 +579,123 @@ function pluraliseWord(word) {
   return word + "s";
 }
 
-function normaliseIngredientName(raw) {
+// Clean a name for display as the original variant in contributions:
+// preparation notes and sizes go, but specifics such as "extra firm tofu",
+// "vegan parmesan" or "frozen spinach" are kept.
+function cleanIngredientVariant(raw) {
   let name = String(raw || "").toLowerCase()
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .replace(/\([^)]*\)/g, " ")
-    .split(",")[0]
+    .split(/[,;]/)[0]
     .replace(/\b(to taste|for serving|for garnish|plus extra.*|divided|optional|as needed|if needed)\b/g, " ")
+    .replace(/&/g, " and ")
     .replace(/[^a-z0-9' -]/g, " ")
     .replace(/\s+/g, " ").trim();
   for (const [pattern, replacement] of NAME_SYNONYMS) {
     name = name.replace(pattern, replacement);
   }
+  // Strip leading size/preparation words repeatedly, but keep product forms
+  // such as "chopped tomatoes" and "crushed tomatoes" intact.
+  for (let i = 0; i < 4; i += 1) {
+    const before = name;
+    name = name
+      .replace(/^(?:finely|roughly|thinly|freshly|coarsely)\s+/, "")
+      .replace(/^(?:diced|minced|grated|peeled|halved|quartered|sliced|shredded|crumbled|mashed|drained|rinsed)\s+/, "")
+      .replace(/^(?:large|medium|small|fresh|cooked|tinned|canned|ripe|unripe|organic|free[- ]range|fairtrade)\s+/, "")
+      .replace(/^of\s+/, "")
+      .trim();
+    if (/^(?:chopped|crushed)\s+/.test(name) &&
+        !/^(?:chopped|crushed)\s+tomatoes?\b/.test(name)) {
+      name = name.replace(/^(?:chopped|crushed)\s+/, "");
+    }
+    if (name === before) break;
+  }
+  // Strip preparation phrases anywhere after the ingredient itself, e.g.
+  // "potatoes peeled and cut into 5cm chunks" or "onion finely chopped".
   name = name
-    .replace(/^(?:finely|roughly|thinly|freshly)\s+/, "")
-    .replace(/^(?:diced|minced|grated|peeled|crushed|halved|quartered)\s+/, "")
-    .replace(/^(?:large|medium|small|fresh|cooked|tinned|canned|drained|rinsed|ripe)\s+/, "")
-    .replace(/^(?:large|medium|small|fresh|cooked|tinned|canned|drained|rinsed|ripe)\s+/, "")
-    .replace(/^of\s+/, "")
-    .trim();
+    .replace(/\s+(?:peeled|chopped|diced|minced|grated|sliced|halved|quartered|crushed|drained|rinsed|trimmed|washed|scrubbed|torn|shredded|crumbled|mashed|blended|pureed|softened|melted|beaten|whisked|sifted|toasted|wilted|defrosted|thawed)(?:\s+.*)?$/, "")
+    .replace(/\s+cut\s+into\b.*$/, "")
+    .replace(/\s+in\s+(?:oil|water|brine|syrup)$/, "")
+    .replace(/\s+/g, " ").trim();
+  return name;
+}
+
+const ALTERNATIVE_HEAD_NOUNS = new Set([
+  "potato", "potatoes", "onion", "onions", "cheese", "milk", "flour",
+  "sugar", "oil", "rice", "bean", "beans", "tomato", "tomatoes",
+  "pepper", "peppers", "mushroom", "mushrooms", "spinach", "tofu",
+  "yoghurt", "cream", "butter", "pasta", "lentil", "lentils"
+]);
+
+// Generalise an ingredient to the item you would actually buy, so variants
+// merge on the shopping list and waste is cut: firm/extra-firm tofu becomes
+// tofu, vegan parmesan becomes parmesan, potato varieties become potatoes.
+// Genuinely distinct products stay distinct: silken tofu, chickpea flour,
+// coconut milk, chopped tomatoes, tomato puree, icing/brown sugar and
+// plain/self-raising flour are not merged into their neighbours.
+function canonicaliseIngredientName(raw) {
+  let name = cleanIngredientVariant(raw);
   if (!name) return "";
+  // "X or Y" alternatives: shop for the first/general term, borrowing the
+  // head noun when the first term is only a variety ("maris piper or king
+  // edward potatoes" -> potatoes; "red or white onion" -> red onion).
+  const alternatives = name.split(/\s+or\s+|\s*\/\s*/).filter(Boolean);
+  if (alternatives.length > 1) {
+    name = alternatives[0];
+    const secondWords = alternatives[1].split(" ");
+    const head = secondWords[secondWords.length - 1];
+    if (ALTERNATIVE_HEAD_NOUNS.has(head) &&
+        !name.endsWith(` ${head}`) && name !== head &&
+        singulariseWord(name.split(" ").pop()) !== singulariseWord(head)) {
+      name = `${name} ${head}`;
+    }
+  }
+  // Dietary/sourcing prefixes are the shopper's choice, not a separate item.
+  for (let i = 0; i < 3; i += 1) {
+    const before = name;
+    name = name
+      .replace(/^(?:vegan|vegetarian|plant[- ]based|dairy[- ]free)\s+/, "")
+      .replace(/^(?:low[- ]sodium|low[- ]salt|reduced[- ]salt|low[- ]fat|reduced[- ]fat|unsweetened|sweetened)\s+/, "")
+      .trim();
+    if (name === before) break;
+  }
+  // Frozen vegetables merge with their fresh equivalent; the variant is
+  // still shown in the contribution note.
+  name = name.replace(/^frozen\s+/, "");
+  const rules = [
+    [/^(?:extra[- ]firm|firm|medium[- ]firm|medium|pressed) tofu$/, "tofu"],
+    [/^(?:silken|soft) tofu$/, "silken tofu"],
+    [/^baby spinach$/, "spinach"],
+    [/^(?:baby )?(spinach|basil|mint|coriander|parsley) leaves$/, "$1"],
+    [/^soft (?:light |dark )?brown sugar$/, "brown sugar"],
+    [/^(?:light|dark) brown sugar$/, "brown sugar"],
+    [/^muscovado sugar$/, "brown sugar"],
+    [/^(?:caster|granulated|white|golden caster) sugar$/, "sugar"],
+    [/^parmesan cheese$/, "parmesan"],
+    [/^(cheddar|mozzarella|feta|halloumi|ricotta|mascarpone|gruyere|emmental|brie|camembert) cheese$/, "$1"],
+    [/^(?:whole|skimmed|semi[- ]skimmed|full[- ]fat) milk$/, "milk"],
+    [/^(?:unsalted|salted) butter$/, "butter"],
+    [/^(?:extra virgin|virgin) olive oil$/, "olive oil"],
+    [/^(?:natural|plain) yoghurt$/, "yoghurt"],
+    [/^strong (?:white )?(?:bread )?flour$/, "bread flour"],
+    [/^self raising flour$/, "self-raising flour"]
+  ];
+  for (const [pattern, replacement] of rules) {
+    if (pattern.test(name)) name = name.replace(pattern, replacement);
+  }
+  // Potato and tomato varieties generalise; sweet potatoes and product
+  // forms such as chopped tomatoes do not.
+  if (/^(?!sweet\b).*\bpotatoes?$/.test(name)) name = "potato";
+  if (/^(?:cherry|plum|baby plum|vine|beefsteak|heirloom|ripe) tomatoes?$/.test(name)) {
+    name = "tomato";
+  }
   const words = name.split(" ");
   words[words.length - 1] = singulariseWord(words[words.length - 1]);
   return words.join(" ");
+}
+
+function normaliseIngredientName(raw) {
+  return canonicaliseIngredientName(raw);
 }
 
 const PLURAL_BY_WEIGHT = new Set([
@@ -655,9 +757,10 @@ function parseShoppingIngredient(line, multiplier = 1) {
     parenWeight = metricValue(parseShoppingQuantity(paren[1]), paren[2], text);
   }
   const finish = (amount, family, unit, rawName) => {
-    const name = normaliseIngredientName(rawName);
+    const name = canonicaliseIngredientName(rawName);
     if (!name) return null;
-    return { name, family, unit: unit || "", amount };
+    return { name, variant: cleanIngredientVariant(rawName),
+      family, unit: unit || "", amount };
   };
   let match;
   // "1 x 400g tin chickpeas" / "2 x 400 g cans chopped tomatoes"
@@ -748,17 +851,29 @@ function aggregateShoppingList(dishes, manualItems = []) {
     if (!item) {
       item = {
         key, name: parsed.name, family: parsed.family, unit: parsed.unit,
-        amount: parsed.family === "as-needed" ? null : 0, contributions: []
+        amount: parsed.family === "as-needed" ? null : 0, contributions: [],
+        variants: []
       };
       byKey.set(key, item);
     }
     if (parsed.amount !== null) item.amount += parsed.amount;
+    const variant = parsed.variant || "";
+    const variantSingular = variant
+      ? variant.split(" ").map((word, index, words) =>
+          index === words.length - 1 ? singulariseWord(word) : word).join(" ")
+      : "";
+    const showVariant = variant && variant !== parsed.name &&
+      variantSingular !== parsed.name;
+    if (showVariant && !item.variants.includes(variant)) {
+      item.variants.push(variant);
+    }
+    const amountText = parsed.family === "as-needed" ? "as needed"
+      : parsed.family === "count"
+        ? `${formatShoppingAmount(parsed.amount, "count")}${parsed.unit ? ` ${parsed.unit}${parsed.amount === 1 ? "" : "s"}` : ""}`
+        : formatShoppingAmount(parsed.amount, parsed.family);
     item.contributions.push({
       title: dishTitle,
-      amountText: parsed.family === "as-needed" ? "as needed"
-        : parsed.family === "count"
-          ? `${formatShoppingAmount(parsed.amount, "count")}${parsed.unit ? ` ${parsed.unit}${parsed.amount === 1 ? "" : "s"}` : ""}`
-          : formatShoppingAmount(parsed.amount, parsed.family)
+      amountText: showVariant ? `${amountText} (${variant})` : amountText
     });
   };
   for (const dish of dishes || []) {
@@ -803,6 +918,28 @@ function bringListPayload(items) {
   };
 }
 
+// OurGroceries web "Import items" accepts one item per line, or CSV.
+// The text form is the safest paste; the CSV carries dish contributions
+// (including original variants) in the note column.
+function ourGroceriesText(items) {
+  return items.map(item => item.line).join("\n");
+}
+
+function csvField(value) {
+  let text = String(value || "");
+  if (/^[=+\-@]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function ourGroceriesCsv(items) {
+  const rows = [["Item", "Category", "Note"]];
+  for (const item of items) {
+    rows.push([item.line, "",
+      item.contributions.map(c => `${c.title}: ${c.amountText}`).join("; ")]);
+  }
+  return rows.map(row => row.map(csvField).join(",")).join("\n") + "\n";
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     convertIngredient, convertMethodTemperature, isHttpsUrl, parseQuantity,
@@ -811,7 +948,9 @@ if (typeof module !== "undefined" && module.exports) {
     sanitiseImportedRecipe, validateImportPayload, mergeImportedRecipes,
     recipeRichness, classifyDietaryJs, bookmarkletMain, BOOKMARKLET_CODE,
     parseShoppingIngredient, aggregateShoppingList, normaliseIngredientName,
-    bringListPayload, BRING_DEEPLINK_URL, BRING_LIST_PAGE_URL
+    canonicaliseIngredientName, cleanIngredientVariant,
+    bringListPayload, BRING_DEEPLINK_URL, BRING_LIST_PAGE_URL,
+    ourGroceriesText, ourGroceriesCsv
   };
 }
 
@@ -1695,6 +1834,33 @@ if (typeof document !== "undefined") {
       message.textContent = await copyText(lines.join("\n"))
         ? "Shopping list copied."
         : "Copy failed; your browser blocked clipboard access.";
+    });
+    document.getElementById("copy-ourgroceries").addEventListener("click", async () => {
+      const message = document.getElementById("meal-message");
+      const items = includedShoppingItems();
+      if (!items.length) {
+        message.textContent = "Nothing to copy yet.";
+        return;
+      }
+      message.textContent = await copyText(ourGroceriesText(items))
+        ? "Copied for OurGroceries: paste into Import items on its website."
+        : "Copy failed; your browser blocked clipboard access.";
+    });
+    document.getElementById("download-ourgroceries-csv").addEventListener("click", () => {
+      const message = document.getElementById("meal-message");
+      const items = includedShoppingItems();
+      if (!items.length) {
+        message.textContent = "Nothing to download yet.";
+        return;
+      }
+      const blob = new Blob([ourGroceriesCsv(items)], { type: "text/csv" });
+      const link = element("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "cleanrecipe-ourgroceries.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+      message.textContent =
+        "OurGroceries CSV downloaded: import it on the OurGroceries website.";
     });
     document.getElementById("publish-bring-list").addEventListener("click", async () => {
       const message = document.getElementById("meal-message");
