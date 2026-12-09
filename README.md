@@ -221,8 +221,12 @@ Extraction is attempted in this order:
    while the REST post content contains it; robots.txt does not disallow
    `/wp-json/`. The fallback uses no authentication, validates host, slug
    and canonical link, caps content size, and shares the source's request
-   delay, candidate budget and HTTP 429 stop/backoff. Source health records
-   `wordpressRest` attempt/extracted/partial/no-match/error counts.
+   delay, candidate budget and HTTP 429 stop/backoff. The post `link` is
+   compared with the recipe URL ignoring a `www.` host prefix (exact slug
+   and path still required). Source health records `wordpressRest`
+   attempt/extracted/partial/no-match/error counts, with no-matches split
+   into `noMatchReasons` (`empty`, `slugMismatch`, `linkMismatch`,
+   `noContent`, `extractionMetadata`).
 7. Metadata-only fallback with a link to the original recipe.
 
 Fetches advertise and decode `gzip`/`deflate` bodies (urllib does not

@@ -33,6 +33,7 @@ from indexer import (  # noqa: E402
     sitemap_url_matches,
     url_matches_source,
     parse_wordpress_rest_post,
+    parse_wordpress_rest_post_with_reason,
     validate_import_payload,
     validate_https_url,
     wordpress_rest_slug,
@@ -913,6 +914,13 @@ class WordPressRestTests(unittest.TestCase):
             "lastCheckedAt": "2026-12-08T00:00:00Z",
         }}
 
+    @staticmethod
+    def reasons(**overrides):
+        reasons = {"empty": 0, "slugMismatch": 0, "linkMismatch": 0,
+                   "noContent": 0, "extractionMetadata": 0}
+        reasons.update(overrides)
+        return reasons
+
     def pages(self, rest_result):
         return {
             "https://example.com/feed":
@@ -959,6 +967,51 @@ class WordPressRestTests(unittest.TestCase):
             self.payload(link="https://www.example.com/other-post/"),
             self.SOURCE, self.URL, FALLBACK))
 
+    def test_www_bare_link_match_and_no_match_reasons(self):
+        fallback = dict(FALLBACK, url=self.URL)
+        # Post link on the bare host, recipe URL on www (and vice versa).
+        recipe, reason = parse_wordpress_rest_post_with_reason(
+            self.payload(link="https://example.com/invented-bean-bake/"),
+            self.SOURCE, self.URL, fallback)
+        self.assertIsNone(reason)
+        self.assertEqual(recipe["extractionStatus"], "extracted")
+        bare_url = "https://example.com/invented-bean-bake"
+        recipe, reason = parse_wordpress_rest_post_with_reason(
+            self.payload(), self.SOURCE, bare_url,
+            dict(FALLBACK, url=bare_url))
+        self.assertIsNone(reason)
+        self.assertEqual(recipe["extractionStatus"], "extracted")
+        # True mismatches are still rejected, with distinct reasons.
+        cases = (
+            ("[]", "empty"),
+            ("not json", "empty"),
+            (self.payload(slug="other-post"), "slugMismatch"),
+            (self.payload(link="https://www.example.com/other-post/"),
+             "linkMismatch"),
+            (self.payload(link="https://other.example.com/invented-bean-bake/"),
+             "linkMismatch"),
+            (self.payload(content={"rendered": ""}), "noContent"),
+            (self.payload(content={"rendered": "<p>Just prose.</p>"}),
+             "extractionMetadata"),
+        )
+        for body, expected in cases:
+            with self.subTest(expected=expected):
+                recipe, reason = parse_wordpress_rest_post_with_reason(
+                    body, self.SOURCE, self.URL, fallback)
+                self.assertIsNone(recipe)
+                self.assertEqual(reason, expected)
+
+    def test_index_source_records_no_match_reason(self):
+        output, health, _state = index_source(
+            self.SOURCE, self.existing(),
+            FakeFetcher(self.pages(self.payload(
+                link="https://www.example.com/other-post/"))),
+            now=datetime(2026, 12, 9, tzinfo=timezone.utc))
+        self.assertEqual(output[0]["extractionStatus"], "metadata")
+        self.assertEqual(health["wordpressRest"]["noMatch"], 1)
+        self.assertEqual(health["wordpressRest"]["noMatchReasons"],
+                         self.reasons(linkMismatch=1))
+
     def test_index_source_uses_rest_fallback_for_metadata_page(self):
         fetcher = FakeFetcher(self.pages(self.payload()))
         output, health, _state = index_source(
@@ -970,19 +1023,23 @@ class WordPressRestTests(unittest.TestCase):
         self.assertEqual(health["wordpressRest"], {
             "attempts": 1, "extracted": 1, "partial": 0,
             "noMatch": 0, "errors": 0,
+            "noMatchReasons": self.reasons(),
         })
         self.assertIn(wordpress_rest_url(self.URL, self.SOURCE), fetcher.requested)
 
     def test_rest_failure_falls_back_to_metadata(self):
         for rest_result, expected in (
             ("[]", {"attempts": 1, "extracted": 0, "partial": 0,
-                    "noMatch": 1, "errors": 0}),
+                    "noMatch": 1, "errors": 0,
+                    "noMatchReasons": self.reasons(empty=1)}),
             (FetchError("HTTP 404", 404),
              {"attempts": 1, "extracted": 0, "partial": 0,
-              "noMatch": 1, "errors": 0}),
+              "noMatch": 1, "errors": 0,
+              "noMatchReasons": self.reasons(empty=1)}),
             (FetchError("HTTP 500", 500),
              {"attempts": 1, "extracted": 0, "partial": 0,
-              "noMatch": 0, "errors": 1}),
+              "noMatch": 0, "errors": 1,
+              "noMatchReasons": self.reasons()}),
         ):
             with self.subTest(rest_result=rest_result):
                 output, health, _state = index_source(

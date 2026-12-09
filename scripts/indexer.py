@@ -1147,45 +1147,78 @@ def _wordpress_rendered_text(value: Any, limit: int) -> str:
     return clean_text(value)[:limit].strip()
 
 
-def parse_wordpress_rest_post(
+def _wordpress_link_matches(link: str, url: str) -> bool:
+    """True when a WP post link is the recipe URL, ignoring ``www.``.
+
+    Recipe URLs and WP ``link`` values can disagree on the ``www.`` prefix
+    (for example after a redirect to the bare host), so compare the
+    normalised host and the exact canonical path instead of the raw
+    canonical URL.  Scheme, port and path must still match exactly.
+    """
+    try:
+        link_url = canonicalise_url(link)
+        recipe_url = canonicalise_url(url)
+    except ValueError:
+        return False
+    link_parts = urllib.parse.urlsplit(link_url)
+    recipe_parts = urllib.parse.urlsplit(recipe_url)
+    return (
+        _normalised_host(link_url) == _normalised_host(recipe_url)
+        and link_parts.port == recipe_parts.port
+        and link_parts.path == recipe_parts.path
+        and link_parts.query == recipe_parts.query
+    )
+
+
+# Reasons a WordPress REST attempt can end as a no-match.  Counts only;
+# recorded in source health so a systematic failure is diagnosable.
+WORDPRESS_REST_NO_MATCH_REASONS = (
+    "empty", "slugMismatch", "linkMismatch", "noContent",
+    "extractionMetadata",
+)
+
+
+def parse_wordpress_rest_post_with_reason(
     body: bytes | str,
     source: dict[str, Any],
     url: str,
     fallback: dict[str, Any],
-) -> dict[str, Any] | None:
-    """Parse a WP REST posts response into a recipe, or return None.
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Parse a WP REST posts response, returning (recipe, no-match reason).
 
-    Only an exact slug match whose canonical ``link`` is the recipe URL is
-    accepted.  ``content.rendered`` is size-capped and run through the same
-    extractors as a normal page, so the guarded DOM/class recipe-card
-    fallback applies unchanged.
+    Only an exact slug match whose ``link`` is the recipe URL (ignoring a
+    ``www.`` host prefix) is accepted.  ``content.rendered`` is size-capped
+    and run through the same extractors as a normal page, so the guarded
+    DOM/class recipe-card fallback applies unchanged.  A recipe that still
+    extracts as metadata-only is reported as ``extractionMetadata`` rather
+    than returned, so the caller does not count it as a match.
     """
     slug = wordpress_rest_slug(url, source)
     if not slug:
-        return None
+        return None, "slugMismatch"
     try:
         payload = json.loads(body.decode("utf-8", "replace")
                              if isinstance(body, bytes) else body)
     except (json.JSONDecodeError, TypeError, ValueError):
-        return None
+        return None, "empty"
     posts = payload if isinstance(payload, list) else [payload]
+    posts = [item for item in posts[:5] if isinstance(item, dict)]
+    if not posts:
+        return None, "empty"
     post = next((
-        item for item in posts[:5]
-        if isinstance(item, dict) and str(item.get("slug") or "").lower() == slug
+        item for item in posts
+        if str(item.get("slug") or "").lower() == slug
     ), None)
     if post is None:
-        return None
-    try:
-        if canonicalise_url(str(post.get("link") or "")) != canonicalise_url(url):
-            return None
-    except ValueError:
-        return None
+        return None, "slugMismatch"
+    if not _wordpress_link_matches(str(post.get("link") or ""), url):
+        return None, "linkMismatch"
     content = post.get("content")
     content_html = content.get("rendered") if isinstance(content, dict) else ""
     if not isinstance(content_html, str) or not content_html:
-        return None
+        return None, "noContent"
     if len(content_html) > WORDPRESS_REST_MAX_CONTENT_CHARS:
-        return None
+        return None, "noContent"
 
     enriched = dict(fallback)
     title = _wordpress_rendered_text(post.get("title"), 300)
@@ -1221,6 +1254,20 @@ def parse_wordpress_rest_post(
         method if method.startswith("wordpress-rest")
         else f"wordpress-rest-{method}"
     )
+    if recipe.get("extractionStatus") not in {"extracted", "partial"}:
+        return None, "extractionMetadata"
+    return recipe, None
+
+
+def parse_wordpress_rest_post(
+    body: bytes | str,
+    source: dict[str, Any],
+    url: str,
+    fallback: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Parse a WP REST posts response into a recipe, or return None."""
+    recipe, _reason = parse_wordpress_rest_post_with_reason(
+        body, source, url, fallback)
     return recipe
 
 
@@ -1231,25 +1278,26 @@ def fetch_wordpress_rest_recipe(
     fallback: dict[str, Any],
     *,
     delay: float,
-) -> dict[str, Any] | None:
+) -> tuple[dict[str, Any] | None, str | None]:
     """Fetch one public WP REST post by slug; FetchError propagates.
 
-    No authentication and the normal CleanRecipe user-agent are used.  The
-    shared fetcher enforces the per-host request delay and response-size
-    cap; the caller handles 429/backoff exactly as for a page fetch.
+    Returns (recipe, no-match reason).  No authentication and the normal
+    CleanRecipe user-agent are used.  The shared fetcher enforces the
+    per-host request delay and response-size cap; the caller handles
+    429/backoff exactly as for a page fetch.
     """
     rest_url = wordpress_rest_url(url, source)
     if not rest_url:
-        return None
+        return None, "slugMismatch"
     body, final_url, not_modified = fetcher.fetch(
         rest_url, accept="application/json", retries=1, delay=delay,
         conditional=False,
     )
     if not_modified:
-        return None
+        return None, "empty"
     if _normalised_host(final_url) != _normalised_host(rest_url):
-        return None
-    return parse_wordpress_rest_post(body, source, url, fallback)
+        return None, "linkMismatch"
+    return parse_wordpress_rest_post_with_reason(body, source, url, fallback)
 
 
 QUANTITY_PATTERN = re.compile(
@@ -1991,6 +2039,9 @@ def index_source(
         "wordpressRest": {
             "attempts": 0, "extracted": 0, "partial": 0,
             "noMatch": 0, "errors": 0,
+            "noMatchReasons": {
+                reason: 0 for reason in WORDPRESS_REST_NO_MATCH_REASONS
+            },
         },
     }
     errors: list[str] = []
@@ -2335,15 +2386,25 @@ def index_source(
                         # same 429 stop/backoff handling as a page fetch.
                         rest_health = health["wordpressRest"]
                         rest_health["attempts"] += 1
+
+                        def record_no_match(reason: str | None) -> None:
+                            rest_health["noMatch"] += 1
+                            reasons = rest_health.setdefault(
+                                "noMatchReasons", {})
+                            key = reason if reason in (
+                                WORDPRESS_REST_NO_MATCH_REASONS) else "empty"
+                            reasons[key] = reasons.get(key, 0) + 1
+
                         try:
-                            rest_recipe = fetch_wordpress_rest_recipe(
-                                fetcher, source, fallback["url"],
-                                {**fallback, **recipe}, delay=delay,
-                            )
+                            rest_recipe, rest_reason = (
+                                fetch_wordpress_rest_recipe(
+                                    fetcher, source, fallback["url"],
+                                    {**fallback, **recipe}, delay=delay,
+                                ))
                         except Exception as rest_error:
                             rest_status = getattr(rest_error, "status", None)
                             if rest_status == 404:
-                                rest_health["noMatch"] += 1
+                                record_no_match("empty")
                             elif rest_status in {401, 403, 429}:
                                 rest_health["errors"] += 1
                                 http_status = rest_status
@@ -2377,8 +2438,12 @@ def index_source(
                                     else "partial"
                                 )
                                 rest_health[status_key] += 1
+                            elif rest_recipe:
+                                # Extracted/partial but no richer than the
+                                # page record, so it was not adopted.
+                                record_no_match("extractionMetadata")
                             else:
-                                rest_health["noMatch"] += 1
+                                record_no_match(rest_reason)
             recipe["lastCheckedAt"] = started
             if not recipe.get("lastError"):
                 recipe.pop("lastError", None)
