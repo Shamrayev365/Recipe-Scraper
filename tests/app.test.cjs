@@ -3,7 +3,8 @@ const assert = require("node:assert/strict");
 const {
   convertIngredient, convertMethodTemperature, isHttpsUrl,
   normaliseDataPayload, mergeRecipeBody, validateImportPayload,
-  mergeImportedRecipes, sanitiseImportedRecipe, bookmarkletMain, BOOKMARKLET_CODE
+  mergeImportedRecipes, sanitiseImportedRecipe, bookmarkletMain, BOOKMARKLET_CODE,
+  parseShoppingIngredient, aggregateShoppingList, bringListPayload, BRING_DEEPLINK_URL
 } = require("../assets/app.js");
 
 test("metric conversion and scaling", () => {
@@ -154,4 +155,74 @@ test("bookmarklet falls back to page metadata", () => {
   assert.equal(recipe.title, "Some Recipe | Allrecipes");
   assert.equal(recipe.image, "https://www.allrecipes.com/photo.jpg");
   assert.deepEqual(recipe.ingredients, []);
+});
+
+test("shopping aggregation: tins, grams and multipliers total up", () => {
+  const items = aggregateShoppingList([
+    { title: "Curry", multiplier: 1, ingredients: ["400g tin chickpeas"] },
+    { title: "Stew", multiplier: 2, ingredients: ["100g chickpeas"] },
+    { title: "Soup", multiplier: 1, ingredients: ["1 can chickpeas (400g)"] },
+    { title: "Salad", multiplier: 1, ingredients: ["1 x 400g tin chickpeas, drained"] }
+  ]);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].line, "1.4 kg chickpeas");
+  assert.equal(items[0].contributions.length, 4);
+  const two = aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: ["400g tin chickpeas"] },
+    { title: "B", multiplier: 1, ingredients: ["200g chickpeas"] }
+  ]);
+  assert.equal(two[0].line, "600 g chickpeas");
+});
+
+test("shopping aggregation: fractions, volume, spoons and counts", () => {
+  const items = aggregateShoppingList([
+    { title: "A", multiplier: 2, ingredients: [
+      "1/2 tsp chilli flakes", "1 1/2 cups plain flour", "250ml oat milk",
+      "2 cloves garlic", "1 onion, finely chopped", "2 tbsp olive oil"] },
+    { title: "B", multiplier: 1, ingredients: [
+      "½ tsp chilli flakes", "500ml oat milk", "3 cloves garlic",
+      "2 onions", "1 tbsp olive oil", "half a lemon"] }
+  ]);
+  const lines = items.map(item => item.line);
+  assert.ok(lines.includes("1.5 tsp chilli flake"), lines.join(", "));
+  assert.ok(lines.includes("360 g plain flour"), lines.join(", "));
+  assert.ok(lines.includes("1 l oat milk"), lines.join(", "));
+  assert.ok(lines.includes("7 cloves garlic"), lines.join(", "));
+  assert.ok(lines.includes("4 onions"), lines.join(", "));
+  assert.ok(lines.includes("5 tbsp olive oil"), lines.join(", "));
+  assert.ok(lines.includes("0.5 lemon"), lines.join(", "));
+});
+
+test("shopping aggregation: no-quantity grouping and distinct ingredients", () => {
+  const items = aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: [
+      "salt to taste", "100g chickpea flour", "400g chopped tomatoes",
+      "For the sauce:", "Sauce: 200g chickpeas"] },
+    { title: "B", multiplier: 1, ingredients: [
+      "salt", "400g tomatoes", "200g chickpeas", "1 red onion", "1 onion"] }
+  ], ["500g potatoes", "washing-up liquid"]);
+  const lines = items.map(item => item.line);
+  assert.ok(lines.includes("salt, as needed"), lines.join(", "));
+  assert.equal(items.find(item => item.line.startsWith("salt")).contributions.length, 2);
+  assert.ok(lines.includes("100 g chickpea flour"), lines.join(", "));
+  assert.ok(lines.includes("400 g chickpeas"), lines.join(", "));
+  assert.ok(lines.includes("400 g chopped tomatoes"), lines.join(", "));
+  assert.ok(lines.includes("400 g tomatoes"), lines.join(", "));
+  assert.ok(lines.includes("1 red onion"), lines.join(", "));
+  assert.ok(lines.includes("1 onion"), lines.join(", "));
+  assert.ok(lines.includes("500 g potatoes"), lines.join(", "));
+  assert.ok(lines.includes("washing-up liquid, as needed"), lines.join(", "));
+  assert.equal(parseShoppingIngredient("For the dressing:"), null);
+});
+
+test("Bring payload and deeplink", () => {
+  const items = aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: ["600g chickpeas"] }]);
+  assert.deepEqual(bringListPayload(items), {
+    schemaVersion: 1, title: "CleanRecipe shopping list",
+    items: ["600 g chickpeas"] });
+  assert.ok(BRING_DEEPLINK_URL.startsWith(
+    "https://api.getbring.com/rest/bringrecipes/deeplink?url="));
+  assert.ok(BRING_DEEPLINK_URL.includes(
+    encodeURIComponent("https://shamrayev365.github.io/Recipe-Scraper/data/bring-shopping-list.html")));
 });

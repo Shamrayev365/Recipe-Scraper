@@ -10,6 +10,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from add_source_from_issue import add_source, parse_issue_body  # noqa: E402
 from import_recipe_from_issue import import_recipes, parse_issue_body as parse_import_issue_body  # noqa: E402
+from publish_bring_list_from_issue import (  # noqa: E402
+    parse_issue_body as parse_bring_issue_body,
+    publish as publish_bring_list,
+    render_html as render_bring_html,
+    validate_payload as validate_bring_payload,
+)
 from indexer import (  # noqa: E402
     Fetcher,
     apply_imported_health,
@@ -388,6 +394,9 @@ class AddSourceTests(unittest.TestCase):
             added, source = add_source(path, fields)
             self.assertTrue(added)
             self.assertEqual(source["id"], "example-kitchen")
+            # New sources get the full cascade by default.
+            self.assertTrue(source["wordpressRest"])
+            self.assertTrue(source["prioritiseMetadataRetries"])
             added_again, _ = add_source(path, fields)
             self.assertFalse(added_again)
 
@@ -955,8 +964,11 @@ class WordPressRestTests(unittest.TestCase):
             "invented-bean-bake")
         self.assertEqual(wordpress_rest_slug(
             "https://other.example.com/invented-bean-bake", self.SOURCE), "")
+        # Nested permalinks (e.g. School Night Vegan /home/<slug>) use the
+        # final segment; the canonical-link check still guards adoption.
         self.assertEqual(wordpress_rest_slug(
-            "https://www.example.com/recipes/invented-bean-bake", self.SOURCE), "")
+            "https://www.example.com/home/invented-bean-bake", self.SOURCE),
+            "invented-bean-bake")
         self.assertEqual(wordpress_rest_slug(
             "https://www.example.com/invented_bean_bake", self.SOURCE), "")
         rest_url = wordpress_rest_url(self.URL, self.SOURCE)
@@ -1103,12 +1115,18 @@ class WordPressRestTests(unittest.TestCase):
         self.assertEqual(health["blocked"], 1)
         self.assertEqual(health["wordpressRest"]["errors"], 1)
 
-    def test_only_lazy_cat_kitchen_opts_in(self):
+    def test_wordpress_blog_sources_opt_in(self):
         sources = json.loads(
             (Path(__file__).resolve().parents[1] / "data" / "sources.json").read_text())
         opted_in = [item["id"] for item in sources["sources"]
                     if item.get("wordpressRest")]
-        self.assertEqual(opted_in, ["lazy-cat-kitchen"])
+        # WordPress blogs get the REST cascade step; blocked sources
+        # (Allrecipes, Serious Eats), BBC and the rate-limited sources
+        # (Vegan Richa, Easy Cheesy Vegetarian) deliberately do not.
+        self.assertEqual(opted_in, [
+            "connoisseurus-veg", "lazy-cat-kitchen", "madeleine-olivia",
+            "minimalist-baker", "rainbow-plant-life", "school-night-vegan",
+            "the-cozy-cook"])
         lazy = next(item for item in sources["sources"]
                     if item["id"] == "lazy-cat-kitchen")
         self.assertTrue(lazy["prioritiseMetadataRetries"])
@@ -1358,3 +1376,52 @@ class BlockedSourceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BringListTests(unittest.TestCase):
+    def test_validate_and_render(self):
+        title, items = validate_bring_payload({
+            "schemaVersion": 1, "title": "Weekly shop",
+            "items": ["600 g chickpeas", "600 g chickpeas", "2 onions"]})
+        self.assertEqual(title, "Weekly shop")
+        self.assertEqual(items, ["600 g chickpeas", "2 onions"])
+        page = render_bring_html(title, items)
+        start = page.index("{")
+        recipe = json.loads(page[start:page.index("</script>")])
+        self.assertEqual(recipe["@type"], "Recipe")
+        self.assertEqual(recipe["recipeIngredient"], items)
+
+    def test_validation_rejects_bad_payloads(self):
+        for payload in (
+                {"schemaVersion": 2, "items": ["x"]},
+                {"schemaVersion": 1, "items": []},
+                {"schemaVersion": 1, "items": ["x"] * 201},
+                {"schemaVersion": 1, "items": [42]},
+                {"schemaVersion": 1, "items": ["x" * 201]},
+                {"schemaVersion": 1, "items": ["  "]},
+        ):
+            with self.assertRaises(ValueError):
+                validate_bring_payload(payload)
+
+    def test_markup_is_stripped_and_escaped(self):
+        _title, items = validate_bring_payload({
+            "schemaVersion": 1,
+            "items": ["<script>alert(1)</script> 600 g chickpeas"]})
+        self.assertEqual(items, ["alert(1) 600 g chickpeas"])
+        page = render_bring_html('A "quoted" <title>', ["a & b </script>"])
+        self.assertNotIn("</script>\n  <ul>", page.replace(
+            "\\u003c/script>", ""))
+        self.assertIn("a &amp; b", page)
+        self.assertIn("\\u003c/script>", page)
+
+    def test_publish_from_issue_body(self):
+        body = "Publish.\n```json\n" + json.dumps({
+            "schemaVersion": 1, "items": ["600 g chickpeas"]}) + "\n```"
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "data" / "bring-shopping-list.html"
+            title, count = publish_bring_list(
+                output, parse_bring_issue_body(body))
+            self.assertEqual((title, count), ("CleanRecipe shopping list", 1))
+            self.assertIn("600 g chickpeas", output.read_text(encoding="utf-8"))
+        with self.assertRaises(ValueError):
+            parse_bring_issue_body("no json here")

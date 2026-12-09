@@ -85,6 +85,15 @@ def add_source(sources_path: Path, fields: dict[str, str]) -> tuple[bool, dict]:
         "sitemapUrlLimit": 5000,
         "sitemapFileLimit": 100,
         "pendingUrlLimit": 10000,
+        # New sources get the full extraction cascade by default: if a
+        # successfully fetched page still yields only metadata/partial
+        # data, the indexer tries the public WordPress REST post (host,
+        # slug and canonical link validated; never used to bypass
+        # 401/403/429 blocks), and due metadata retries are prioritised
+        # over unseen backfill so known recipes gain full text promptly.
+        # Both are harmless no-ops on non-WordPress sites.
+        "wordpressRest": True,
+        "prioritiseMetadataRetries": True,
     }
     sources.append(source)
     sources.sort(key=lambda item: item.get("name", "").lower())

@@ -83,7 +83,8 @@
       "siteUrl": "https://www.connoisseurusveg.com",
       "sitemapFileLimit": 100,
       "sitemapUrlLimit": 5000,
-      "sitemapUrls": []
+      "sitemapUrls": [],
+      "wordpressRest": true
     },
     {
       "enabled": true,
@@ -182,7 +183,8 @@
       "sitemapUrlLimit": 5000,
       "sitemapUrls": [
         "https://madeleineolivia.co.uk/sitemap_index.xml"
-      ]
+      ],
+      "wordpressRest": true
     },
     {
       "enabled": true,
@@ -214,7 +216,8 @@
       "sitemapUrlLimit": 5000,
       "sitemapUrls": [
         "https://minimalistbaker.com/sitemap_index.xml"
-      ]
+      ],
+      "wordpressRest": true
     },
     {
       "enabled": true,
@@ -246,7 +249,8 @@
       "sitemapUrlLimit": 5000,
       "sitemapUrls": [
         "https://rainbowplantlife.com/sitemap_index.xml"
-      ]
+      ],
+      "wordpressRest": true
     },
     {
       "enabled": true,
@@ -280,7 +284,8 @@
       "sitemapUrlLimit": 5000,
       "sitemapUrls": [
         "https://schoolnightvegan.com/sitemap_index.xml"
-      ]
+      ],
+      "wordpressRest": true
     },
     {
       "enabled": true,
@@ -333,7 +338,8 @@
       "siteUrl": "https://thecozycook.com",
       "sitemapFileLimit": 100,
       "sitemapUrlLimit": 5000,
-      "sitemapUrls": []
+      "sitemapUrls": [],
+      "wordpressRest": true
     },
     {
       "enabled": true,

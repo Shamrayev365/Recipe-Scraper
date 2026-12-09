@@ -1108,7 +1108,8 @@ def wordpress_rest_slug(url: str, source: dict[str, Any]) -> str:
     """Return the validated post slug for an opt-in WordPress source.
 
     The recipe URL must be on the configured site host (ignoring a leading
-    ``www.``) and its final path segment must be a plain WordPress slug.
+    ``www.``) and every path segment must be a plain WordPress slug; the
+    slug itself is the final segment.
     Anything else returns ``""`` so the caller simply skips the fallback.
     """
     try:
@@ -1119,13 +1120,19 @@ def wordpress_rest_slug(url: str, source: dict[str, Any]) -> str:
     if _normalised_host(recipe_url) != _normalised_host(site_url):
         return ""
     path = urllib.parse.urlsplit(recipe_url).path.strip("/")
-    if not path or "/" in path:
-        # Lazy Cat Kitchen recipes are root-level posts.  Restricting the
-        # fallback to a single segment avoids guessing slugs for nested
-        # permalink structures on any future opt-in source.
+    if not path:
         return ""
-    slug = urllib.parse.unquote(path).lower()
-    return slug if WORDPRESS_REST_SLUG_PATTERN.fullmatch(slug) else ""
+    segments = [urllib.parse.unquote(segment).lower()
+                for segment in path.split("/")]
+    # Recipes may sit under a permalink prefix (School Night Vegan uses
+    # /home/<slug>), so the slug is the final segment.  Every segment must
+    # look like a plain slug, and the REST post's canonical link must still
+    # match the full recipe path exactly before anything is adopted, so a
+    # wrong guess can only ever be a no-match.
+    if any(not WORDPRESS_REST_SLUG_PATTERN.fullmatch(segment)
+           for segment in segments):
+        return ""
+    return segments[-1]
 
 
 def wordpress_rest_url(url: str, source: dict[str, Any]) -> str:

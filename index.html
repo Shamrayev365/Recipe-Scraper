@@ -15,6 +15,7 @@
       <a class="brand" href="#/">CleanRecipe</a>
       <nav aria-label="Main">
         <a href="#/">Search</a>
+        <a href="#/meal-plan">Meal Planning &amp; Shopping List</a>
         <a href="#/sources">Sources</a>
       </nav>
     </div>
@@ -94,6 +95,7 @@
           </fieldset>
           <label class="toggle"><input id="metric-toggle" type="checkbox" checked> Metric quantities</label>
           <button id="print-button" type="button">Print recipe</button>
+          <button id="add-to-plan-button" type="button">Add to meal plan</button>
         </div>
 
         <div id="metadata-warning" class="notice" hidden>
@@ -112,6 +114,68 @@
           </section>
         </div>
       </article>
+    </section>
+
+
+    <section id="meal-view" aria-labelledby="meal-heading" hidden>
+      <div class="hero">
+        <h1 id="meal-heading">Meal Planning &amp; Shopping List</h1>
+        <p>Add dishes from search or a recipe page. Quantities are scaled by
+           each dish’s multiplier and combined into one shopping list, so two
+           dishes needing chickpeas total up instead of listing twice. The
+           plan is saved in this browser.</p>
+      </div>
+
+      <div class="sources-layout">
+        <section class="panel" aria-labelledby="plan-heading">
+          <h2 id="plan-heading">Planned dishes</h2>
+          <p id="plan-empty" class="hint">No dishes yet. Use “Add to meal plan”
+             on a search result or recipe page.</p>
+          <div id="plan-list"></div>
+          <div class="button-row">
+            <button id="clear-plan" type="button" class="secondary">Clear plan</button>
+          </div>
+          <h3>Add an item manually</h3>
+          <form id="manual-item-form">
+            <label class="field"><span>Item (quantity optional)</span>
+              <input id="manual-item-input" maxlength="200" placeholder="500g potatoes">
+            </label>
+            <button type="submit">Add item</button>
+          </form>
+          <div id="manual-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="shopping-heading">
+          <h2 id="shopping-heading">Shopping list</h2>
+          <p class="hint">Untick anything already in the cupboard; unticked
+             items are left out of the copied and published list.</p>
+          <div id="shopping-list"></div>
+          <p id="shopping-empty" class="hint">Nothing to buy yet.</p>
+          <div class="button-row">
+            <button id="copy-shopping-list" type="button" class="secondary">Copy list as text</button>
+          </div>
+
+          <h3>Import into Bring</h3>
+          <p>Bring cannot accept items pushed directly, so CleanRecipe
+             publishes the list as a public page that Bring reads:</p>
+          <ol>
+            <li>Choose <strong>Publish list for Bring</strong> and submit the
+                prefilled GitHub issue it opens.</li>
+            <li>Wait a minute or two for the list page to deploy.</li>
+            <li>Choose <strong>Import into Bring</strong> and confirm the
+                items in the Bring app.</li>
+          </ol>
+          <div class="button-row">
+            <button id="publish-bring-list" type="button">Publish list for Bring</button>
+            <a id="bring-import-link" class="bookmarklet-link" target="_blank"
+               rel="noopener noreferrer">Import into Bring</a>
+          </div>
+          <p class="hint">Publishing makes this shopping list visible at a
+             public CleanRecipe page until you publish a different list.
+             Only publish lists you are happy to share.</p>
+          <p id="meal-message" role="status" aria-live="polite"></p>
+        </section>
+      </div>
     </section>
 
     <section id="sources-view" aria-labelledby="sources-heading" hidden>

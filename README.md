@@ -79,10 +79,13 @@ Starting sources are BBC Good Food, Serious Eats, Allrecipes, The Cozy Cook
 and Connoisseurus Veg (retained from the earlier version of the app).
 Vegetarian/vegan expansion sources added after audit are School Night Vegan
 and Lazy Cat Kitchen (75 candidates/run each; Lazy Cat prioritises due
-metadata retries and opts in to the WordPress REST fallback below), Rainbow Plant Life,
-Minimalist Baker and Madeleine Olivia (50 each), plus Vegan Richa and Easy
-Cheesy Vegetarian (25 each with longer request delays after HTTP 429 rate
-limiting in the first live run).
+metadata retries), Rainbow Plant Life, Minimalist Baker and Madeleine
+Olivia (50 each), plus Vegan Richa and Easy Cheesy Vegetarian (25 each with
+longer request delays after HTTP 429 rate limiting in the first live run).
+All of the WordPress-blog sources except the two rate-limited ones opt in
+to the WordPress REST cascade step below; Vegan Richa and Easy Cheesy
+Vegetarian stay opted out so the fallback's extra requests cannot worsen
+their HTTP 429s.
 
 ## GitHub setup
 
@@ -95,9 +98,10 @@ After this code reaches `main`, check these repository settings once:
    recipe data; the source-approval workflow needs it to commit
    `data/sources.json` and comment on the issue.
 3. Optionally create the labels `add-source`, `add-source-approved`,
-   `import-recipe` and `import-recipe-approved`. The app submission links use
-   `add-source` / `import-recipe`; only a repository collaborator should
-   apply the `-approved` labels.
+   `import-recipe`, `import-recipe-approved` and `bring-list`. The app
+   submission links use `add-source` / `import-recipe` / `bring-list`; only
+   a repository collaborator should apply the `-approved` labels, and the
+   Bring workflow only publishes issues opened by the repository owner.
 4. Run **Actions → Index recipes and deploy → Run workflow** for the first
    index. It also runs daily at 05:17 UTC.
 
@@ -125,6 +129,15 @@ RSS/Atom feed advertised by the homepage and sitemaps advertised in
 `robots.txt`. Sources may also configure `sitemapUrls` plus
 `sitemapIncludePatterns`/`sitemapExcludePatterns` to traverse only
 recipe child sitemaps.
+
+New permanent sources are added with `"wordpressRest": true` and
+`"prioritiseMetadataRetries": true` by default, so they get the full
+extraction cascade below without further configuration. Both are safe
+no-ops where they do not apply: the REST step only runs after a successful
+page fetch that still yields metadata/partial data (it never bypasses
+401/403/429 blocks), validates host, slug and canonical link, and shares
+the source's delay, budget and rate-limit stops; metadata-retry priority
+simply reprocesses known metadata-only recipes before unseen backfill.
 
 ## Capturing blocked recipes (Allrecipes and Serious Eats)
 
@@ -165,6 +178,54 @@ use; there is deliberately no empty seed file). The indexer merges imported
 recipes into the catalogue, search index, shards and source health on its
 next run, preserves them against later blocked/metadata fetches, and does
 not refetch them from the blocked source.
+
+## Meal Planning & Shopping List
+
+The **Meal Planning & Shopping List** page builds a weekly shopping list
+from planned dishes. Add a dish from search results or from its recipe
+page (which uses the multiplier currently selected there); the dish's
+ingredients are snapshotted into this browser's local storage, so the plan
+survives index updates. Each dish's multiplier can be adjusted, dishes and
+manual items can be removed, and the whole plan can be cleared.
+
+Quantities are aggregated across dishes accounting for multipliers:
+integers, decimals, fractions, mixed numbers and ranges (shopped at the
+upper end) are parsed, converted to metric, and summed by normalised
+ingredient within a unit family — mass in grams/kilograms, volume in
+millilitres/litres, spoons in teaspoons/tablespoons, and count units
+(cloves, tins, onions) only with the same unit. A tin or can with a known
+weight counts as that weight, so `400g tin chickpeas` plus `200g
+chickpeas` totals `600 g chickpeas`. Preparation notes after commas are
+stripped and names singularised for matching, without merging distinct
+ingredients (chickpea flour stays separate from chickpeas, chopped
+tomatoes from tomatoes). Quantity-free lines are grouped as "as needed".
+Each list item shows which dishes contributed to it, and items can be
+unticked (already in the cupboard) to leave them out of the copied or
+published list. Manual items can be added and the list copied as text.
+
+### Import into Bring
+
+Bring has no public API for pushing shopping-list items. Its deeplink
+(`https://api.getbring.com/rest/bringrecipes/deeplink?url=...&source=web`)
+fetches a public page and parses schema.org `Recipe` JSON-LD
+`recipeIngredient` lines, so the aggregated list is published as such a
+page first:
+
+1. **Publish list for Bring** opens a prefilled GitHub issue (label
+   `bring-list`) containing the aggregated items as JSON; submit it. Lists
+   too large for a prefilled link are copied for pasting into the issue.
+2. `.github/workflows/bring-list.yml` runs only for `bring-list` issues
+   opened by the repository owner. It validates/sanitises the payload with
+   `scripts/publish_bring_list_from_issue.py`, writes
+   `data/bring-shopping-list.html` (copied into the Pages deployment like
+   the rest of `data/`), commits without `[skip ci]` so Pages redeploys,
+   then comments and closes the issue.
+3. After a minute or two for deployment, **Import into Bring** opens the
+   Bring deeplink for the published page; confirm the items in the app.
+
+Publishing makes the list visible at a public page until a different list
+is published, so only publish lists you are happy to share. Bring import
+itself can only be verified on a phone with the Bring app installed.
 
 ## Local development
 
@@ -212,26 +273,34 @@ Extraction is attempted in this order:
    Ingredients and Method/Instructions headings with list items and nearby
    yield/prep/cooking context (for Lazy Cat Kitchen-style cards without
    extractable schema, including duplicated mobile/desktop headers and
-   section labels).
-6. For sources that explicitly opt in with `"wordpressRest": true`
-   (currently only Lazy Cat Kitchen), if the page fetch still yields
-   metadata/partial, the public WordPress REST post is fetched by slug and
-   its `content.rendered` is run through the same extractors. This exists
-   because GitHub Actions receives Lazy Cat pages without the recipe card,
-   while the REST post content contains it; robots.txt does not disallow
-   `/wp-json/`. The fallback uses no authentication, validates host, slug
-   and canonical link, caps content size, and shares the source's request
-   delay, candidate budget and HTTP 429 stop/backoff. The post `link` is
-   compared with the recipe URL ignoring a `www.` host prefix (exact slug
-   and path still required). Source health records `wordpressRest`
-   attempt/extracted/partial/no-match/error counts, with no-matches split
-   into `noMatchReasons` (`empty`, `slugMismatch`, `linkMismatch`,
-   `noContent`, `extractionMetadata`), plus `contentDiagnostics` counts
-   (headings, sections, class card, list items) over the REST content
-   received. The card parser also recovers from malformed markup in that
-   content, such as Lazy Cat Kitchen's print-icon `/>/svg>` close, instead
-   of discarding every block after it.
-7. Metadata-only fallback with a link to the original recipe.
+   section labels). The card parser recovers from malformed markup, such
+   as Lazy Cat Kitchen's print-icon `/>/svg>` close, instead of discarding
+   every block after it.
+6. WordPress REST fallback, for sources with `"wordpressRest": true`
+   (the default for newly added sources, and enabled for the existing
+   WordPress blogs Connoisseurus Veg, The Cozy Cook, School Night Vegan,
+   Lazy Cat Kitchen, Rainbow Plant Life, Minimalist Baker and Madeleine
+   Olivia). If a successfully fetched page still yields metadata/partial
+   data, the public WordPress REST post is fetched by slug — the final URL
+   path segment, so nested permalinks such as School Night Vegan's
+   `/home/<slug>` work — and its `content.rendered` is run through the
+   same extractors. This exists because GitHub Actions sometimes receives
+   pages without the recipe card (Lazy Cat Kitchen), while the REST post
+   content contains it; robots.txt does not disallow `/wp-json/`. The
+   fallback uses no authentication, validates host, slug and canonical
+   link (exact path, ignoring a `www.` host prefix), caps content size,
+   and shares the source's request delay, candidate budget and HTTP 429
+   stop/backoff. It is deliberately not enabled for BBC Good Food,
+   Allrecipes or Serious Eats (not WordPress blogs; the latter two block
+   automated access), nor for Vegan Richa and Easy Cheesy Vegetarian,
+   whose repeated HTTP 429s extra requests could worsen. Source health
+   records `wordpressRest` attempt/extracted/partial/no-match/error
+   counts, with no-matches split into `noMatchReasons` (`empty`,
+   `slugMismatch`, `linkMismatch`, `noContent`, `extractionMetadata`),
+   plus `contentDiagnostics` counts over the REST content received.
+7. Metadata-only fallback with a link to the original recipe. For sources
+   that block automated access outright (HTTP 403), the browser-capture
+   bookmarklet above is the route in; CleanRecipe does not evade blocks.
 
 Fetches advertise and decode `gzip`/`deflate` bodies (urllib does not
 decompress automatically). Source health records `domCardDiagnostics`
@@ -265,6 +334,10 @@ them as a finding aid rather than an allergen guarantee.
 - `scripts/indexer.py` — scheduled indexer/extractor.
 - `scripts/add_source_from_issue.py` — approved-source automation.
 - `scripts/import_recipe_from_issue.py` — approved captured-recipe import.
-- `.github/workflows/` — indexing, Pages deployment, source approval and
-  captured-recipe import.
+- `scripts/publish_bring_list_from_issue.py` — publishes the aggregated
+  shopping list page for Bring import.
+- `data/bring-shopping-list.html` — published shopping list (created by
+  the Bring workflow; absent until first publish).
+- `.github/workflows/` — indexing, Pages deployment, source approval,
+  captured-recipe import and Bring list publishing.
 - `index.js` — retained legacy note; the former Cloudflare open proxy is gone.
