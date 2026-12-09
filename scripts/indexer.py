@@ -631,8 +631,6 @@ class _RecipeCardParser(HTMLParser):
                 frame["text"].append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in {"script", "style", "noscript", "svg"} and self._ignored_depth:
-            self._ignored_depth -= 1
         for index in range(len(self.stack) - 1, -1, -1):
             if self.stack[index]["tag"] == tag:
                 while len(self.stack) > index:
@@ -641,6 +639,14 @@ class _RecipeCardParser(HTMLParser):
 
     def _close_top(self) -> None:
         frame = self.stack.pop()
+        if frame["tag"] in {"script", "style", "noscript", "svg"}:
+            # Decrement here, not in handle_endtag: real Lazy Cat Kitchen
+            # card markup contains a malformed ``/>/svg>`` (missing ``<``),
+            # so the svg end tag never arrives and the frame is only popped
+            # when an ancestor (``</a>``) closes.  Decrementing only on the
+            # svg end tag leaked the ignored depth and discarded every
+            # block after the print icon, including the whole recipe card.
+            self._ignored_depth = max(0, self._ignored_depth - 1)
         if frame["ignored"] or frame["tag"] not in self._BLOCK_TAGS:
             return
         text = clean_text(" ".join(frame["text"]))
@@ -1183,42 +1189,47 @@ def parse_wordpress_rest_post_with_reason(
     source: dict[str, Any],
     url: str,
     fallback: dict[str, Any],
-) -> tuple[dict[str, Any] | None, str | None]:
-    """Parse a WP REST posts response, returning (recipe, no-match reason).
+) -> tuple[dict[str, Any] | None, str | None, dict[str, int] | None]:
+    """Parse a WP REST posts response.
 
-    Only an exact slug match whose ``link`` is the recipe URL (ignoring a
-    ``www.`` host prefix) is accepted.  ``content.rendered`` is size-capped
-    and run through the same extractors as a normal page, so the guarded
-    DOM/class recipe-card fallback applies unchanged.  A recipe that still
-    extracts as metadata-only is reported as ``extractionMetadata`` rather
-    than returned, so the caller does not count it as a match.
+    Returns (recipe, no-match reason, content diagnostics).  Only an exact
+    slug match whose ``link`` is the recipe URL (ignoring a ``www.`` host
+    prefix) is accepted.  ``content.rendered`` is size-capped and run
+    through the same extractors as a normal page, so the guarded DOM/class
+    recipe-card fallback applies unchanged.  A recipe that still extracts
+    as metadata-only is reported as ``extractionMetadata`` rather than
+    returned, so the caller does not count it as a match.  Diagnostics are
+    ``dom_card_diagnostics`` counts over the REST content (headings,
+    sections, class card, list items), so source health proves the shape
+    of the content Actions actually received.
     """
     slug = wordpress_rest_slug(url, source)
     if not slug:
-        return None, "slugMismatch"
+        return None, "slugMismatch", None
     try:
         payload = json.loads(body.decode("utf-8", "replace")
                              if isinstance(body, bytes) else body)
     except (json.JSONDecodeError, TypeError, ValueError):
-        return None, "empty"
+        return None, "empty", None
     posts = payload if isinstance(payload, list) else [payload]
     posts = [item for item in posts[:5] if isinstance(item, dict)]
     if not posts:
-        return None, "empty"
+        return None, "empty", None
     post = next((
         item for item in posts
         if str(item.get("slug") or "").lower() == slug
     ), None)
     if post is None:
-        return None, "slugMismatch"
+        return None, "slugMismatch", None
     if not _wordpress_link_matches(str(post.get("link") or ""), url):
-        return None, "linkMismatch"
+        return None, "linkMismatch", None
     content = post.get("content")
     content_html = content.get("rendered") if isinstance(content, dict) else ""
     if not isinstance(content_html, str) or not content_html:
-        return None, "noContent"
+        return None, "noContent", None
     if len(content_html) > WORDPRESS_REST_MAX_CONTENT_CHARS:
-        return None, "noContent"
+        return None, "noContent", None
+    diagnostics = dom_card_diagnostics(content_html)
 
     enriched = dict(fallback)
     title = _wordpress_rendered_text(post.get("title"), 300)
@@ -1255,8 +1266,8 @@ def parse_wordpress_rest_post_with_reason(
         else f"wordpress-rest-{method}"
     )
     if recipe.get("extractionStatus") not in {"extracted", "partial"}:
-        return None, "extractionMetadata"
-    return recipe, None
+        return None, "extractionMetadata", diagnostics
+    return recipe, None, diagnostics
 
 
 def parse_wordpress_rest_post(
@@ -1266,7 +1277,7 @@ def parse_wordpress_rest_post(
     fallback: dict[str, Any],
 ) -> dict[str, Any] | None:
     """Parse a WP REST posts response into a recipe, or return None."""
-    recipe, _reason = parse_wordpress_rest_post_with_reason(
+    recipe, _reason, _diagnostics = parse_wordpress_rest_post_with_reason(
         body, source, url, fallback)
     return recipe
 
@@ -1278,25 +1289,25 @@ def fetch_wordpress_rest_recipe(
     fallback: dict[str, Any],
     *,
     delay: float,
-) -> tuple[dict[str, Any] | None, str | None]:
+) -> tuple[dict[str, Any] | None, str | None, dict[str, int] | None]:
     """Fetch one public WP REST post by slug; FetchError propagates.
 
-    Returns (recipe, no-match reason).  No authentication and the normal
-    CleanRecipe user-agent are used.  The shared fetcher enforces the
-    per-host request delay and response-size cap; the caller handles
-    429/backoff exactly as for a page fetch.
+    Returns (recipe, no-match reason, content diagnostics).  No
+    authentication and the normal CleanRecipe user-agent are used.  The
+    shared fetcher enforces the per-host request delay and response-size
+    cap; the caller handles 429/backoff exactly as for a page fetch.
     """
     rest_url = wordpress_rest_url(url, source)
     if not rest_url:
-        return None, "slugMismatch"
+        return None, "slugMismatch", None
     body, final_url, not_modified = fetcher.fetch(
         rest_url, accept="application/json", retries=1, delay=delay,
         conditional=False,
     )
     if not_modified:
-        return None, "empty"
+        return None, "empty", None
     if _normalised_host(final_url) != _normalised_host(rest_url):
-        return None, "linkMismatch"
+        return None, "linkMismatch", None
     return parse_wordpress_rest_post_with_reason(body, source, url, fallback)
 
 
@@ -2042,6 +2053,15 @@ def index_source(
             "noMatchReasons": {
                 reason: 0 for reason in WORDPRESS_REST_NO_MATCH_REASONS
             },
+            # DOM-card shape of the REST content.rendered actually
+            # received, aggregated over attempts with content.  Counts
+            # only; proves whether the card was present in REST content.
+            "contentDiagnostics": {
+                "pages": 0, "ingredientsHeading": 0, "methodHeading": 0,
+                "cardContext": 0, "ingredientSectionItems": 0,
+                "methodSectionItems": 0, "classCard": 0, "listItems": 0,
+                "replacementChars": 0,
+            },
         },
     }
     errors: list[str] = []
@@ -2396,11 +2416,17 @@ def index_source(
                             reasons[key] = reasons.get(key, 0) + 1
 
                         try:
-                            rest_recipe, rest_reason = (
+                            rest_recipe, rest_reason, rest_diagnostics = (
                                 fetch_wordpress_rest_recipe(
                                     fetcher, source, fallback["url"],
                                     {**fallback, **recipe}, delay=delay,
                                 ))
+                            if rest_diagnostics:
+                                content_diagnostics = rest_health.setdefault(
+                                    "contentDiagnostics", {})
+                                for key, value in rest_diagnostics.items():
+                                    content_diagnostics[key] = (
+                                        content_diagnostics.get(key, 0) + value)
                         except Exception as rest_error:
                             rest_status = getattr(rest_error, "status", None)
                             if rest_status == 404:

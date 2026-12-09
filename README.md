@@ -226,7 +226,11 @@ Extraction is attempted in this order:
    and path still required). Source health records `wordpressRest`
    attempt/extracted/partial/no-match/error counts, with no-matches split
    into `noMatchReasons` (`empty`, `slugMismatch`, `linkMismatch`,
-   `noContent`, `extractionMetadata`).
+   `noContent`, `extractionMetadata`), plus `contentDiagnostics` counts
+   (headings, sections, class card, list items) over the REST content
+   received. The card parser also recovers from malformed markup in that
+   content, such as Lazy Cat Kitchen's print-icon `/>/svg>` close, instead
+   of discarding every block after it.
 7. Metadata-only fallback with a link to the original recipe.
 
 Fetches advertise and decode `gzip`/`deflate` bodies (urllib does not

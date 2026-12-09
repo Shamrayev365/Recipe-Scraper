@@ -195,7 +195,12 @@ class ExtractionTests(unittest.TestCase):
         # mobile/desktop yield/times headers with SVG icons and pin/print
         # blocks, div (not heading) INGREDIENTS/METHOD headers, section
         # labels as bare text / paragraphs, NOTES header div.
-        def header(prep_label):
+        def header(prep_label, malformed_svg=False):
+            # Real content.rendered has a malformed print-icon close,
+            # ``/>/svg>`` (missing ``<``), in the mobile header.  The
+            # parser must recover when the enclosing link closes instead
+            # of ignoring every block after it, card included.
+            svg_close = "/svg>" if malformed_svg else "</svg>"
             return f"""<div class="recipe-header">
               <div class="yield"><div class="cooking-icon">
                 <svg><path d="M1 2"/></svg></div>
@@ -212,12 +217,12 @@ class ExtractionTests(unittest.TestCase):
               <div class="pinterest-pin strong"><a href="#">
                 <svg><path d="M1"/></svg><div>PIN</div></a></div>
               <div class="print strong"><a href="?print-version=true">
-                <svg><path d="M1"/></svg><div> PRINT</div></a></div>
+                <svg><path d="M1"/>{svg_close}<div> PRINT</div></a></div>
             </div>"""
         page = f"""<article><p>Intro prose.</p>
         <h4>MORE ABOUT THE INGREDIENTS</h4><p>Notes on invented ingredients.</p>
         <p><div id="recipe-start" class="recipe-inner">
-        {header("PREP")}{header("PREPARATION")}
+        {header("PREP", malformed_svg=True)}{header("PREPARATION")}
         <div class="spacer-bar"></div>
         <div class="mobile-pinterest"><div class="pinterest-pin">
           <a href="#"><svg><path d="M1"/></svg><div>PIN THIS RECIPE</div></a>
@@ -921,6 +926,17 @@ class WordPressRestTests(unittest.TestCase):
         reasons.update(overrides)
         return reasons
 
+    @staticmethod
+    def content_diagnostics(**overrides):
+        diagnostics = {
+            "pages": 0, "ingredientsHeading": 0, "methodHeading": 0,
+            "cardContext": 0, "ingredientSectionItems": 0,
+            "methodSectionItems": 0, "classCard": 0, "listItems": 0,
+            "replacementChars": 0,
+        }
+        diagnostics.update(overrides)
+        return diagnostics
+
     def pages(self, rest_result):
         return {
             "https://example.com/feed":
@@ -970,13 +986,13 @@ class WordPressRestTests(unittest.TestCase):
     def test_www_bare_link_match_and_no_match_reasons(self):
         fallback = dict(FALLBACK, url=self.URL)
         # Post link on the bare host, recipe URL on www (and vice versa).
-        recipe, reason = parse_wordpress_rest_post_with_reason(
+        recipe, reason, _diagnostics = parse_wordpress_rest_post_with_reason(
             self.payload(link="https://example.com/invented-bean-bake/"),
             self.SOURCE, self.URL, fallback)
         self.assertIsNone(reason)
         self.assertEqual(recipe["extractionStatus"], "extracted")
         bare_url = "https://example.com/invented-bean-bake"
-        recipe, reason = parse_wordpress_rest_post_with_reason(
+        recipe, reason, _diagnostics = parse_wordpress_rest_post_with_reason(
             self.payload(), self.SOURCE, bare_url,
             dict(FALLBACK, url=bare_url))
         self.assertIsNone(reason)
@@ -996,10 +1012,27 @@ class WordPressRestTests(unittest.TestCase):
         )
         for body, expected in cases:
             with self.subTest(expected=expected):
-                recipe, reason = parse_wordpress_rest_post_with_reason(
+                recipe, reason, _diagnostics = parse_wordpress_rest_post_with_reason(
                     body, self.SOURCE, self.URL, fallback)
                 self.assertIsNone(recipe)
                 self.assertEqual(reason, expected)
+
+    def test_rest_content_with_malformed_svg_close(self):
+        # Invented content replicating the real structure: a print icon
+        # whose svg close is malformed (``/>/svg>``) before the card.
+        content = (
+            '<div class="print strong"><a href="?print-version=true">'
+            '<svg><path d="M1"/></svg><div> PRINT</div></a></div>'
+            .replace("</svg>", "/svg>") + self.CARD)
+        recipe, reason, diagnostics = parse_wordpress_rest_post_with_reason(
+            self.payload(content={"rendered": content}),
+            self.SOURCE, self.URL, dict(FALLBACK, url=self.URL))
+        self.assertIsNone(reason)
+        self.assertEqual(recipe["extractionStatus"], "extracted")
+        self.assertEqual(diagnostics, self.content_diagnostics(
+            pages=1, ingredientsHeading=1, methodHeading=1,
+            ingredientSectionItems=2, methodSectionItems=2,
+            classCard=1, listItems=4))
 
     def test_index_source_records_no_match_reason(self):
         output, health, _state = index_source(
@@ -1024,6 +1057,10 @@ class WordPressRestTests(unittest.TestCase):
             "attempts": 1, "extracted": 1, "partial": 0,
             "noMatch": 0, "errors": 0,
             "noMatchReasons": self.reasons(),
+            "contentDiagnostics": self.content_diagnostics(
+                pages=1, ingredientsHeading=1, methodHeading=1,
+                ingredientSectionItems=2, methodSectionItems=2,
+                classCard=1, listItems=4),
         })
         self.assertIn(wordpress_rest_url(self.URL, self.SOURCE), fetcher.requested)
 
@@ -1031,15 +1068,18 @@ class WordPressRestTests(unittest.TestCase):
         for rest_result, expected in (
             ("[]", {"attempts": 1, "extracted": 0, "partial": 0,
                     "noMatch": 1, "errors": 0,
-                    "noMatchReasons": self.reasons(empty=1)}),
+                    "noMatchReasons": self.reasons(empty=1),
+                    "contentDiagnostics": self.content_diagnostics()}),
             (FetchError("HTTP 404", 404),
              {"attempts": 1, "extracted": 0, "partial": 0,
               "noMatch": 1, "errors": 0,
-              "noMatchReasons": self.reasons(empty=1)}),
+              "noMatchReasons": self.reasons(empty=1),
+              "contentDiagnostics": self.content_diagnostics()}),
             (FetchError("HTTP 500", 500),
              {"attempts": 1, "extracted": 0, "partial": 0,
               "noMatch": 0, "errors": 1,
-              "noMatchReasons": self.reasons()}),
+              "noMatchReasons": self.reasons(),
+              "contentDiagnostics": self.content_diagnostics()}),
         ):
             with self.subTest(rest_result=rest_result):
                 output, health, _state = index_source(
