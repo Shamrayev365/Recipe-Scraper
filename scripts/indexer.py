@@ -1089,6 +1089,169 @@ def extract_recipe_from_html(html_text: str, fallback: dict[str, Any]) -> dict[s
     return recipe
 
 
+WORDPRESS_REST_MAX_CONTENT_CHARS = 2_000_000
+WORDPRESS_REST_SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{0,199}$")
+
+
+def _normalised_host(value: str) -> str:
+    host = (urllib.parse.urlsplit(value).hostname or "").lower()
+    return host.removeprefix("www.")
+
+
+def wordpress_rest_slug(url: str, source: dict[str, Any]) -> str:
+    """Return the validated post slug for an opt-in WordPress source.
+
+    The recipe URL must be on the configured site host (ignoring a leading
+    ``www.``) and its final path segment must be a plain WordPress slug.
+    Anything else returns ``""`` so the caller simply skips the fallback.
+    """
+    try:
+        recipe_url = canonicalise_url(url)
+        site_url = validate_https_url(str(source.get("siteUrl") or ""))
+    except ValueError:
+        return ""
+    if _normalised_host(recipe_url) != _normalised_host(site_url):
+        return ""
+    path = urllib.parse.urlsplit(recipe_url).path.strip("/")
+    if not path or "/" in path:
+        # Lazy Cat Kitchen recipes are root-level posts.  Restricting the
+        # fallback to a single segment avoids guessing slugs for nested
+        # permalink structures on any future opt-in source.
+        return ""
+    slug = urllib.parse.unquote(path).lower()
+    return slug if WORDPRESS_REST_SLUG_PATTERN.fullmatch(slug) else ""
+
+
+def wordpress_rest_url(url: str, source: dict[str, Any]) -> str:
+    """Build the public WP REST posts-by-slug URL, or ``""`` if unsafe."""
+    slug = wordpress_rest_slug(url, source)
+    if not slug:
+        return ""
+    site_url = validate_https_url(str(source.get("siteUrl") or ""))
+    parsed = urllib.parse.urlsplit(site_url)
+    query = urllib.parse.urlencode({
+        "slug": slug,
+        "_fields": (
+            "id,date_gmt,slug,link,title,excerpt,content,"
+            "featured_media,categories,tags,class_list"
+        ),
+    })
+    return urllib.parse.urlunsplit((
+        "https", parsed.netloc, "/wp-json/wp/v2/posts", query, "",
+    ))
+
+
+def _wordpress_rendered_text(value: Any, limit: int) -> str:
+    if isinstance(value, dict):
+        value = value.get("rendered") or ""
+    return clean_text(value)[:limit].strip()
+
+
+def parse_wordpress_rest_post(
+    body: bytes | str,
+    source: dict[str, Any],
+    url: str,
+    fallback: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Parse a WP REST posts response into a recipe, or return None.
+
+    Only an exact slug match whose canonical ``link`` is the recipe URL is
+    accepted.  ``content.rendered`` is size-capped and run through the same
+    extractors as a normal page, so the guarded DOM/class recipe-card
+    fallback applies unchanged.
+    """
+    slug = wordpress_rest_slug(url, source)
+    if not slug:
+        return None
+    try:
+        payload = json.loads(body.decode("utf-8", "replace")
+                             if isinstance(body, bytes) else body)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        return None
+    posts = payload if isinstance(payload, list) else [payload]
+    post = next((
+        item for item in posts[:5]
+        if isinstance(item, dict) and str(item.get("slug") or "").lower() == slug
+    ), None)
+    if post is None:
+        return None
+    try:
+        if canonicalise_url(str(post.get("link") or "")) != canonicalise_url(url):
+            return None
+    except ValueError:
+        return None
+    content = post.get("content")
+    content_html = content.get("rendered") if isinstance(content, dict) else ""
+    if not isinstance(content_html, str) or not content_html:
+        return None
+    if len(content_html) > WORDPRESS_REST_MAX_CONTENT_CHARS:
+        return None
+
+    enriched = dict(fallback)
+    title = _wordpress_rendered_text(post.get("title"), 300)
+    if title:
+        enriched["title"] = title
+    description = _wordpress_rendered_text(post.get("excerpt"), 1000)
+    if description:
+        enriched["description"] = description
+    date_gmt = str(post.get("date_gmt") or "").strip()
+    if date_gmt and not re.search(r"(?:Z|[+-]\d{2}:?\d{2})$", date_gmt):
+        date_gmt += "Z"
+    published = parse_date(date_gmt)
+    if published:
+        enriched["publishedAt"] = published
+    categories: list[str] = []
+    for item in post.get("class_list") or []:
+        match = re.fullmatch(r"(?:category|tag)-([a-z0-9][a-z0-9-]*)", str(item))
+        if match:
+            label = match.group(1).replace("-", " ").title()
+            if label not in categories:
+                categories.append(label)
+    if categories:
+        enriched["categories"] = categories[:30]
+    if not enriched.get("image"):
+        image_match = re.search(
+            r"<img\b[^>]+(?:src|data-src)=[\"']([^\"']+)", content_html, re.I)
+        if image_match:
+            enriched["image"] = absolute_https_url(image_match.group(1), url)
+
+    recipe = extract_recipe_from_html(content_html, enriched)
+    method = str(recipe.get("extractionMethod") or "metadata")
+    recipe["extractionMethod"] = (
+        method if method.startswith("wordpress-rest")
+        else f"wordpress-rest-{method}"
+    )
+    return recipe
+
+
+def fetch_wordpress_rest_recipe(
+    fetcher: Fetcher,
+    source: dict[str, Any],
+    url: str,
+    fallback: dict[str, Any],
+    *,
+    delay: float,
+) -> dict[str, Any] | None:
+    """Fetch one public WP REST post by slug; FetchError propagates.
+
+    No authentication and the normal CleanRecipe user-agent are used.  The
+    shared fetcher enforces the per-host request delay and response-size
+    cap; the caller handles 429/backoff exactly as for a page fetch.
+    """
+    rest_url = wordpress_rest_url(url, source)
+    if not rest_url:
+        return None
+    body, final_url, not_modified = fetcher.fetch(
+        rest_url, accept="application/json", retries=1, delay=delay,
+        conditional=False,
+    )
+    if not_modified:
+        return None
+    if _normalised_host(final_url) != _normalised_host(rest_url):
+        return None
+    return parse_wordpress_rest_post(body, source, url, fallback)
+
+
 QUANTITY_PATTERN = re.compile(
     r"(?P<first>\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?|[¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])"
     r"(?:\s*(?:-|–|—|to)\s*"
@@ -1824,6 +1987,11 @@ def index_source(
             "methodSectionItems": 0, "classCard": 0, "listItems": 0,
             "replacementChars": 0,
         },
+        # Opt-in WordPress REST fallback outcomes (counts only).
+        "wordpressRest": {
+            "attempts": 0, "extracted": 0, "partial": 0,
+            "noMatch": 0, "errors": 0,
+        },
     }
     errors: list[str] = []
     delay = float(source.get("requestDelaySeconds", 1))
@@ -2153,6 +2321,64 @@ def index_source(
                 else:
                     fetched_html = body.decode("utf-8", "replace")
                     recipe = extract_recipe_from_html(fetched_html, fallback)
+                    if (
+                        source.get("wordpressRest")
+                        and recipe.get("extractionStatus") != "extracted"
+                        and wordpress_rest_url(fallback["url"], source)
+                    ):
+                        # Some WordPress themes serve automated page fetches
+                        # without the recipe card (Lazy Cat Kitchen in
+                        # GitHub Actions: real pages, zero card headings),
+                        # while the public REST post content contains it.
+                        # This opt-in fallback runs inside the same selected
+                        # candidate, with the same per-host delay and the
+                        # same 429 stop/backoff handling as a page fetch.
+                        rest_health = health["wordpressRest"]
+                        rest_health["attempts"] += 1
+                        try:
+                            rest_recipe = fetch_wordpress_rest_recipe(
+                                fetcher, source, fallback["url"],
+                                {**fallback, **recipe}, delay=delay,
+                            )
+                        except Exception as rest_error:
+                            rest_status = getattr(rest_error, "status", None)
+                            if rest_status == 404:
+                                rest_health["noMatch"] += 1
+                            elif rest_status in {401, 403, 429}:
+                                rest_health["errors"] += 1
+                                http_status = rest_status
+                                retry_after_seconds = getattr(
+                                    rest_error, "retry_after", None)
+                                health["blocked"] += 1
+                                if rest_status == 429:
+                                    consecutive_429 += 1
+                                    health["rateLimited"] = True
+                                    if retry_after_seconds is not None:
+                                        current = health.get(
+                                            "rateLimitRetryAfterSeconds")
+                                        health["rateLimitRetryAfterSeconds"] = (
+                                            retry_after_seconds if current is None
+                                            else max(float(current),
+                                                     retry_after_seconds)
+                                        )
+                                recipe["lastError"] = str(rest_error)
+                                errors.append(
+                                    f"{url}: WordPress REST {rest_error}")
+                            else:
+                                rest_health["errors"] += 1
+                                errors.append(
+                                    f"{url}: WordPress REST {rest_error}")
+                        else:
+                            if rest_recipe and richness(rest_recipe) > richness(recipe):
+                                recipe = rest_recipe
+                                status_key = (
+                                    "extracted"
+                                    if recipe.get("extractionStatus") == "extracted"
+                                    else "partial"
+                                )
+                                rest_health[status_key] += 1
+                            else:
+                                rest_health["noMatch"] += 1
             recipe["lastCheckedAt"] = started
             if not recipe.get("lastError"):
                 recipe.pop("lastError", None)

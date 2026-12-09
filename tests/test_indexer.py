@@ -32,8 +32,11 @@ from indexer import (  # noqa: E402
     sanitise_imported_recipe,
     sitemap_url_matches,
     url_matches_source,
+    parse_wordpress_rest_post,
     validate_import_payload,
     validate_https_url,
+    wordpress_rest_slug,
+    wordpress_rest_url,
     write_sharded_data,
 )
 from datetime import datetime, timezone  # noqa: E402
@@ -860,6 +863,158 @@ CAPTURED = {
     "sourceName": "Spoofed",
 }
 
+
+
+class WordPressRestTests(unittest.TestCase):
+    SOURCE = {
+        "id": "lazy-example", "name": "Lazy Example",
+        "siteUrl": "https://www.example.com",
+        "feedUrls": ["https://example.com/feed"],
+        "sitemapUrls": [],
+        "includePathPatterns": [r"^/[^/]+$"],
+        "excludePathPatterns": [r"^/(?:feed|wp-json)(?:/|$)"],
+        "processBudget": 25, "requestDelaySeconds": 0,
+        "prioritiseMetadataRetries": True,
+        "wordpressRest": True,
+    }
+    URL = "https://www.example.com/invented-bean-bake"
+    CARD = """<div class="recipe-ingredients">
+      <div class="ingredients-header ingredients-or-method">INGREDIENTS</div></div>
+      <div class="ingredients-section"><p>SAUCE</p>
+      <ul><li>200 g invented beans</li><li>1 invented onion</li></ul></div>
+      <div class="method-section">
+      <div class="method-header ingredients-or-method">METHOD</div>
+      <ol><li>Mix the invented ingredients.</li><li>Bake until bubbling.</li></ol>
+      </div>"""
+
+    def payload(self, **overrides):
+        post = {
+            "id": 123,
+            "date_gmt": "2026-12-01T10:00:00",
+            "slug": "invented-bean-bake",
+            "link": "https://www.example.com/invented-bean-bake/",
+            "title": {"rendered": "Invented bean bake"},
+            "excerpt": {"rendered": "<p>An invented bake.</p>"},
+            "content": {"rendered": (
+                '<p><img src="https://example.com/bean-bake.jpg"></p>' + self.CARD)},
+            "featured_media": 456,
+            "categories": [7], "tags": [8],
+            "class_list": ["category-dinner", "tag-vegan"],
+        }
+        post.update(overrides)
+        return json.dumps([post])
+
+    def existing(self):
+        return {self.URL: {
+            "id": "x", "sourceId": "lazy-example", "url": self.URL,
+            "title": "Invented bean bake", "description": "", "image": "",
+            "publishedAt": "", "categories": [],
+            "extractionStatus": "metadata", "ingredients": [], "method": [],
+            "lastCheckedAt": "2026-12-08T00:00:00Z",
+        }}
+
+    def pages(self, rest_result):
+        return {
+            "https://example.com/feed":
+                "<feed xmlns='http://www.w3.org/2005/Atom'></feed>",
+            "https://www.example.com/robots.txt": "User-agent: *\n",
+            self.URL: "<html><head><title>Invented bean bake</title></head>"
+                      "<body><nav><ul><li>Home</li></ul></nav></body></html>",
+            wordpress_rest_url(self.URL, self.SOURCE): rest_result,
+        }
+
+    def test_slug_and_url_validation(self):
+        self.assertEqual(
+            wordpress_rest_slug(self.URL, self.SOURCE), "invented-bean-bake")
+        self.assertEqual(wordpress_rest_slug(
+            "https://example.com/Invented-Bean-Bake", self.SOURCE),
+            "invented-bean-bake")
+        self.assertEqual(wordpress_rest_slug(
+            "https://other.example.com/invented-bean-bake", self.SOURCE), "")
+        self.assertEqual(wordpress_rest_slug(
+            "https://www.example.com/recipes/invented-bean-bake", self.SOURCE), "")
+        self.assertEqual(wordpress_rest_slug(
+            "https://www.example.com/invented_bean_bake", self.SOURCE), "")
+        rest_url = wordpress_rest_url(self.URL, self.SOURCE)
+        self.assertTrue(rest_url.startswith(
+            "https://www.example.com/wp-json/wp/v2/posts?"))
+        self.assertIn("slug=invented-bean-bake", rest_url)
+
+    def test_parse_rest_payload_with_card(self):
+        recipe = parse_wordpress_rest_post(
+            self.payload(), self.SOURCE, self.URL, dict(FALLBACK, url=self.URL))
+        self.assertEqual(recipe["extractionStatus"], "extracted")
+        self.assertEqual(recipe["extractionMethod"], "wordpress-rest-dom-recipe-card")
+        self.assertEqual(recipe["ingredients"], [
+            "Sauce: 200 g invented beans", "Sauce: 1 invented onion"])
+        self.assertEqual(recipe["publishedAt"], "2026-12-01T10:00:00Z")
+        self.assertEqual(recipe["categories"], ["Dinner", "Vegan"])
+        self.assertEqual(recipe["image"], "https://example.com/bean-bake.jpg")
+        # Slug/link mismatches and empty results are graceful no-matches.
+        self.assertIsNone(parse_wordpress_rest_post(
+            "[]", self.SOURCE, self.URL, FALLBACK))
+        self.assertIsNone(parse_wordpress_rest_post(
+            self.payload(slug="other-post"), self.SOURCE, self.URL, FALLBACK))
+        self.assertIsNone(parse_wordpress_rest_post(
+            self.payload(link="https://www.example.com/other-post/"),
+            self.SOURCE, self.URL, FALLBACK))
+
+    def test_index_source_uses_rest_fallback_for_metadata_page(self):
+        fetcher = FakeFetcher(self.pages(self.payload()))
+        output, health, _state = index_source(
+            self.SOURCE, self.existing(), fetcher,
+            now=datetime(2026, 12, 9, tzinfo=timezone.utc))
+        self.assertEqual(output[0]["extractionStatus"], "extracted")
+        self.assertEqual(health["extracted"], 1)
+        self.assertEqual(health["metadataOnly"], 0)
+        self.assertEqual(health["wordpressRest"], {
+            "attempts": 1, "extracted": 1, "partial": 0,
+            "noMatch": 0, "errors": 0,
+        })
+        self.assertIn(wordpress_rest_url(self.URL, self.SOURCE), fetcher.requested)
+
+    def test_rest_failure_falls_back_to_metadata(self):
+        for rest_result, expected in (
+            ("[]", {"attempts": 1, "extracted": 0, "partial": 0,
+                    "noMatch": 1, "errors": 0}),
+            (FetchError("HTTP 404", 404),
+             {"attempts": 1, "extracted": 0, "partial": 0,
+              "noMatch": 1, "errors": 0}),
+            (FetchError("HTTP 500", 500),
+             {"attempts": 1, "extracted": 0, "partial": 0,
+              "noMatch": 0, "errors": 1}),
+        ):
+            with self.subTest(rest_result=rest_result):
+                output, health, _state = index_source(
+                    self.SOURCE, self.existing(),
+                    FakeFetcher(self.pages(rest_result)),
+                    now=datetime(2026, 12, 9, tzinfo=timezone.utc))
+                self.assertEqual(output[0]["extractionStatus"], "metadata")
+                self.assertEqual(health["wordpressRest"], expected)
+
+    def test_rest_429_counts_towards_rate_limit_stop(self):
+        source = {**self.SOURCE, "rateLimitStopAfter": 1}
+        output, health, _state = index_source(
+            source, self.existing(),
+            FakeFetcher(self.pages(FetchError(
+                "HTTP 429", 429, retry_after=3600))),
+            now=datetime(2026, 12, 9, tzinfo=timezone.utc))
+        self.assertEqual(output[0]["extractionStatus"], "metadata")
+        self.assertEqual(output[0]["lastError"], "HTTP 429")
+        self.assertTrue(health["rateLimited"])
+        self.assertTrue(health["rateLimitStopped"])
+        self.assertEqual(health["blocked"], 1)
+        self.assertEqual(health["wordpressRest"]["errors"], 1)
+
+    def test_only_lazy_cat_kitchen_opts_in(self):
+        sources = json.loads(
+            (Path(__file__).resolve().parents[1] / "data" / "sources.json").read_text())
+        opted_in = [item["id"] for item in sources["sources"]
+                    if item.get("wordpressRest")]
+        self.assertEqual(opted_in, ["lazy-cat-kitchen"])
+        lazy = next(item for item in sources["sources"]
+                    if item["id"] == "lazy-cat-kitchen")
+        self.assertTrue(lazy["prioritiseMetadataRetries"])
 
 
 class RateLimitTests(unittest.TestCase):

@@ -149,7 +149,8 @@
       "sitemapUrlLimit": 5000,
       "sitemapUrls": [
         "https://www.lazycatkitchen.com/sitemap_index.xml"
-      ]
+      ],
+      "wordpressRest": true
     },
     {
       "enabled": true,

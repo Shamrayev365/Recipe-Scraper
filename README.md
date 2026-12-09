@@ -79,7 +79,7 @@ Starting sources are BBC Good Food, Serious Eats, Allrecipes, The Cozy Cook
 and Connoisseurus Veg (retained from the earlier version of the app).
 Vegetarian/vegan expansion sources added after audit are School Night Vegan
 and Lazy Cat Kitchen (75 candidates/run each; Lazy Cat prioritises due
-metadata retries after its DOM-card extractor fix), Rainbow Plant Life,
+metadata retries and opts in to the WordPress REST fallback below), Rainbow Plant Life,
 Minimalist Baker and Madeleine Olivia (50 each), plus Vegan Richa and Easy
 Cheesy Vegetarian (25 each with longer request delays after HTTP 429 rate
 limiting in the first live run).
@@ -213,7 +213,17 @@ Extraction is attempted in this order:
    yield/prep/cooking context (for Lazy Cat Kitchen-style cards without
    extractable schema, including duplicated mobile/desktop headers and
    section labels).
-6. Metadata-only fallback with a link to the original recipe.
+6. For sources that explicitly opt in with `"wordpressRest": true`
+   (currently only Lazy Cat Kitchen), if the page fetch still yields
+   metadata/partial, the public WordPress REST post is fetched by slug and
+   its `content.rendered` is run through the same extractors. This exists
+   because GitHub Actions receives Lazy Cat pages without the recipe card,
+   while the REST post content contains it; robots.txt does not disallow
+   `/wp-json/`. The fallback uses no authentication, validates host, slug
+   and canonical link, caps content size, and shares the source's request
+   delay, candidate budget and HTTP 429 stop/backoff. Source health records
+   `wordpressRest` attempt/extracted/partial/no-match/error counts.
+7. Metadata-only fallback with a link to the original recipe.
 
 Fetches advertise and decode `gzip`/`deflate` bodies (urllib does not
 decompress automatically). Source health records `domCardDiagnostics`
