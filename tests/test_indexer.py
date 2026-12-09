@@ -184,6 +184,75 @@ class ExtractionTests(unittest.TestCase):
             "Bake: Bake until bubbling.",
         ])
 
+    def test_dom_recipe_card_live_lazy_cat_structure(self):
+        # Invented fixture matching the live card nesting: duplicated
+        # mobile/desktop yield/times headers with SVG icons and pin/print
+        # blocks, div (not heading) INGREDIENTS/METHOD headers, section
+        # labels as bare text / paragraphs, NOTES header div.
+        def header(prep_label):
+            return f"""<div class="recipe-header">
+              <div class="yield"><div class="cooking-icon">
+                <svg><path d="M1 2"/></svg></div>
+                <div><div class="heading-line">makes</div>
+                <div class="value">2 lb cake</div></div></div>
+              <div class="times"><div class="cooking-icon">
+                <svg><path d="M1 2"/></svg></div>
+                <div class="heading-group">
+                  <div class="prep-time"><div class="heading-line">{prep_label}</div>
+                  <div class="value">20 min</div></div>
+                  <div class="cooking-time"><div class="heading-line">COOKING</div>
+                  <div class="value">60 min</div></div>
+                </div></div>
+              <div class="pinterest-pin strong"><a href="#">
+                <svg><path d="M1"/></svg><div>PIN</div></a></div>
+              <div class="print strong"><a href="?print-version=true">
+                <svg><path d="M1"/></svg><div> PRINT</div></a></div>
+            </div>"""
+        page = f"""<article><p>Intro prose.</p>
+        <h4>MORE ABOUT THE INGREDIENTS</h4><p>Notes on invented ingredients.</p>
+        <p><div id="recipe-start" class="recipe-inner">
+        {header("PREP")}{header("PREPARATION")}
+        <div class="spacer-bar"></div>
+        <div class="mobile-pinterest"><div class="pinterest-pin">
+          <a href="#"><svg><path d="M1"/></svg><div>PIN THIS RECIPE</div></a>
+        </div></div>
+        <div class="recipe-ingredients">
+          <div class="ingredients-header ingredients-or-method">INGREDIENTS</div>
+        </div>
+        <div class="ingredients-section"><br/>DRY INGREDIENTS</p>
+        <ul><li>200 g invented flour</li><li>1 tsp invented spice</li></ul>
+        <p>WET INGREDIENTS</p>
+        <ul><li>300 ml invented plant milk</li></ul>
+        <p>TOPPINGS (optional)</p>
+        <ul><li>invented seeds</li></ul>
+        </div><div class="method-section">
+        <div class="method-header ingredients-or-method">METHOD</div>
+        <ol><li>Mix the invented dry ingredients.</li>
+        <li>Bake the invented cake.</li></ol>
+        <p>TOPPING</p>
+        <ol><li>Scatter invented seeds.</li></ol>
+        <p></div><div class="recipe-notes-header">NOTES</div>
+        <div class="recipe-notes">Invented note.</div>
+        <div>SHARE</div><div>NUTRITIONAL INFO</div>
+        </div></article>"""
+        recipe = extract_recipe_from_html(page, FALLBACK)
+        self.assertEqual(recipe["extractionMethod"], "dom-recipe-card")
+        self.assertEqual(recipe["extractionStatus"], "extracted")
+        self.assertEqual(recipe["yield"], "2 lb cake")
+        self.assertEqual(recipe["prepMinutes"], 20)
+        self.assertEqual(recipe["cookMinutes"], 60)
+        self.assertEqual(recipe["ingredients"], [
+            "Dry Ingredients: 200 g invented flour",
+            "Dry Ingredients: 1 tsp invented spice",
+            "Wet Ingredients: 300 ml invented plant milk",
+            "Toppings: invented seeds",
+        ])
+        self.assertEqual(recipe["method"], [
+            "Mix the invented dry ingredients.",
+            "Bake the invented cake.",
+            "Topping: Scatter invented seeds.",
+        ])
+
     def test_dom_recipe_card_rejects_roundup_without_card_context(self):
         page = """<h2>Ingredients</h2><ul><li>Links to other posts</li>
         <li>More links</li></ul><h2>Method</h2>
@@ -430,6 +499,71 @@ class PhaseOneTests(unittest.TestCase):
         self.assertEqual(record["attempts"], 1)
         self.assertEqual(record["nextRetryAt"], "2026-12-15T00:00:00Z")
         self.assertEqual(state["pendingUrls"], [])
+
+    def test_metadata_retry_fetches_unconditionally(self):
+        # Regression: prioritised metadata retries after an extractor fix
+        # must not send validators.  A 304 reuses the previous metadata
+        # record, so the new extractor would never see the page body
+        # (Lazy Cat Kitchen stayed metadata-only this way).
+        source = {**BBC_SOURCE, "processBudget": 25,
+                  "prioritiseMetadataRetries": True}
+        url = "https://www.bbcgoodfood.com/recipes/card-soup"
+        card = """<div>serves 2</div><div>PREP 5 min</div>
+        <div>COOKING 10 min</div><h3>INGREDIENTS</h3>
+        <ul><li>400 g invented beans</li><li>1 invented onion</li></ul>
+        <h3>METHOD</h3><ol><li>Simmer the invented soup.</li></ol>"""
+        for status in ("metadata", "partial"):
+            with self.subTest(status=status):
+                pages = {
+                    "https://www.bbcgoodfood.com/feed/atom":
+                        "<feed xmlns='http://www.w3.org/2005/Atom'></feed>",
+                    "https://www.bbcgoodfood.com/sitemap.xml":
+                        "<sitemapindex></sitemapindex>",
+                    url: lambda conditional: (b"", True) if conditional else card,
+                }
+                existing = {url: {
+                    "id": "x", "sourceId": "bbc-good-food", "url": url,
+                    "title": "Card soup", "extractionStatus": status,
+                    "ingredients": [], "method": [],
+                    # Metadata is forced due by prioritiseMetadataRetries;
+                    # partial must be past its normal 7-day retry delay.
+                    "lastCheckedAt": ("2026-12-08T00:00:00Z" if status == "metadata"
+                                      else "2026-11-01T00:00:00Z"),
+                }}
+                fetcher = FakeFetcher(pages)
+                output, health, _state = index_source(
+                    source, existing, fetcher,
+                    now=datetime(2026, 12, 9, tzinfo=timezone.utc))
+                self.assertIn((url, False), fetcher.calls)
+                self.assertEqual(output[0]["extractionStatus"], "extracted")
+                self.assertEqual(output[0]["extractionMethod"], "dom-recipe-card")
+                self.assertEqual(health["extracted"], 1)
+                self.assertEqual(health["metadataOnly"], 0)
+
+    def test_extracted_stale_refresh_stays_conditional(self):
+        source = {**BBC_SOURCE, "processBudget": 25}
+        url = "https://www.bbcgoodfood.com/recipes/old-soup"
+        pages = {
+            "https://www.bbcgoodfood.com/feed/atom":
+                "<feed xmlns='http://www.w3.org/2005/Atom'></feed>",
+            "https://www.bbcgoodfood.com/sitemap.xml":
+                "<sitemapindex></sitemapindex>",
+            url: lambda conditional: (b"", True) if conditional
+                else recipe_page("Old soup"),
+        }
+        existing = {url: {
+            "id": "x", "sourceId": "bbc-good-food", "url": url,
+            "title": "Old soup", "extractionStatus": "extracted",
+            "ingredients": ["1 onion"], "method": ["Cook it."],
+            "lastCheckedAt": "2026-11-01T00:00:00Z",
+        }}
+        fetcher = FakeFetcher(pages)
+        output, _health, _state = index_source(
+            source, existing, fetcher,
+            now=datetime(2026, 12, 9, tzinfo=timezone.utc))
+        self.assertIn((url, True), fetcher.calls)
+        self.assertEqual(output[0]["extractionStatus"], "extracted")
+        self.assertEqual(output[0]["ingredients"], ["1 onion"])
 
     def test_budgets_from_source_config(self):
         sources = json.loads(

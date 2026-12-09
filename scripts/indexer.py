@@ -661,8 +661,9 @@ def extract_dom_recipe_card(html_text: str) -> dict[str, Any] | None:
     present, ingredients and method must be list items, and the card must
     carry nearby yield/prep/cooking context (Lazy Cat Kitchen cards show
     serves/makes plus PREP/PREPARATION and COOKING times immediately before
-    INGREDIENTS).  JSON-LD, embedded JSON and plugin markup are tried
-    before this fallback by the caller.
+    INGREDIENTS, in duplicated mobile/desktop headers with pin/print blocks
+    between the times and the heading).  JSON-LD, embedded JSON and plugin
+    markup are tried before this fallback by the caller.
     """
     parser = _RecipeCardParser()
     try:
@@ -673,24 +674,35 @@ def extract_dom_recipe_card(html_text: str) -> dict[str, Any] | None:
     blocks = parser.finish()
 
     ingredient_headings = {"ingredients", "ingredient"}
-    method_headings = {"method", "instructions", "directions", "preparation method"}
+    method_headings = {
+        "method", "instructions", "directions", "preparation method",
+        "how to make", "how to make it",
+    }
     end_headings = {
         "notes", "note", "nutritional info", "nutrition", "nutrition information",
         "share", "recipe notes", "equipment", "special equipment",
+        "you may also like", "related recipes", "comments", "leave a reply",
     }
 
     best: dict[str, Any] | None = None
     for start, block in enumerate(blocks):
         if _normalised_heading(block["text"]) not in ingredient_headings:
             continue
-        # Card context immediately before the ingredients heading.  Parent
-        # container blocks can repeat the same text, so search a window.
-        context = " ".join(item["text"] for item in blocks[max(0, start - 30):start])
+        # Card context before the ingredients heading.  Parent container
+        # blocks repeat the same text and Lazy Cat Kitchen duplicates the
+        # whole yield/times header (mobile + desktop) with pin/print blocks
+        # after it, so a narrow window can miss the nearest header; search
+        # a wider one.  The exact headings + list items below remain the
+        # main guard against roundups.
+        context = " ".join(item["text"] for item in blocks[max(0, start - 60):start])
         context_lower = context.lower()
-        has_yield = bool(re.search(r"\b(?:serves?|servings?|makes|yield)\b", context_lower))
+        has_yield = bool(re.search(
+            r"\b(?:serves?|servings?|makes|yield|portions?)\b", context_lower))
         has_prep = bool(re.search(r"\b(?:prep|preparation)\b", context_lower))
         has_cook = bool(re.search(r"\b(?:cooking|cook time|cook)\b", context_lower))
-        if not (has_yield and (has_prep or has_cook)):
+        has_total = bool(re.search(r"\b(?:total time|ready in)\b", context_lower))
+        if not ((has_yield and (has_prep or has_cook or has_total))
+                or (has_prep and has_cook)):
             continue
 
         ingredients: list[str] = []
@@ -709,7 +721,7 @@ def extract_dom_recipe_card(html_text: str) -> dict[str, Any] | None:
                 break
             if item["tag"] == "li":
                 text = item["text"]
-                if section == "ingredients" and 0 < len(text) < 350:
+                if section == "ingredients" and 0 < len(text) < 500:
                     if ingredient_section:
                         text = f"{ingredient_section}: {text}"
                     if text not in ingredients:
@@ -720,40 +732,56 @@ def extract_dom_recipe_card(html_text: str) -> dict[str, Any] | None:
                     if text not in method:
                         method.append(text)
                 continue
-            # Short all-caps/heading-like blocks inside the card are section
-            # labels (for example a sauce or assembly subsection), not items.
+            # Short heading-like blocks inside the card are section labels
+            # (for example a sauce or assembly subsection), not items.
+            # Lazy Cat Kitchen labels are usually all-caps, sometimes with a
+            # lower-case parenthetical ("TOPPINGS (optional)") or a colon.
+            label_text = re.sub(r"\([^)]*\)\s*$", "", item["text"]).strip().rstrip(":")
             if (
                 item["tag"] in {"h2", "h3", "h4", "h5", "h6", "p", "div", "span"}
                 and 2 <= len(item["text"]) <= 60
-                and item["text"] == item["text"].upper()
+                and (
+                    (label_text and label_text == label_text.upper()
+                     and any(char.isalpha() for char in label_text))
+                    or item["text"].endswith(":")
+                )
                 and heading not in ingredient_headings
                 and heading not in method_headings
+                and heading not in end_headings
             ):
                 if section == "ingredients":
-                    ingredient_section = clean_text(item["text"].title())
+                    ingredient_section = clean_text(label_text.title())
                 else:
-                    method_section = clean_text(item["text"].title())
+                    method_section = clean_text(label_text.title())
 
         if len(ingredients) < 2 or not method:
             continue
+        # Yield values are not always a bare number ("makes 2 lb cake",
+        # "serves 4-6 as side", "makes 200 g / 7 oz"): capture up to the
+        # following prep/cooking label, capped and digit-led so prose
+        # mentions of "makes" cannot swallow a sentence.
         yield_match = re.search(
-            r"\b(?:serves?|servings?|makes|yield)\s*:?\s*([0-9]+(?:\s*[-–]\s*[0-9]+)?)",
+            r"\b(?:serves?|servings?|makes|yield|portions?)\s*:?\s*"
+            r"([0-9][^.;]{0,39}?)(?=\s*\b(?:prep|preparation|cooking|cook time|total time)\b|$)",
             context, re.I,
         )
+        time_value = (
+            r"([0-9]+(?:\.[0-9]+)?(?:\s*[-–]\s*[0-9]+(?:\.[0-9]+)?)?\s*"
+            r"(?:hours?|hrs?|h|minutes?|mins?|m)\b"
+            r"(?:\s*[0-9]+(?:\.[0-9]+)?\s*(?:minutes?|mins?|m)\b)?)"
+        )
         prep_match = re.search(
-            r"\b(?:prep|preparation)\s*:?\s*([0-9]+(?:\.[0-9]+)?\s*(?:hours?|hrs?|h|minutes?|mins?|m)\b"
-            r"(?:\s*[0-9]+(?:\.[0-9]+)?\s*(?:minutes?|mins?|m)\b)?)",
+            r"\b(?:prep|preparation)(?:\s+time)?\s*:?\s*" + time_value,
             context, re.I,
         )
         cook_match = re.search(
-            r"\b(?:cooking|cook time|cook)\s*:?\s*([0-9]+(?:\.[0-9]+)?\s*(?:hours?|hrs?|h|minutes?|mins?|m)\b"
-            r"(?:\s*[0-9]+(?:\.[0-9]+)?\s*(?:minutes?|mins?|m)\b)?)",
+            r"\b(?:cooking|cook)(?:\s+time)?\s*:?\s*" + time_value,
             context, re.I,
         )
         candidate = {
             "ingredients": ingredients,
             "method": method,
-            "yield": yield_match.group(1).replace(" ", "") if yield_match else "",
+            "yield": clean_text(yield_match.group(1)) if yield_match else "",
             "prepMinutes": duration_minutes(prep_match.group(1)) if prep_match else None,
             "cookMinutes": duration_minutes(cook_match.group(1)) if cook_match else None,
         }
@@ -1937,9 +1965,21 @@ def index_source(
         recipe["lastCheckedAt"] = started
         http_status: int | None = None
         retry_after_seconds: float | None = None
+        # Conditional requests are only safe when the previous record is
+        # already extracted: a 304 reuses it verbatim.  For metadata-only
+        # or partial records (including prioritised metadata retries after
+        # an extractor fix) a 304 would strand the record forever, because
+        # the improved extractor never sees a body for an unchanged page.
+        # That is what happened to Lazy Cat Kitchen: its 75 prioritised
+        # retries mostly returned 304 and stayed metadata-only despite the
+        # new DOM-card fallback.  Fetch those unconditionally; the request
+        # count and per-source budget/delay are unchanged.
+        conditional = bool(
+            previous and previous.get("extractionStatus") == "extracted")
         try:
             body, final_url, not_modified = fetcher.fetch(
                 url, accept="text/html,application/xhtml+xml", delay=delay,
+                conditional=conditional,
             )
             if not_modified and previous:
                 recipe = dict(previous)

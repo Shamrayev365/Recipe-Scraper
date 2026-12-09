@@ -69,7 +69,11 @@ after repeated consecutive 429s (`rateLimitStopAfter`, default 3), keeping
 unattempted candidates queued. Source health records `rateLimited`,
 `rateLimitStopped` and `rateLimitRetryAfterSeconds`.
 Existing recipes from the old full `data/recipes.json` count as known during
-migration, and non-matching metadata records are pruned.
+migration, and non-matching metadata records are pruned. Conditional
+(ETag/Last-Modified) requests are only used to refresh already-extracted
+recipes; metadata-only and partial retries always fetch the full page, so
+an extractor fix can take effect on unchanged pages instead of a 304
+reusing the old metadata record.
 
 Starting sources are BBC Good Food, Serious Eats, Allrecipes, The Cozy Cook
 and Connoisseurus Veg (retained from the earlier version of the app).
@@ -205,7 +209,8 @@ Extraction is attempted in this order:
 4. Microdata, WP Recipe Maker/Tasty Recipes markup and BBC recipe DOM classes.
 5. A guarded visible recipe-card fallback: exact Ingredients and
    Method/Instructions headings, list items, and nearby yield/prep/cooking
-   context (for Lazy Cat Kitchen-style cards without extractable schema).
+   context (for Lazy Cat Kitchen-style cards without extractable schema,
+   including duplicated mobile/desktop headers and section labels).
 6. Metadata-only fallback with a link to the original recipe.
 
 No indexer can guarantee access to a site that blocks automated requests,
