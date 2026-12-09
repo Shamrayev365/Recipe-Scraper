@@ -125,6 +125,13 @@ textarea { font: 0.85rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; res
 button:disabled { cursor: not-allowed; opacity: 0.55; }
 nav { flex-wrap: wrap; justify-content: flex-end; }
 .plan-multiplier { width: 6rem; }
-.shopping-item { cursor: pointer; display: block; font-weight: 650; }
-.shopping-item input { margin-right: 0.45rem; width: auto; }
+.shopping-row { align-items: flex-start; display: flex; gap: 0.8rem; }
+.shopping-main { flex: 1 1 auto; min-width: 0; }
+.shopping-item { display: block; font-weight: 650; }
+.shopping-row.got .shopping-item {
+  color: var(--muted); text-decoration: line-through;
+}
+.shopping-row.got .hint { opacity: 0.65; }
+.got-button { flex: 0 0 auto; min-width: 4.2rem; }
+.shopping-row.got .got-button { opacity: 0.75; }
 #manual-item-form { display: grid; gap: 0.7rem; margin-bottom: 0.5rem; }

@@ -205,9 +205,15 @@ kept in each dish's contribution note. Genuinely distinct products stay
 distinct: silken tofu, chickpea flour, coconut milk, chopped tomatoes,
 tomato puree, icing and brown sugar, and plain versus self-raising
 flour are not merged into their neighbours. Quantity-free lines are
-grouped as "as needed". Each list item shows which dishes contributed
-to it, and items can be unticked (already in the cupboard) to leave
-them out of the copied or published list. Manual items can be added
+grouped as "as needed". Count-unit inversions merge too, so
+`2 garlic cloves` totals with `7 cloves garlic` as `9 cloves garlic`
+(likewise thyme sprigs, celery sticks and lasagna sheets), while a
+head of garlic stays separate. Water and ice are left off the list
+entirely; coconut water and similar are still shopped for. Each list
+item shows which dishes contributed to it. Under **Stock Check**, tap
+**Got** on anything already in the cupboard to leave it out of the
+copied or published list (tap again to undo); the heading counts how
+many items are still to buy versus got. Manual items can be added
 and the list copied as text.
 
 ### Import into OurGroceries

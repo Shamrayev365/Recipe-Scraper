@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>CleanRecipe</title>
-  <link rel="stylesheet" href="assets/app.css">
-  <script src="assets/app.js" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261209-stock-check">
+  <script src="assets/app.js?v=20261209-stock-check" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -146,9 +146,11 @@
         </section>
 
         <section class="panel" aria-labelledby="shopping-heading">
-          <h2 id="shopping-heading">Shopping list</h2>
-          <p class="hint">Untick anything already in the cupboard; unticked
-             items are left out of the copied and published list.</p>
+          <h2 id="shopping-heading">Stock Check</h2>
+          <p class="hint">Check the cupboard before you shop: tap
+             <strong>Got</strong> on anything you already have and it is
+             left out of the copied and published list. Tap again to undo.</p>
+          <p id="shopping-count" class="hint" role="status"></p>
           <div id="shopping-list"></div>
           <p id="shopping-empty" class="hint">Nothing to buy yet.</p>
           <div class="button-row">
@@ -158,8 +160,8 @@
           <h3>Import into OurGroceries</h3>
           <p>Copy the list (one item per line) and paste it into
              <strong>Import items</strong> on the OurGroceries website, or
-             download a CSV with dish notes for its CSV import. Unticked
-             items are left out.</p>
+             download a CSV with dish notes for its CSV import. Items
+             marked Got are left out.</p>
           <div class="button-row">
             <button id="copy-ourgroceries" type="button" class="secondary">Copy for OurGroceries</button>
             <button id="download-ourgroceries-csv" type="button" class="secondary">Download OurGroceries CSV</button>

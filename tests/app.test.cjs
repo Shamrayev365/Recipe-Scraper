@@ -307,3 +307,46 @@ test("OurGroceries text and CSV export", () => {
   assert.ok(csv.includes(
     '"598 g tofu","","Sticky Sesame Tofu: 400 g (extra firm tofu); Lasagna: 198 g (firm tofu)"'));
 });
+
+test("shopping count-unit inversions merge, distinct units do not", () => {
+  const items = aggregateShoppingList([
+    { title: "Sticky Sesame Tofu", multiplier: 1, ingredients: [
+      "400 g extra firm tofu", "4 cloves garlic", "2 tbsp water"] },
+    { title: "Marry Me Tofu", multiplier: 1, ingredients: [
+      "450 g extra firm tofu", "3 cloves garlic", "100 g silken tofu",
+      "4 sprigs thyme", "1 head garlic"] },
+    { title: "Vegan Spinach Lasagna Roll-Ups", multiplier: 1, ingredients: [
+      "198 g firm tofu", "2 garlic cloves", "2 thyme sprigs",
+      "12 lasagna sheets", "2 celery sticks", "2 bay leaves"] }
+  ], ["3 lasagna sheets", "1 stick celery", "2 whole cloves"]);
+  const lines = items.map(item => item.line);
+  assert.ok(lines.includes("1.05 kg tofu"), lines.join(", ")); // 850 + 198 g
+  assert.ok(lines.includes("100 g silken tofu"), lines.join(", "));
+  assert.ok(lines.includes("9 cloves garlic"), lines.join(", "));
+  assert.ok(lines.includes("1 head garlic"), lines.join(", "));
+  assert.ok(lines.includes("6 sprigs thyme"), lines.join(", "));
+  assert.ok(lines.includes("15 sheets lasagna"), lines.join(", "));
+  assert.ok(lines.includes("3 sticks celery"), lines.join(", "));
+  assert.ok(lines.includes("2 bay leaves"), lines.join(", "));
+  assert.ok(lines.includes("2 whole cloves"), lines.join(", "));
+  assert.ok(!lines.some(line => /\bwater\b/.test(line)), lines.join(", "));
+  const garlic = items.find(item => item.line === "9 cloves garlic");
+  assert.equal(garlic.contributions.length, 3);
+});
+
+test("shopping list excludes water and ice but not flavoured waters", () => {
+  for (const line of ["2 tbsp water", "500ml boiling water", "cold water",
+    "1 litre hot water for noodles", "ice", "6 ice cubes", "water"]) {
+    assert.equal(parseShoppingIngredient(line), null, line);
+  }
+  const items = aggregateShoppingList([
+    { title: "A", multiplier: 1, ingredients: [
+      "200ml coconut water", "1 tbsp rose water", "100g water chestnuts",
+      "2 tbsp water"] }
+  ], ["water"]);
+  const lines = items.map(item => item.line);
+  assert.ok(lines.includes("200 ml coconut water"), lines.join(", "));
+  assert.ok(lines.includes("1 tbsp rose water"), lines.join(", "));
+  assert.ok(lines.includes("100 g water chestnut"), lines.join(", "));
+  assert.equal(lines.length, 3);
+});

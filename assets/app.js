@@ -539,8 +539,46 @@ const COUNT_UNITS = {
   jar: "jar", jars: "jar", bottle: "bottle", bottles: "bottle",
   carton: "carton", cartons: "carton", block: "block", blocks: "block",
   knob: "knob", knobs: "knob", pinch: "pinch", pinches: "pinch",
-  handful: "handful", handfuls: "handful"
+  handful: "handful", handfuls: "handful", sheet: "sheet", sheets: "sheet",
+  leaf: "leaf", leaves: "leaf"
 };
+// Count units that also appear after the ingredient: "2 garlic cloves" is
+// the same shopping item as "2 cloves garlic", and likewise thyme sprigs,
+// celery sticks, lasagna sheets and so on.
+const TRAILING_COUNT_UNITS = {
+  clove: "clove", cloves: "clove", sprig: "sprig", sprigs: "sprig",
+  slice: "slice", slices: "slice", sheet: "sheet", sheets: "sheet",
+  stick: "stick", sticks: "stick", bunch: "bunch", bunches: "bunch",
+  head: "head", heads: "head", bulb: "bulb", bulbs: "bulb",
+  stalk: "stalk", stalks: "stalk", leaf: "leaf", leaves: "leaf"
+};
+// For these, the leaf is part of the ingredient's name, not a count unit.
+const LEAF_INGREDIENTS = new Set([
+  "bay", "curry", "lime", "kaffir lime", "spinach", "basil", "mint",
+  "coriander", "parsley", "lettuce", "cabbage", "sage", "rocket"
+]);
+
+function splitTrailingCountUnit(rest) {
+  const words = String(rest || "").split(/[,;]/)[0]
+    .replace(/\([^)]*\)/g, " ").trim().split(/\s+/).filter(Boolean);
+  if (words.length < 2 || words.length > 4) return null;
+  const unit = TRAILING_COUNT_UNITS[words[words.length - 1].toLowerCase()];
+  if (!unit) return null;
+  const ingredient = words.slice(0, -1).join(" ");
+  // "2 whole cloves" is the spice, not an inversion.
+  if (/^(?:whole|fresh|dried|large|small)$/i.test(ingredient)) return null;
+  if (unit === "leaf" && LEAF_INGREDIENTS.has(ingredient.toLowerCase())) {
+    return null;
+  }
+  return { unit, ingredient };
+}
+
+// Water and ice come from the tap/freezer, not the shop.  Flavoured waters
+// (coconut, rose, orange blossom) and water chestnuts are real shopping.
+function isTapWaterName(name) {
+  return /^(?:(?:boiling|cold|warm|hot|lukewarm|iced|tap|filtered)\s+)?water(?:\s+(?:for|to)\b.*)?$/.test(name) ||
+    /^ice(?:\s+(?:cube|water))?$/.test(name);
+}
 const NAME_SYNONYMS = [
   [/\bgarbanzo beans?\b/g, "chickpeas"],
   [/\bscallions?\b/g, "spring onions"],
@@ -756,11 +794,24 @@ function parseShoppingIngredient(line, multiplier = 1) {
   if (paren) {
     parenWeight = metricValue(parseShoppingQuantity(paren[1]), paren[2], text);
   }
-  const finish = (amount, family, unit, rawName) => {
+  const finish = (amount, family, unit, rawName, variantRaw) => {
     const name = canonicaliseIngredientName(rawName);
-    if (!name) return null;
-    return { name, variant: cleanIngredientVariant(rawName),
+    if (!name || isTapWaterName(name)) return null;
+    return { name, variant: cleanIngredientVariant(variantRaw || rawName),
       family, unit: unit || "", amount };
+  };
+  const finishCount = (quantity, rest) => {
+    const countMatch = /^([a-z]+)\s+(?:of\s+)?(.+)$/i.exec(rest);
+    if (countMatch && COUNT_UNITS[countMatch[1].toLowerCase()]) {
+      return finish(quantity, "count",
+        COUNT_UNITS[countMatch[1].toLowerCase()], countMatch[2]);
+    }
+    const trailing = splitTrailingCountUnit(rest);
+    if (trailing) {
+      return finish(quantity, "count", trailing.unit, trailing.ingredient,
+        trailing.ingredient);
+    }
+    return finish(quantity, "count", "", rest);
   };
   let match;
   // "1 x 400g tin chickpeas" / "2 x 400 g cans chopped tomatoes"
@@ -818,12 +869,7 @@ function parseShoppingIngredient(line, multiplier = 1) {
           converted[1], rest);
       }
     }
-    const countMatch = /^([a-z]+)\s+(?:of\s+)?(.+)$/i.exec(rest);
-    if (countMatch && COUNT_UNITS[countMatch[1].toLowerCase()]) {
-      return finish(quantity, "count",
-        COUNT_UNITS[countMatch[1].toLowerCase()], countMatch[2]);
-    }
-    if (rest) return finish(quantity, "count", "", rest);
+    if (rest) return finishCount(quantity, rest);
   }
   // "half a lemon", "a pinch of salt", "one onion"
   match = /^(half|a|an|one|two|three|four|five|six)\s+(.+)$/i.exec(text);
@@ -831,12 +877,7 @@ function parseShoppingIngredient(line, multiplier = 1) {
     const words = { half: 0.5, a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
     const quantity = words[match[1].toLowerCase()] * multiplier;
     const rest = match[2].replace(/^a\s+/i, "").trim();
-    const countMatch = /^([a-z]+)\s+(?:of\s+)?(.+)$/i.exec(rest);
-    if (countMatch && COUNT_UNITS[countMatch[1].toLowerCase()]) {
-      return finish(quantity, "count",
-        COUNT_UNITS[countMatch[1].toLowerCase()], countMatch[2]);
-    }
-    return finish(quantity, "count", "", rest);
+    return finishCount(quantity, rest);
   }
   // No quantity: grouped as needed.
   return finish(null, "as-needed", "", text);
@@ -1578,23 +1619,31 @@ if (typeof document !== "undefined") {
     shopping.replaceChildren();
     const items = aggregateShoppingList(state.mealPlan.dishes, state.mealPlan.manual);
     document.getElementById("shopping-empty").hidden = items.length !== 0;
+    const gotCount = items.filter(item =>
+      state.mealPlan.excluded.includes(item.key)).length;
+    document.getElementById("shopping-count").textContent = items.length
+      ? `${items.length - gotCount} to buy · ${gotCount} got` : "";
     for (const item of items) {
-      const row = element("div", "source-row");
-      const label = element("label", "shopping-item");
-      const checkbox = element("input");
-      checkbox.type = "checkbox";
-      checkbox.checked = !state.mealPlan.excluded.includes(item.key);
-      checkbox.setAttribute("aria-label", `Include ${item.line}`);
-      checkbox.addEventListener("change", () => {
-        state.mealPlan.excluded = checkbox.checked
+      const got = state.mealPlan.excluded.includes(item.key);
+      const row = element("div", got ? "source-row shopping-row got" : "source-row shopping-row");
+      const main = element("div", "shopping-main");
+      main.append(element("span", "shopping-item", item.line));
+      main.append(element("p", "hint",
+        item.contributions.map(c => `${c.title}: ${c.amountText}`).join(" · ")));
+      const button = element("button", "secondary got-button",
+        got ? "Got ✓" : "Got");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(got));
+      button.setAttribute("aria-label", got
+        ? `Undo got for ${item.line}` : `Mark ${item.line} as already got`);
+      button.addEventListener("click", () => {
+        state.mealPlan.excluded = got
           ? state.mealPlan.excluded.filter(key => key !== item.key)
           : [...state.mealPlan.excluded, item.key];
         saveMealPlan();
+        renderMealPlan();
       });
-      label.append(checkbox, element("span", "", item.line));
-      row.append(label);
-      row.append(element("p", "hint",
-        item.contributions.map(c => `${c.title}: ${c.amountText}`).join(" · ")));
+      row.append(main, button);
       shopping.append(row);
     }
   }
