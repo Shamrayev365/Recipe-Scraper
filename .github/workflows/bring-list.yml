@@ -1,4 +1,4 @@
-name: Publish Bring shopping list
+name: Send shopping list to Bring
 
 on:
   issues:
@@ -9,9 +9,9 @@ permissions:
   issues: write
 
 jobs:
-  publish-bring-list:
-    # Only the repository owner's own bring-list issues may publish the
-    # public shopping-list page; anyone else's issue is ignored.
+  send-to-bring:
+    # Only the repository owner's own bring-list issues may send items to
+    # Bring or publish the fallback page; anyone else's issue is ignored.
     if: >-
       github.event.issue.user.login == 'Shamrayev365' &&
       contains(github.event.issue.labels.*.name, 'bring-list')
@@ -25,14 +25,36 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Publish shopping list page from issue
+      # Primary path: add items directly to the shared Bring list via
+      # Bring's unofficial API. Credentials come from Actions secrets
+      # (BRING_EMAIL / BRING_PASSWORD, optional BRING_LIST_NAME) and are
+      # never printed. continue-on-error so the fallback below can run.
+      - name: Send items directly to Bring
+        id: direct
+        continue-on-error: true
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          BRING_EMAIL: ${{ secrets.BRING_EMAIL }}
+          BRING_PASSWORD: ${{ secrets.BRING_PASSWORD }}
+          BRING_LIST_NAME: ${{ secrets.BRING_LIST_NAME }}
+          BRING_RESULT_FILE: bring-result.txt
+        run: python scripts/send_to_bring_from_issue.py
+
+      # Fallback path (only if the direct send failed, e.g. secrets not
+      # set up yet): publish the public schema page for the Bring
+      # deeplink import, as before.
+      - name: Publish fallback shopping list page from issue
+        id: fallback
+        if: steps.direct.outcome == 'failure'
+        continue-on-error: true
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: python scripts/publish_bring_list_from_issue.py
 
       # Deliberately no [skip ci]: the push must trigger the Pages
       # deployment so the published page goes live for Bring to fetch.
-      - name: Commit shopping list page
+      - name: Commit fallback shopping list page
+        if: steps.direct.outcome == 'failure' && steps.fallback.outcome == 'success'
         run: |
           git add data/bring-shopping-list.html
           if git diff --cached --quiet; then
@@ -48,6 +70,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
+          DIRECT_OUTCOME: ${{ steps.direct.outcome }}
+          FALLBACK_OUTCOME: ${{ steps.fallback.outcome }}
         run: |
-          gh issue comment "$ISSUE_NUMBER" --body "Shopping list published. Once the Pages deployment finishes (usually a minute or two), use **Import into Bring** in CleanRecipe under Meal Planning & Shopping List."
-          gh issue close "$ISSUE_NUMBER" --reason completed
+          RESULT="$(cat bring-result.txt 2>/dev/null || echo 'Direct Bring send did not run.')"
+          if [ "$DIRECT_OUTCOME" = "success" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "$RESULT"
+            gh issue close "$ISSUE_NUMBER" --reason completed
+          elif [ "$FALLBACK_OUTCOME" = "success" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "$RESULT
+
+          Fallback: the shopping list was published as a public page instead. Once the Pages deployment finishes (usually a minute or two), use **Import into Bring** in CleanRecipe under Meal Planning & Shopping List (fallback section). To get direct sending working, add the \`BRING_EMAIL\` and \`BRING_PASSWORD\` Actions secrets (Settings > Secrets and variables > Actions)."
+            gh issue close "$ISSUE_NUMBER" --reason completed
+          else
+            gh issue comment "$ISSUE_NUMBER" --body "$RESULT
+
+          The fallback page could not be published either, so nothing was sent. This issue has been left open."
+          fi
