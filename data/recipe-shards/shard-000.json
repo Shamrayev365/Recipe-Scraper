@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T08:50:40Z",
+  "generatedAt": "2026-12-09T09:11:41Z",
   "recipes": {
     "0000974221a372725e71": {
       "author": "Samuel Goldsmith",
@@ -172,6 +172,55 @@
       "totalMinutes": 43,
       "url": "https://www.bbcgoodfood.com/recipes/cheese-onion-rugelach",
       "yield": "16"
+    },
+    "0025e960a795af2e3578": {
+      "author": "Melissa Thompson – Journalist and food writer",
+      "categories": [
+        "Dessert",
+        "Barbecue dessert",
+        "barbecue food",
+        "Crème fraîche",
+        "grilled pineapple",
+        "grown up desserts",
+        "Rum"
+      ],
+      "cookMinutes": 15,
+      "description": "Light up the barbecue and put our rum-glazed grilled pineapple on the menu. Served with a lime crème fraîche, it's a grown-up dessert that's sure to impress",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0025e960a795af2e3578",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/05/Rum-glazed-grilled-pineapple--8803e7c.jpg?resize=768,713",
+      "ingredients": [
+        "100ml dark rum",
+        "2 tbsp light brown soft sugar",
+        "¼ tsp ground nutmeg",
+        "¼ tsp ground allspice",
+        "¼ tsp ground cinnamon",
+        "200ml crème fraîche",
+        "2 limes zested and juiced",
+        "1 pineapple peeled and cut into 8 wedges",
+        "½ scotch bonnet chilli deseeded and finely chopped (optional)"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Heat the rum in a small pan over a low heat with 50ml water and stir in the sugar until it dissolves. Turn the heat up to medium and bring to the boil. Boil for 2-3 mins until the mixture thickens slightly. Remove from the heat. Stir in the spices. Mix the crème fraîche with the lime zest and juice in a separate bowl.",
+        "Arrange the coals on one side of the barbecue and light (or see tip below for cooking indoors). When the flames have died down and the coals are ashen, lay the pineapple wedges over the coals. Cook for 2-3 mins until char marks appear, then turn over.",
+        "Brush the pineapple wedges with the rum syrup and cook for 10 mins more, moving them around the grill using tongs so they don’t burn. When ready, they will be golden and soft. Remove from the barbecue, sprinkle with the chilli, if using, and serve with the lime crème fraîche."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Rum-glazed grilled pineapple with lime crème fraîche",
+      "totalMinutes": 25,
+      "url": "https://www.bbcgoodfood.com/recipes/rum-glazed-grilled-pineapple-with-lime-creme-fraiche",
+      "yield": "Serves 4-6"
     },
     "00263d7c8d2e3cfd3b70": {
       "categories": [],
@@ -357,6 +406,52 @@
       "totalMinutes": 75,
       "url": "https://thecozycook.com/peach-cobbler",
       "yield": "10 10 people"
+    },
+    "0042e7c68d9b8a5e357a": {
+      "author": "Einfach Backen Team",
+      "categories": [
+        "German",
+        "Baking",
+        "Biscuits",
+        "content exchange",
+        "Sweet",
+        "Treat"
+      ],
+      "cookMinutes": 25,
+      "description": "Take a handful of ingredients and create these dark chocolate florentines. They make a delicious treat with your afternoon tea or a tasty homemade gift",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0042e7c68d9b8a5e357a",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/05/Quick-florentines-4e0c1c3.jpg?resize=440,400",
+      "ingredients": [
+        "100g caster sugar",
+        "40g honey",
+        "60g butter",
+        "75g double cream",
+        "200g flaked almonds",
+        "60g ground almonds",
+        "100g dark chocolate"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Heat the sugar, honey and butter with the cream in a small pan. Bring the mixture to a boil and cook for 5 minutes. Add the almond flakes and ground almonds, take off the heat and mix everything well.",
+        "Heat the oven to 180C/fan 160/gas 4. Use two teaspoons to form 35 small heaps on a baking sheet lined with baking parchment. Bake for 15 minutes or until lightly caramelised to a golden colour. If the mixtures separates, simply put it back into piles with the two teaspoons.",
+        "Let the florentines cool completely. Melt the dark chocolate in a microwave or a bowl set over a pan of simmering water. Using a pastry brush, brush the underside of each florentine with chocolate, place chocolate side up and leave to set."
+      ],
+      "prepMinutes": 25,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Quick florentines",
+      "totalMinutes": 50,
+      "url": "https://www.bbcgoodfood.com/recipes/quick-florentines",
+      "yield": "Makes 35"
     },
     "00623a81d9335153fbb3": {
       "author": "Alissa",
@@ -576,6 +671,63 @@
       "url": "https://www.bbcgoodfood.com/recipes/easter-drip-cake",
       "yield": "15"
     },
+    "0098fda0efba487762c1": {
+      "author": "Das Kochrezept",
+      "categories": [
+        "Dinner",
+        "Middle Eastern",
+        "content exchange",
+        "middle eastern cooking",
+        "Pizza"
+      ],
+      "cookMinutes": 15,
+      "description": "Sometimes called 'Turkish pizza', this crispy flatbread topped with spiced mincemeat is a popular street food across the Middle East",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0098fda0efba487762c1",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/09/Lahmacun-1-c4dc646.jpg?resize=768,704",
+      "ingredients": [
+        "500g strong white bread flour",
+        "7g dried fast-action yeast",
+        "cornmeal or semolina flour for dusting",
+        "2 ripe tomatoes",
+        "2 green chillies",
+        "4 spring onions finely chopped",
+        "bunch of flat-leaf parsley ¾ finely chopped, ¼ roughly chopped",
+        "250g beef mince",
+        "2 tsp Aleppo chilli pepper flakes",
+        "pinch of ground cumin",
+        "1 tsp allspice",
+        "2 tbsp olive oil",
+        "½ lemon",
+        "½-1 medium red onion finely sliced"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Sift the flour into a large bowl, make a well in the middle and sprinkle in the yeast. Pour 125ml water over the yeast, then flick flour over the liquid to create a layer. Cover and leave to rise in a warm place for 15 mins until cracks appear on the surface of that layer.",
+        "Use your hands to mix in 250ml more water along with 1 tsp salt and knead the dough for about 10 mins until elastic and no longer sticky. Add a little more flour if you need to. Cover and leave to rise again in a warm place for 30 mins until doubled in size.",
+        "Heat the oven to as high as it will go (about 240C/220C fan/gas 9) and sprinkle one or two baking trays thinly with cornmeal.",
+        "Pour boiling water from the kettle over the tomatoes, leave to stand briefly, then drain and slip off the skins. Cut the tomatoes in half, cut out the stalks, scoop out the seeds and discard, then chop the flesh.",
+        "Halve the chillies lengthways, cut out the stalks, seeds and white inner membrane, then rinse. Cut lengthwise into fine strips, then crosswise into fine dice.",
+        "Put the tomatoes, chillies, spring onions, finely chopped parsley, beef mince, spices, 1 tsp salt and ½ tsp freshly ground black pepper into a bowl and mix well.",
+        "Take the dough and knead it briefly, then divide into four pieces and shape each into a ball. Roll each ball into a thin circle, place on the prepared baking trays. Spread with a thin layer of the meat mixture.",
+        "Bake each flatbread for 10-15 mins until the edges begin to darken. After removing from the oven, sprinkle the lahmacun with the roughly chopped parsley and sliced onion, then squeeze over a few drops of lemon juice. Serve straightaway."
+      ],
+      "prepMinutes": 40,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Homemade Turkish lahmacun",
+      "totalMinutes": 55,
+      "url": "https://www.bbcgoodfood.com/recipes/lahmacun",
+      "yield": "4"
+    },
     "00b123ced8c48e5345e5": {
       "categories": [],
       "description": "Make dinner easier with delicious make-ahead recipes! Find comforting casseroles, family dinners, appetizers, and meal prep favorites for busy days.",
@@ -740,7 +892,7 @@
       "id": "00d74053e420b2900793",
       "image": "https://cdn77-s3.lazycatkitchen.com/wp-content/uploads/2017/11/vegan-potstcikers-plate.jpg",
       "ingredients": [],
-      "lastCheckedAt": "2026-12-09T08:43:14Z",
+      "lastCheckedAt": "2026-12-09T09:04:53Z",
       "method": [],
       "publishedAt": "",
       "sourceId": "lazy-cat-kitchen",
@@ -787,6 +939,58 @@
       "totalMinutes": 2,
       "url": "https://www.bbcgoodfood.com/recipes/whisky-mac",
       "yield": "1"
+    },
+    "0103e3a6abbf187c8d63": {
+      "author": "Yvonne Cobb",
+      "categories": [
+        "Dessert",
+        "Chocolate",
+        "Chocolate tart",
+        "Digestive biscuits",
+        "Tart",
+        "vegan desserts"
+      ],
+      "cookMinutes": 10,
+      "description": "Perfect for a dinner party, this vegan tart has a crunchy digestive base and creamy chocolate filling made with coconut milk",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0103e3a6abbf187c8d63",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/04/Vegan-choc-tart-565cf6d.jpg?resize=768,713",
+      "ingredients": [
+        "350g digestive biscuits",
+        "2 tbsp cocoa powder",
+        "1 tbsp plain flour",
+        "1 tbsp golden syrup",
+        "125-175g vegan margarine or butter, plus extra for the tin",
+        "2 x 400g cans coconut milk chilled",
+        "200g dark chocolate",
+        "1 tbsp golden syrup",
+        "edible silver or gold glitter spray",
+        "raspberries"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Heat the oven to 200C/180C fan/gas 6. Crush the biscuits to crumbs in a bowl using the end of a rolling pin or by pulsing in a food processor. Mix in the cocoa powder, flour, syrup and enough vegan margarine or butter to create a dough. Butter a 23cm loose bottom tart tin and press the mixture into the tin.",
+        "Bake in the oven for 10-12 mins, then leave to cool in the tin.",
+        "Meanwhile, make the filling. Open the cans of coconut milk which will have separated with the water at the top and the thick coconut at the bottom. Discard the water (or use it to make a smoothie) and tip the thick coconut into a bowl.",
+        "Break the dark chocolate into pieces and melt in the microwave on high in 10-second bursts, stirring in between, or in a heatproof bowl set over a pan of simmering water until smooth. Add the coconut along with the golden syrup and whisk together, beating hard until there are no lumps of coconut left.",
+        "Pour the filling over the base of the tart and put in the fridge to set for 3-4 hrs, or overnight.",
+        "Spray the tart with edible silver or gold glitter spray, if you like, and serve with raspberries. Will keep in the fridge for three days – it actually tastes even better one or two days after baking."
+      ],
+      "prepMinutes": 25,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Easy chocolate tart",
+      "totalMinutes": 35,
+      "url": "https://www.bbcgoodfood.com/recipes/easy-chocolate-tart",
+      "yield": "Serves 12-14"
     },
     "010467c20f278832414e": {
       "author": "Alissa",
@@ -1195,6 +1399,52 @@
       "url": "https://www.bbcgoodfood.com/recipes/honeyed-beetroot-carrot-salad-with-feta-hazelnuts",
       "yield": "6"
     },
+    "0133c5ea6cbb0d7a3925": {
+      "author": "Einfach Backen Team",
+      "categories": [
+        "German",
+        "Baking",
+        "Biscuits",
+        "content exchange",
+        "Sweet",
+        "Treat"
+      ],
+      "cookMinutes": 8,
+      "description": "These delectable biscuits are easy to make and full of spice. Make a batch of these moreish bites for a thoughtful homemade gift for someone special",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0133c5ea6cbb0d7a3925",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/05/Speculoos-cookies-83ecfd7.jpg?resize=440,400",
+      "ingredients": [
+        "270g plain flour plus a little for dusting",
+        "150g caster sugar",
+        "pinch baking powder",
+        "2 tsp speculoos spice (a mixture of cinnamon, cloves, coriander, ginger, cardamom and nutmeg), available online",
+        "100ml milk",
+        "100g butter at room temperature",
+        "200g flaked almonds"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Mix the flour, sugar, a pinch of salt, the baking powder and spice in a bowl. Add 50ml of milk and the butter. Knead quickly into a smooth dough, then wrap in foil and chill for 1 hour.",
+        "Heat the oven to 200C/fan 180C/gas 6. Line 2-3 baking sheets with baking parchment. Sprinkle the baking parchment with the flaked almonds. Roll the dough out on a lightly floured worksurface to about 3mm thick. Cut into rectangles (about 4cm x 6cm). Put these on the trays and press them down lightly on the almonds. Brush the biscuits with the remaining milk and bake for 8 minutes, keeping an eye on them to make sure they don’t get too brown at the edges. Allow to cool.",
+        "Trim any almonds sticking out of the edges of the speculoos to neaten them. Store in an airtight container."
+      ],
+      "prepMinutes": 30,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Speculoos cookies",
+      "totalMinutes": 38,
+      "url": "https://www.bbcgoodfood.com/recipes/speculoos-cookies",
+      "yield": "Makes 45"
+    },
     "01391180cdddc11dd411": {
       "author": "Cassie Best",
       "categories": [
@@ -1455,6 +1705,54 @@
       "totalMinutes": 50,
       "url": "https://www.connoisseurusveg.com/creamy-vegan-gnocchi-soup",
       "yield": "6"
+    },
+    "01629f49fadd16bdfc51": {
+      "author": "Samuel Goldsmith",
+      "categories": [
+        "Lunch",
+        "Starter",
+        "Chowder",
+        "goodhealth",
+        "Soup",
+        "Sweetcorn"
+      ],
+      "cookMinutes": 30,
+      "description": "Combine different alliums to give a layered onion flavour to this vegetarian sweetcorn chowder. The sweetness of the corn pairs with onions beautifully",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "01629f49fadd16bdfc51",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/08/Sweetcorn-chowder-ee464cf.jpg?resize=768,713",
+      "ingredients": [
+        "1 tbsp sunflower oil",
+        "1 small onion chopped",
+        "8 spring onions sliced",
+        "400g new potatoes peeled and halved",
+        "1l vegetable stock",
+        "500g sweetcorn kernels",
+        "200ml milk",
+        "small bunch of chives chopped"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Heat the oil in a saucepan over a medium heat. Tip in the small chopped onions and most of the sliced spring onions (reserving around 2 tbsp) and fry for 6-8 mins, until soft but not golden.",
+        "Scatter in the potatoes and fry for 4 mins, to soften a little, then pour in the stock and bring to a boil. Reduce the heat to medium-low and simmer for 15 mins.",
+        "Season to taste, then tip in the sweetcorn and pour in the milk. Cook for 3-4 mins until the corn is tender. At this point, you can serve it chunky or blitz using a hand blender to break it up a little.",
+        "Divide between bowls, then scatter over the chives before serving."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Sweetcorn chowder",
+      "totalMinutes": 40,
+      "url": "https://www.bbcgoodfood.com/recipes/sweetcorn-chowder",
+      "yield": "4"
     },
     "0165c19a3cdb5ffbd550": {
       "author": "Sara Buenfeld",
@@ -1926,6 +2224,53 @@
       "title": "Vegan Mongolian Beef",
       "url": "https://www.connoisseurusveg.com/vegan-mongolian-beef",
       "yield": ""
+    },
+    "0226d6f32da517c50e8c": {
+      "author": "Samuel Goldsmith",
+      "categories": [
+        "Dessert",
+        "Autumn dessert",
+        "British desserts",
+        "Crumble",
+        "Oats",
+        "Pears"
+      ],
+      "cookMinutes": 40,
+      "description": "Usher in autumn with our twist on the favourite crumble pudding. With soft pears and a crunchy topping with added hazelnuts, it's no wonder this is a classic British dessert",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0226d6f32da517c50e8c",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/09/Pear-crumble-834edc2.jpg?resize=768,713",
+      "ingredients": [
+        "4 pears peeled, cored and quartered lengthways",
+        "100g dark brown soft sugar",
+        "½ lemon juiced",
+        "1tsp vanilla extract",
+        "250g plain flour",
+        "150g cold butter cut into chunks",
+        "75g dark brown soft sugar",
+        "50g chopped hazelnuts",
+        "custard to serve"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Heat the oven to 200C/180C fan/gas 4. Lay the pears out in a medium ovenproof dish that fits them snugly. You don’t want large gaps between the pears or you won’t have enough topping to cover them. Scatter over the sugar and pour over the lemon juice and vanilla. Mix using your hands to coat the fruit well.",
+        "Tip the flour into a large bowl and rub in the butter using your fingertips until you achieve a coarse breadcrumb texture. Stir in the sugar and hazelnuts, then scatter this over the pears. Try not to pack it down too tightly, so that it remains crumbly when cooked. If you have any crumble topping left over, cook this next to the crumble in a small ovenproof dish (you can scatter it over the bowls of crumble later). Bake for 40-50 mins until golden and the pears are cooked through. Serve with custard."
+      ],
+      "prepMinutes": 20,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Pear crumble",
+      "totalMinutes": 60,
+      "url": "https://www.bbcgoodfood.com/recipes/pear-crumble",
+      "yield": "6"
     },
     "02291c9977c9adf2c688": {
       "author": "Cassie Best",
@@ -3212,6 +3557,62 @@
       "url": "https://www.bbcgoodfood.com/recipes/chicken-schnitzel-coleslaw",
       "yield": "4"
     },
+    "02df24cced854447be55": {
+      "author": "",
+      "categories": [
+        "Sides",
+        "All",
+        "American",
+        "English",
+        "vegan sausage stuffing",
+        "vegan stuffing",
+        "vegan thanksgiving"
+      ],
+      "cookMinutes": 35,
+      "description": "Crispy and fluffy vegan sausage stuffing packed with herby flavour and meaty sausage pieces. Ideal for thanksgiving or any plant-based holiday feast!",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "02df24cced854447be55",
+      "image": "https://schoolnightvegan.com/wp-content/uploads/2024/08/vegan-sage-and-sausage-stuffing-18.jpg",
+      "ingredients": [
+        "400 g bread (cut into small cubes (ideally stale))",
+        "150 g vegan butter",
+        "400 g vegan sausages (chopped into small pieces)",
+        "1 large onion (finely chopped)",
+        "2 stalks celery (finely diced)",
+        "2 cloves garlic (peeled and finely minced)",
+        "2 tablespoons fresh sage (finely chopped)",
+        "1 tsp dried sage",
+        "2 tablespoons fresh parsley (finely chopped)",
+        "2 tablespoons fresh rosemary (finely chopped)",
+        "1 tablespoon cornstarch (cornflour)",
+        "Pinch of flaky sea salt and ground black pepper",
+        "700 ml vegetable stock/broth (boiling hot)"
+      ],
+      "lastCheckedAt": "2026-12-09T09:10:22Z",
+      "method": [
+        "Preheat your oven to 300 °F (fan/convection). If using fresh bread, spread the bread cubes on a baking sheet and toast in the preheated oven for 10-15 minutes, or until slightly crispy. If using stale bread, skip this step. Once baked, change the oven temperature to 350 °F.",
+        "Remove from the oven and set aside. In a large skillet or frying pan, heat half of the vegan butter over medium heat. Add the chopped vegan sausages and cook until browned, about 5-7 minutes.",
+        "Add the onion, celery and garlic, and sauté for about 8-10 minutes, until the vegetables are softened. Remove from the heat. Stir in the herbs, cornstarch, salt and pepper and transfer to a casserole dish. Mix in the bread cubes.",
+        "Slowly pour over the boiling hot vegetable broth/stock. Dot the top with the remaining vegan butter.",
+        "Cover with foil and bake in the preheated oven for 20 minutes. Remove the foil and bake for an additional 15 minutes, or until the top is golden brown and crispy.",
+        "Remove from the oven and let it cool for a few minutes before serving."
+      ],
+      "prepMinutes": null,
+      "publishedAt": "",
+      "sourceId": "school-night-vegan",
+      "sourceName": "School Night Vegan",
+      "title": "Vegan Sausage Stuffing",
+      "totalMinutes": 35,
+      "url": "https://schoolnightvegan.com/home/vegan-sausage-stuffing",
+      "yield": "6"
+    },
     "02dfa0b2b3e0b626a2d3": {
       "author": "",
       "categories": [
@@ -3467,6 +3868,52 @@
       "totalMinutes": 75,
       "url": "https://www.bbcgoodfood.com/recipes/gochujang-chicken-wings",
       "yield": "4"
+    },
+    "03325dfce55aa43d8665": {
+      "author": "Adam Bush",
+      "categories": [
+        "Side dish",
+        "Healthy side dish",
+        "Roasted veg",
+        "Roasted vegetables"
+      ],
+      "cookMinutes": 40,
+      "description": "Enjoy roasted veg as a healthy and colourful side dish. You can use any vegetables you like – this recipe is brilliant for clearing out the fridge",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "03325dfce55aa43d8665",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/05/Roasted-vegetables-9d0e31b.png?resize=768,713",
+      "ingredients": [
+        "1 broccoli head, cut into florets",
+        "2 sweet potatoes peeled and diced",
+        "2 red peppers cut into chunks",
+        "2 courgettes diced",
+        "1 red onion cut into thin wedges",
+        "200g cherry tomatoes",
+        "3 garlic cloves crushed",
+        "3 tbsp olive oil"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Heat the oven to 200C/180C fan/gas 6.",
+        "Tip the broccoli, sweet potatoes, red peppers, courgettes, onion, garlic and tomatoes into a bowl and add the olive oil along with plenty of salt and pepper.",
+        "Toss well, then tip onto a large baking tray or two smaller trays, ensuring everything is in an even layer.",
+        "Put in the oven and roast for 35-40 mins, tossing halfway, until cooked through and lightly caramelised."
+      ],
+      "prepMinutes": 20,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Roasted vegetables",
+      "totalMinutes": 60,
+      "url": "https://www.bbcgoodfood.com/recipes/easy-roasted-vegetables",
+      "yield": "Serves 4-6"
     },
     "033a53de58556aedb6ad": {
       "author": "",
@@ -4376,6 +4823,69 @@
       "url": "https://schoolnightvegan.com/home/tahini-and-dark-chocolate-refrigerator-pie",
       "yield": ""
     },
+    "03c4152e94daa7b9e0c3": {
+      "author": "Cassie Best",
+      "categories": [
+        "Dinner",
+        "Burgers",
+        "Calcium",
+        "Cooking with children",
+        "Cooking with kids",
+        "Folate",
+        "Iron",
+        "Lamb burgers",
+        "Lamb mince"
+      ],
+      "cookMinutes": 15,
+      "description": "Get kids cooking with our spiced lamb burgers with minty yogurt. Created especially for children to follow, the recipe features easy-to-follow instructions",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "03c4152e94daa7b9e0c3",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/05/Spiced-lamb-burgers-with-minty-yogurt-4ec95b4.jpg?resize=768,713",
+      "ingredients": [
+        "500g lamb mince",
+        "1 tsp ground cumin",
+        "1 tsp ground coriander",
+        "small handful of parsley",
+        "small handful of mint",
+        "8 tbsp plain yogurt",
+        "1 Little Gem lettuce",
+        "1 tomato",
+        "1 tsp olive oil",
+        "4 burger rolls",
+        "large mixing bowl",
+        "scales",
+        "measuring spoons",
+        "chopping board",
+        "sharp knife",
+        "small bowl",
+        "frying pan or griddle pan",
+        "fish slice"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Weigh the lamb mince in a large mixing bowl, then measure the cumin and coriander using measuring spoons and add these to the lamb.",
+        "Chop the parsley (stalks too) as finely as you can and add it to the lamb, then season with salt and pepper. Use your hands to mix the ingredients together, then divide into four portions and shape into burger patties. Chill for at least 1 hour or up to a day.",
+        "Pick the mint leaves from the stalks – you only need the leaves. Finely chop the mint leaves and put them in a small bowl. Mix in the yogurt and a pinch of salt.",
+        "Finely slice the lettuce or just pull apart the leaves. Slice the tomato.",
+        "Rub the burgers all over with the oil. Place a griddle pan or frying pan on the hob over a high heat and, after a minute, carefully place the burgers in the pan and cook for 6-8 mins until nicely browned. Use a fish slice to carefully flip the burgers over and cook for another 6-8 mins. You can check if they’re cooked by cutting a burger in half – if there’s any pink meat in the middle, it needs to cook for a little longer.",
+        "Split the burger rolls in half. Spread a little minty yogurt over the base of each one. Fill the rolls with some lettuce, a slice or two of tomato and a burger. Serve immediately."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Spiced lamb burgers with minty yogurt",
+      "totalMinutes": 25,
+      "url": "https://www.bbcgoodfood.com/recipes/spiced-lamb-burgers-with-minty-yogurt",
+      "yield": "4"
+    },
     "03d2073060c4ec9211f2": {
       "author": "Linzi Pucino",
       "categories": [
@@ -4543,6 +5053,130 @@
       "url": "https://www.connoisseurusveg.com/vegan-ribs",
       "yield": "3"
     },
+    "04103d18001c83c54232": {
+      "author": "",
+      "categories": [
+        "Appetizer",
+        "Lunch",
+        "Main Course",
+        "All",
+        "American",
+        "bbq shredded tofu",
+        "shredded tofu",
+        "vegan pulled pork"
+      ],
+      "cookMinutes": 20,
+      "description": "This meaty, smoky BBQ shredded tofu makes a great vegan pulled pork substitute! Ideal for sandwiches, rice bowls and salads, it's the perfect way to bring tofu to grilling season!",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "04103d18001c83c54232",
+      "image": "https://schoolnightvegan.com/wp-content/uploads/2024/07/BBQ-shredded-tofu-vegan-pulled-pork-15.jpg",
+      "ingredients": [
+        "450 g extra firm tofu (drained)",
+        "2 tablespoons olive oil",
+        "120 ml ketchup",
+        "3 tablespoons dark soy sauce",
+        "2 tablespoon white wine vinegar (or sub for any white vinegar or apple cider vinegar)",
+        "2 teaspoon smoked paprika",
+        "2 teaspoon garlic powder",
+        "2 teaspoon onion powder",
+        "1 teaspoon black pepper",
+        "1/2 teaspoon cayenne pepper or chilli powder (optional, for extra heat)",
+        "3 tablespoons maple syrup (or sub for agave)",
+        "1 tablespoon vegan Worcestershire sauce",
+        "1 tablespoon liquid smoke (optional, for a smoky flavor)"
+      ],
+      "lastCheckedAt": "2026-12-09T09:10:22Z",
+      "method": [
+        "Shred the tofu using the large holes of a box grater. Spread the shredded tofu on a clean kitchen towel or paper towels, press gently to remove excess moisture.",
+        "In a small bowl, combine the olive oil, ketchup, dark soy sauce, vinegar, smoked paprika, garlic powder, onion powder, black pepper, cayenne pepper (if using), maple syrup, vegan Worcestershire sauce, and liquid smoke (if using).",
+        "Add the shredded tofu to a large bowl and add half of the sauce along with 120ml water. Mix carefully to ensure all the tofu is evenly coated without breaking up the shreds.",
+        "To bake: Preheat your oven to 375°F (190°C). Line a baking sheet with parchment paper or lightly grease it with olive oil. Spread the marinated tofu in a single layer on the baking sheet.",
+        "Bake for 25-30 minutes, stirring very carefully at least three times throughout the total baking time, until the tofu is slightly crispy on the edges and browned.",
+        "For frying: Heat 1 tablespoon of olive oil in a large skillet over medium-high heat. Add the marinated tofu to the skillet and cook, stirring occasionally, for about 10-15 minutes until the tofu is lightly browned, being careful not to break up the tofu.",
+        "Once the tofu is cooked, stir through the remaining sauce and serve on buns with slaw, in tacos with salsa, or with rice. To store the shredded tofu, transfer to an airtight container and store in the fridge for 2-3 days. Reheat in a frying pan or the microwave."
+      ],
+      "prepMinutes": 15,
+      "publishedAt": "",
+      "sourceId": "school-night-vegan",
+      "sourceName": "School Night Vegan",
+      "title": "BBQ Shredded Tofu - Vegan Pulled Pork",
+      "totalMinutes": 35,
+      "url": "https://schoolnightvegan.com/home/bbq-shredded-tofu-vegan-pulled-pork",
+      "yield": "4"
+    },
+    "041e0ad14398a1265dfd": {
+      "author": "",
+      "categories": [
+        "Main Course",
+        "American",
+        "Beef Stir Fry with Noodles",
+        "Easy",
+        "Sauce",
+        "Sour Cream",
+        "Swedish Meatballs"
+      ],
+      "cookMinutes": 40,
+      "description": "These juicy and flavorful Swedish Meatballs are smothered in a savory gravy cream sauce that you can serve with noodles or mashed potatoes.",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "041e0ad14398a1265dfd",
+      "image": "https://thecozycook.com/wp-content/uploads/2022/08/Swedish-Meatballs-f.jpg",
+      "ingredients": [
+        "2 tablespoons olive oil (divided in half)",
+        "½ cup yellow onion (finely diced)",
+        "2 cloves garlic (minced)",
+        "½ cup panko breadcrumbs",
+        "¼ cup Parmesan cheese",
+        "1 large egg (whisked)",
+        "1/3 cup milk",
+        "1 teaspoon salt",
+        "¼ teaspoon EACH: dried oregano, ground allspice, ground nutmeg, pepper",
+        "¾ lb. ground beef (80% lean)",
+        "½ lb. ground pork",
+        "4 tablespoons butter",
+        "4 tablespoons flour",
+        "2 cups beef broth",
+        "1 chicken bouillon cube (see notes)",
+        "2 teaspoons Worcestershire sauce",
+        "1 teaspoon Dijon mustard",
+        "1 teaspoon dried parsley",
+        "½ cup sour cream (at room temperature)"
+      ],
+      "lastCheckedAt": "2026-12-09T09:10:49Z",
+      "method": [
+        "Heat ½ of the olive oil in a large, high-walled skillet over medium heat. Add the finely diced onions and garlic. Soften for 5 minutes. Set aside and let cool.",
+        "In a large bowl, combine the breadcrumbs, Parmesan cheese, whisked egg, milk, cooled onions/garlic, salt, oregano, allspice, nutmeg, and pepper. Gently incorporate the meat until evenly combined, but without overworking it (otherwise the meatballs will be tough instead of tender).",
+        "Roll into 1 ½-inch meatballs and place on a plate. (A small cookie scoop makes it easier to roll balls of uniform size.) Transfer to the fridge and let them chill for 15 minutes, or up to overnight. Cover if chilling overnight.",
+        "While the meatballs chill, combine the beef broth, chicken bouillon, Worcestershire sauce, Dijon, and parsley in a large measuring cup with a spout. Set aside.",
+        "Heat remaining olive oil in a large skillet over medium-high heat.",
+        "Brown the meatballs in batches, leave plenty of room around each so that you can easily rotate them with a spoon to brown on all sides. Brown for about 1 minute per side. Remove and set aside. Decrease heat slightly as needed throughout cooking. Drain any excess oil when finished.",
+        "Melt the butter in the same skillet over medium heat. Use a silicone spatula to “clean” the bottom of the skillet. Stir in the flour and cook for 2 minutes, stirring continuously, until it begins to brown.",
+        "Add the beef broth mixture in small splashes, stirring continuously. Bring to a boil, then reduce to a simmer.",
+        "Place the sour cream in a medium bowl. To prevent curdling, slowly stir in about ¼ cup of the warm sauce until smooth. Pour the tempered sour cream back into the pot and stir over low heat until incorporated.",
+        "Add the meatballs back to the skillet along with any juices from the plate. Spoon the sauce on top. Allow them to heat through over low heat for 10-15 minutes (or until cooked through), partially covered. Garnish with fresh parsley and serve over mashed potatoes or egg noodles."
+      ],
+      "prepMinutes": 25,
+      "publishedAt": "",
+      "sourceId": "the-cozy-cook",
+      "sourceName": "The Cozy Cook",
+      "title": "Swedish Meatball Recipe",
+      "totalMinutes": 65,
+      "url": "https://thecozycook.com/swedish-meatball-recipe",
+      "yield": "33 33 Meatballs"
+    },
     "042469b455f4186a3053": {
       "author": "Cassie Best",
       "categories": [
@@ -4597,6 +5231,62 @@
       "totalMinutes": 90,
       "url": "https://www.bbcgoodfood.com/recipes/dubai-chocolate-cheesecake",
       "yield": "15"
+    },
+    "042f1550d27530c126dc": {
+      "author": "",
+      "categories": [
+        "Drinks",
+        "American",
+        "gluten-free",
+        "refined sugar free",
+        "soy-free",
+        "vegan"
+      ],
+      "cookMinutes": 5,
+      "description": "This Creamy Vegan Eggnog is rich, sweet, and indulgent, just like a holiday beverage should be. Plus, it’s so simple to make and so satisfying that you’ll never go back to traditional eggnog.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "042f1550d27530c126dc",
+      "image": "https://rainbowplantlife.com/wp-content/uploads/2020/12/eggnog-with-holiday-lights-zoomed-1-of-1-scaled.jpg",
+      "ingredients": [
+        "1 cup (140g) raw cashews, (soaked in boiling water for 1 hour*)",
+        "1 (13.5 ounce) (400 ml) can full-fat coconut milk",
+        "1 1/2 cups (360 ml) creamy plant-based milk ((I use oat milk))",
+        "6 - 8 tablespoons coconut sugar or brown sugar",
+        "1 teaspoon ground cinnamon",
+        "1 teaspoon freshly grated nutmeg",
+        "1/4 teaspoon ground cloves",
+        "1/4 teaspoon cardamom",
+        "1/2 teaspoon pure vanilla extract",
+        "1 pinch fine sea salt",
+        "2 to 4 ounces bourbon ((optional))",
+        "Vegan whipped topping or coconut whipped cream ((optional))",
+        "Freshly grated nutmeg, (for dusting)",
+        "Ground cinnamon, (for dusting)"
+      ],
+      "lastCheckedAt": "2026-12-09T09:09:26Z",
+      "method": [
+        "Drain the soaked cashews and rinse well. Add to a blender with the coconut milk, plant-based milk, 6 tablespoons of the sugar, cinnamon, nutmeg, cloves, cardamom, vanilla, and salt.",
+        "Blend on medium-high or high speed, until creamy and smooth and all cashews have been pulverized, scraping down the sides as you go. This should take 1-3 minutes.",
+        "If you want to serve the eggnog hot, transfer it to a saucepan and heat over medium heat for a few minutes until warm.",
+        "To serve chilled, transfer the eggnog to the fridge until chilled.",
+        "To make boozy eggnog, add 1/2 to 1 ounce of bourbon to each of 4 mugs. Divide the eggnog and pour into each of the four mugs, stir well to combine.",
+        "If desired, top with vegan whipped topping or coconut whipped cream. Dust with a bit more cinnamon and freshly grated nutmeg."
+      ],
+      "prepMinutes": null,
+      "publishedAt": "",
+      "sourceId": "rainbow-plant-life",
+      "sourceName": "Rainbow Plant Life",
+      "title": "Creamy Vegan Eggnog",
+      "totalMinutes": 5,
+      "url": "https://rainbowplantlife.com/creamy-vegan-spiced-eggnog",
+      "yield": "4"
     },
     "043d5f55b2474ae39915": {
       "author": "Minimalist Baker",
@@ -4777,6 +5467,54 @@
       "totalMinutes": 210,
       "url": "https://www.bbcgoodfood.com/recipes/haleem-pakistani-haleem",
       "yield": "Serves 4-6 as a side"
+    },
+    "044d88c29354e38ad202": {
+      "author": "Samuel Goldsmith",
+      "categories": [
+        "Lunch",
+        "Caprese sandwich",
+        "Family food",
+        "Focaccia",
+        "Mozzarella",
+        "Pesto",
+        "Picnic food"
+      ],
+      "cookMinutes": null,
+      "description": "Load slices of focaccia with pesto, mozzarella, rocket, red onion and tomato. They're a perfect sandwich for feeding a crowd in a picnic.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "044d88c29354e38ad202",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/05/Caprese-sandwich-e1fb6a4.jpg?resize=768,713",
+      "ingredients": [
+        "4 thick slices of focaccia or 8 slices of bread, to serve",
+        "2 tbsp basil pesto (ensure vegetarian, if needed)",
+        "2 tsp extra virgin olive oil",
+        "handful of rocket",
+        "2 x 125g balls of mozzarella sliced (ensure vegetarian, if needed)",
+        "2 large ripe tomatoes sliced",
+        "small handful of basil leaves",
+        "1⁄2 small red onion sliced (optional)",
+        "2 tsp thick balsamic vinegar"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "If using focaccia, cut the slices across the middle so you have a total of eight slices. Spread 1/4 tbsp pesto over four of the focaccia or bread slices, and drizzle each of the remaining four slices with 1/2 tsp olive oil.",
+        "Divide the rocket, mozzarella, tomatoes, basil leaves and red onion slices over the pesto-topped focaccia or bread. Drizzle 1/4 tsp balsamic vinegar over each of the remaining slices. Sandwich the slices together, wrap up for a picnic or serve straightaway. Best eaten on the day they’re made."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Caprese sandwich",
+      "totalMinutes": 10,
+      "url": "https://www.bbcgoodfood.com/recipes/caprese-sandwich",
+      "yield": "4"
     },
     "044dd596f4866739f5f2": {
       "author": "Barney Desmazery",
@@ -5222,6 +5960,106 @@
       "totalMinutes": 10,
       "url": "https://madeleineolivia.co.uk/easy-energy-balls",
       "yield": "6"
+    },
+    "04a97239e468ef5f1d69": {
+      "author": "Barney Desmazery",
+      "categories": [
+        "Barbecue",
+        "piri-piri",
+        "Pork",
+        "Pork ribs",
+        "Ribs"
+      ],
+      "cookMinutes": 240,
+      "description": "Try these pull-apart pork ribs with smoky piri-piri spices and a sticky barbecue sauce. Cook them on a barbecue if you like, or in the oven",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "04a97239e468ef5f1d69",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/06/Piri-piri-pork-ribs-4a07da9.jpg?resize=768,713",
+      "ingredients": [
+        "2 racks baby back pork ribs (600-700g each)",
+        "3 red chillies",
+        "6 garlic cloves roughly chopped",
+        "100ml red wine vinegar",
+        "2 tbsp honey",
+        "200g ketchup",
+        "1 tbsp light brown soft sugar",
+        "1 tbsp smoked paprika",
+        "2 tsp dried oregano"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Tip all the marinade ingredients into a mini chopper or blender along with a large pinch of salt and blitz until smooth. If there’s a thin membrane on the back of the ribs, peel this off as best you can. Smear half the marinade over the ribs, then transfer to a large plate, cover and chill for at least 2 hrs or up to 24 hrs.",
+        "If you have a lidded or kettle barbecue, set it up for indirect cooking (with coals on one side and a drip tray under where you’ll be cooking the ribs). If you can read the temperature on your barbecue, it should be at about 150C. Or, heat the oven to 160C/140C fan/gas 3. If slow-cooking on the barbecue over the drip tray, first pour 500ml water into the tray, lay the ribs on the grill rack above, cover the barbecue with its lid and cook the ribs for 2-3 hrs, turning occasionally and topping up the tray with water if needed. If you’re starting the ribs off in the oven, put them in a roasting tray, cover tightly with foil and bake for 2 hrs-2 hrs 30 mins until the bones are exposed and the meat is tender. While the ribs are cooking, tip the rest of the marinade into a small saucepan and simmer for 10 mins until thick and gloopy –this is the sauce to serve with the ribs. When the ribs are cooked, leave to cool a little and tip any cooking juices into the barbecue sauce. The sauce and ribs can be prepared up to two days ahead, left to cool then kept chilled.",
+        "Remove the ribs to a board and remove the drip tray from the barbecue, if using. Set the barbecue up for direct cooking, light some new coals or set a gas barbecue to medium. Return the ribs to the grill, then brush generously with the sauce. Working quickly, grill the ribs, basting with more sauce as soon as they start to char and turn every minute until well-coated, charred at the edges, caramelised and sticky. Serve each person a half-rack of ribs with any extra sauce on the side."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Piri-piri pork ribs",
+      "totalMinutes": 250,
+      "url": "https://www.bbcgoodfood.com/recipes/piri-piri-pork-ribs",
+      "yield": "4"
+    },
+    "04d4ed02ddc57046a606": {
+      "author": "Minimalist Baker",
+      "categories": [
+        "Condiment",
+        "Gluten-Free",
+        "Japanese-Inspired",
+        "Oil-Free",
+        "Vegan",
+        "easy teriyaki sauce",
+        "gluten free teriyaki sauce",
+        "homemade teriyaki sauce",
+        "how to make teriyaki sauce",
+        "recipe for teriyaki sauce",
+        "teriyaki sauce"
+      ],
+      "cookMinutes": 14,
+      "description": "Salty, sweet, tangy homemade teriyaki sauce that’s SUPER versatile and happens to be gluten-free and naturally sweetened! Just 6 ingredients and 20 minutes required!",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "04d4ed02ddc57046a606",
+      "image": "https://minimalistbaker.com/wp-content/uploads/2021/11/Easy-Homemade-Teriyaki-Sauce-SQUARE.jpg",
+      "ingredients": [
+        "1/4 cup tamari ((ensure gluten-free as needed // if soy-free, sub coconut aminos))",
+        "2-3 Tbsp maple syrup",
+        "2 Tbsp rice vinegar",
+        "3/4 cup water",
+        "1 ½ tsp ginger, peeled and roughly chopped ((~1 ½ inch piece or 6 g))",
+        "3 cloves garlic, roughly chopped",
+        "2 tsp cornstarch"
+      ],
+      "lastCheckedAt": "2026-12-09T09:08:26Z",
+      "method": [
+        "Add all ingredients (tamari or coconut aminos, maple syrup, rice vinegar, water, ginger, garlic, and cornstarch) to a high-speed blender. Blend on medium-low speed until no large chunks of ginger or garlic remain and the mixture is well combined — about 30 seconds. It will look pale and foamy — this is normal!",
+        "Transfer the mixture to a medium saucepan (large enough for the mixture to boil) and turn to medium heat. Let the sauce come to a boil and keep an eye on it — it should begin to bubble vigorously and start going up the sides of the pan. This will take about 2-3 minutes.",
+        "Once boiling and bubbly, reduce the heat to low and whisk for 5-10 minutes, or until the sauce reaches your desired thickness. We like whisking for 5 minutes and leaving the sauce on the thinner side, as it will thicken even more as it cools. If you like your teriyaki sauce thicker, whisk for up to 10 minutes.",
+        "Transfer to a heat-proof container like a glass jar or storage container and let cool. Enjoy it in our Rainbow Vegetable Edamame Bowls, or in place of the tahini sauce or peanut sauce in our Tofu Noodle Stir-Fry with Spring Vegetables or Crispy Tofu Lettuce Wraps.",
+        "Leftover sauce will keep in the refrigerator for 4-5 days or in the freezer for up to 1 month."
+      ],
+      "prepMinutes": 6,
+      "publishedAt": "",
+      "sourceId": "minimalist-baker",
+      "sourceName": "Minimalist Baker",
+      "title": "Easy Homemade Teriyaki Sauce (Gluten-Free)",
+      "totalMinutes": 20,
+      "url": "https://minimalistbaker.com/easy-homemade-teriyaki-sauce-gluten-free",
+      "yield": "8 8 (2-Tbsp servings)"
     },
     "04e3d4185b137810af1b": {
       "author": "",
@@ -5872,6 +6710,117 @@
       "totalMinutes": 70,
       "url": "https://www.bbcgoodfood.com/recipes/tahini-sesame-loaf-cake",
       "yield": "10"
+    },
+    "05a6f25b730608267383": {
+      "categories": [],
+      "description": "My easy vegan pie crust is foolproof to make and deliciously buttery and crisp. Ideal for vegan pies as well as tarts and pastries.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "microdata-or-plugin",
+      "extractionStatus": "extracted",
+      "id": "05a6f25b730608267383",
+      "image": "https://schoolnightvegan.com/wp-content/uploads/2022/10/vegan-pie-crust-14.jpg",
+      "ingredients": [
+        "Ingredients",
+        "160",
+        "g",
+        "plain white flour",
+        "▢ 160 g plain white flour",
+        "½",
+        "tablespoon",
+        "caster sugar",
+        "aka superfine sugar",
+        "▢ ½ tablespoon caster sugar aka superfine sugar",
+        "¼",
+        "teaspoon",
+        "fine sea salt",
+        "▢ ¼ teaspoon fine sea salt",
+        "115",
+        "vegan \"block\" butter",
+        ", chilled, or deodorised/refined coconut oil",
+        "▢ 115 g vegan \"block\" butter , chilled, or deodorised/refined coconut oil",
+        "▢ 160 g plain white flour ▢ ½ tablespoon caster sugar aka superfine sugar ▢ ¼ teaspoon fine sea salt ▢ 115 g vegan \"block\" butter , chilled, or deodorised/refined coconut oil",
+        "Ingredients ▢ 160 g plain white flour ▢ ½ tablespoon caster sugar aka superfine sugar ▢ ¼ teaspoon fine sea salt ▢ 115 g vegan \"block\" butter , chilled, or deodorised/refined coconut oil Metric - US Customary"
+      ],
+      "lastCheckedAt": "2026-12-09T09:10:22Z",
+      "method": [
+        "Instructions",
+        "Add the flour, caster sugar and salt to a food processor and pulse a few times to combine. Add the vegan butter and run the food processor until the mixture resembles a coarse, sandy meal.",
+        "160 g plain white flour,",
+        "½ tbsp caster sugar,",
+        "¼ tsp fine sea salt,",
+        "115 g vegan \"block\" butter",
+        "160 g plain white flour, ½ tbsp caster sugar, ¼ tsp fine sea salt, 115 g vegan \"block\" butter",
+        "Add the flour, caster sugar and salt to a food processor and pulse a few times to combine. Add the vegan butter and run the food processor until the mixture resembles a coarse, sandy meal. 160 g plain white flour, ½ tbsp caster sugar, ¼ tsp fine sea salt, 115 g vegan \"block\" butter",
+        "Slowly drizzle in 3-4 tablespoon of ice cold water while the food processor is running. Remove the dough - it should still be crumbly.",
+        "Roughly push the crumbly dough with the heel of your hand into the counter around 5-6 times. Gather the dough into a ball and then pat into a disc. Wrap in cling film and refrigerate for at least 1 hour.",
+        "Lightly dust a clean counter and remove the pastry from the fridge. Allow the pastry to sit for 10-15 mins before unwrapping the cling film.",
+        "Unwrap and dust the surface of the pastry with a little flour. Use a rolling pin to roll out the dough into a 30.5 (12 inch) circle then carefully lift the rolled dough and drape over a 23cm (9 inch) pie tin or dish. Use scissors to trim the overhanging pastry to around 1 ½ cm (approx ½ an inch) then fold the edge pastry under itself, all the way around, to create a full lipped crust.",
+        "Place the pie dish into the freezer for at least 1 hour. If you’re not blind baking the pie crust, your pastry is now ready to fill and bake according to your recipe.",
+        "If your recipe does require blind baking, 20 mins before you’re ready to bake, preheat the oven to 175 °C . Remove the pie tin from the freezer and prick all over the base of the pastry with a fork. Line the pastry with tin foil then fill the tinfoil with baking weights or dried beans/peas/rice. Place in the oven to bake for 20 minutes then remove and take out the tin foil. Place back in the oven for 10 minutes or until evenly golden all over."
+      ],
+      "publishedAt": "",
+      "sourceId": "school-night-vegan",
+      "sourceName": "School Night Vegan",
+      "title": "Vegan Pie Crust",
+      "url": "https://schoolnightvegan.com/home/vegan-pie-crust",
+      "yield": ""
+    },
+    "05a8cf1b24b065ddac4f": {
+      "author": "Madeleine Olivia",
+      "categories": [
+        "Appetizer",
+        "Side Dish",
+        "British",
+        "English",
+        "BBQ side",
+        "Vegan BBQ",
+        "Vegan kebabs"
+      ],
+      "cookMinutes": 15,
+      "description": "A simple staple for veggies with a BBQ flavoured twist.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "05a8cf1b24b065ddac4f",
+      "image": "https://madeleineolivia.co.uk/wp-content/uploads/2024/08/edit-IMG_2096-1.jpg",
+      "ingredients": [
+        "2 red onions (cut into wedges)",
+        "1 courgette (sliced)",
+        "1 yellow pepper (sliced)",
+        "200 g chestnut mushrooms",
+        "250 g cherry tomatoes",
+        "2 tbsp BBQ sauce (for GF sub in GF BBQ sauce)",
+        "Juice of a lemon",
+        "Salt and pepper",
+        "Olive oil"
+      ],
+      "lastCheckedAt": "2026-12-09T09:07:15Z",
+      "method": [
+        "If using wooden skewers, soak 10 skewers in water, this will stop them from burning on your BBQ. If using metal skewers, skip this step.",
+        "Cut the red onion into wedges, the mushrooms into quarters, the courgette and pepper into large chunks.",
+        "Add everything into a bowl and cover with the BBQ sauce, a drizzle of olive oil, lemon juice and salt and pepper.",
+        "If you have time, leave to marinate in the fridge for an hour for added flavour.",
+        "Remove from the fridge and add the vegetables to your skewers. Leave a small space between the vegetables so that they all cook properly. Make sure to add hard vegetables (e.g. onion, peppers) at the end of the skewer, so that they don't fall off on the BBQ.",
+        "If you're cooking on a BBQ, grill for around 10-15 minutes, turning until golden/chargrilled on either side. If cooking in an oven, grill on medium to high heat for 10-15 minutes, turning in between."
+      ],
+      "prepMinutes": 65,
+      "publishedAt": "",
+      "sourceId": "madeleine-olivia",
+      "sourceName": "Madeleine Olivia",
+      "title": "BBQ Veggie Kebabs",
+      "totalMinutes": 80,
+      "url": "https://madeleineolivia.co.uk/bbq-veggie-kebabs",
+      "yield": "8"
     },
     "05af5104eabe38a68447": {
       "author": "Sophie Godwin – Cookery writer",
@@ -6945,6 +7894,47 @@
       "url": "https://rainbowplantlife.com/the-best-vegan-crunchwrap-supreme",
       "yield": ""
     },
+    "06745a7c8ac4bad2dc49": {
+      "author": "Barney Desmazery",
+      "categories": [
+        "Dessert",
+        "Treat",
+        "Ice lollies",
+        "Natural yogurt",
+        "Strawberries",
+        "Summer dessert"
+      ],
+      "cookMinutes": null,
+      "description": "Make the most of strawberry season with these homemade lollies. Made with yogurt and plenty of berries, they're quick and easy to prepare before freezing",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "06745a7c8ac4bad2dc49",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/06/Strawberry-ice-lollies-4da43f3.jpg?resize=768,713",
+      "ingredients": [
+        "400g strawberries hulled and roughly chopped",
+        "150g natural yogurt",
+        "30g caster sugar or 2 tbsp honey (or to taste)"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Tip the strawberries into a blender, food processor or smoothie-maker and blitz to a purée. Add the yogurt and blitz again to combine. Taste for sweetness and add as much sugar or honey as needed – this will depend on the ripeness of the fruit as well as your personal taste.",
+        "Divide the mixture evenly between the holes of a six-hole ice lolly mould – they should be filled to the brim. Insert the lolly sticks and freeze for 4 hrs or until solid. Will keep frozen for up to a month."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Strawberry ice lollies",
+      "totalMinutes": 10,
+      "url": "https://www.bbcgoodfood.com/recipes/strawberry-ice-lollies",
+      "yield": "6"
+    },
     "0680ba229590bee5db6a": {
       "author": "Ailsa Burt",
       "categories": [
@@ -7059,6 +8049,48 @@
       "totalMinutes": 120,
       "url": "https://www.bbcgoodfood.com/recipes/chocolate-hazelnut-yule-log-with-meringue-mushrooms",
       "yield": "12"
+    },
+    "06a0b01037bcdd60c13f": {
+      "author": "",
+      "categories": [
+        "Bitters",
+        "Cocktails",
+        "Drinks",
+        "Rum"
+      ],
+      "cookMinutes": null,
+      "description": "Make a fruity rum cocktail, perfect for summer sipping. This simple, eye-catching serve is a delicious combination of spicy ginger beer and sweet strawberry cordial",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "06a0b01037bcdd60c13f",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/08/currant-affairs-8fb3ef7.jpg?resize=768,698",
+      "ingredients": [
+        "50ml white rum",
+        "2 tsp peach cordial",
+        "2 tsp strawberry cordial",
+        "ginger beer to top up",
+        "4 dashes bitters",
+        "ice to serve",
+        "blackcurrants and edible flowers to garnish (optional)"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Add cubed ice to a highball glass, build all the ingredients in glass, starting with the cordials. Top up with ginger beer and garnish with blackcurrants and edible flowers, if you like."
+      ],
+      "prepMinutes": 5,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Currant affairs",
+      "totalMinutes": 5,
+      "url": "https://www.bbcgoodfood.com/recipes/currant-affairs",
+      "yield": "1"
     },
     "06a1f96c16c69aa9f779": {
       "categories": [],
@@ -7775,6 +8807,63 @@
       "url": "https://www.connoisseurusveg.com/sweet-sour-brussels-sprouts",
       "yield": "6"
     },
+    "0702cc5ff54ebe800a64": {
+      "author": "Katy Greenwood",
+      "categories": [
+        "10-30 minutes",
+        "3 of 5-a-day",
+        "4 servings",
+        "600 kcal or less",
+        "Fibre",
+        "Folate",
+        "goodhealth",
+        "Katy Greenwood",
+        "Mains",
+        "Moroccan fish",
+        "Seafood stew",
+        "Vit C",
+        "Vitamin c"
+      ],
+      "cookMinutes": 15,
+      "description": "Use a frozen mixture of fish and shellfish to make this stew, served over a zesty almond couscous",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0702cc5ff54ebe800a64",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/seafood-tagine-9d76bb6.jpg?resize=440,400",
+      "ingredients": [
+        "1 tbsp vegetable oil",
+        "1 onion chopped",
+        "1 red pepper deseeded and chopped",
+        "1 garlic clove finely chopped",
+        "2 tbsp harissa",
+        "2 x 400g cans chopped tomato",
+        "400g can chickpeas",
+        "350g bag frozen seafood selection",
+        "300g couscous",
+        "small pack coriander leaves only, roughly chopped",
+        "25g toasted flaked almonds",
+        "zest and juice ½ lemon reserving the other ½ to serve"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Heat the oil in a large pan and cook the onion and red pepper for about 5 mins until softened. Stir in the garlic, harissa and chopped tomatoes, and cook for about 10 mins until thickened. Add the frozen seafood and cook through, about 10 mins more.",
+        "Put the couscous in a serving bowl, pour over boiling water to cover, then cover with cling film. Leave to soak while the tagine cooks, then stir in most of the coriander, the almonds, lemon zest and juice, and seasoning. Serve the tagine with the couscous and cut the remaining lemon half into wedges to squeeze over. Sprinkle over the remaining coriander and serve."
+      ],
+      "prepMinutes": 5,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Seafood tagine",
+      "totalMinutes": 20,
+      "url": "https://www.bbcgoodfood.com/recipes/seafood-tagine",
+      "yield": "4"
+    },
     "070531f069ba117f281e": {
       "author": "Alissa",
       "categories": [
@@ -7900,6 +8989,55 @@
       "sourceName": "Vegan Richa",
       "title": "Chopped: Popcorn crusted Butternut Squash, Kale, Tempeh, Apricot and Tomato Chutney on Rosemary and Popcorn Individual Pizzas. vegan recipe - Vegan Richa",
       "url": "https://www.veganricha.com/chopped-popcorn-encrusted-butternut"
+    },
+    "0727da85804ef40dc4c9": {
+      "author": "Apetit Online",
+      "categories": [
+        "Afternoon tea",
+        "Treat",
+        "Bundt cake",
+        "Chocolate cake",
+        "content exchange",
+        "Marble cake"
+      ],
+      "cookMinutes": 60,
+      "description": "If you need an easy but impressive cake for a celebration or charity bake sale, try this chocolate and vanilla sponge cake",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0727da85804ef40dc4c9",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/09/CAT4Babiccinababovka1007-8b8d952.jpg?resize=768,760",
+      "ingredients": [
+        "180g butter very soft, plus extra for the tin",
+        "6 eggs separated",
+        "300g granulated sugar",
+        "250ml milk or cream",
+        "2 tbsp vanilla sugar",
+        "450g plain flour",
+        "1 tsp baking powder",
+        "3 tbsp cocoa powder",
+        "icing sugar to dust"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Butter and line a 2.5l bundt tin. Heat the oven to 180°C/160°C fan/gas 4. Beat the egg yolks with the sugar until lighter in colour, then beat in the soft butter followed by the milk or cream.",
+        "In another bowl, beat the egg whites until they form soft peaks, then add the vanilla sugar and beat until stiff. Beat the flour and baking powder into the yolk mixture, then fold in the egg whites.",
+        "Pour half of the batter into the tin, fold the cocoa powder into the remaining batter, then pour in over the vanilla layer. Use the handle of a spoon to swirl the batters together. Bake for about 1 hr or until the cake is risen and lightly browned and a skewer inserted into the middle comes out clean.",
+        "Remove the cake from the oven, let it cool for a while in the tin, then turn it out and leave to cool completely on a wire rack. Dust with icing sugar to serve."
+      ],
+      "prepMinutes": 30,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Marble bundt cake",
+      "totalMinutes": 90,
+      "url": "https://www.bbcgoodfood.com/recipes/marble-bundt-cake",
+      "yield": "12"
     },
     "073130c8e5421478a272": {
       "author": "Cassie Best",
@@ -8086,6 +9224,74 @@
       "totalMinutes": 35,
       "url": "https://thecozycook.com/cornbread-recipe",
       "yield": "8 8 people"
+    },
+    "078e9599b1a828144a9d": {
+      "author": "",
+      "categories": [
+        "Entree",
+        "English",
+        "vegan pie recipe",
+        "vegan savory pie"
+      ],
+      "cookMinutes": 60,
+      "description": "Cheesy (and totally dairy-free!) potato and onion filling is baked up between layers of flaky puff pastry crust to make this scrumptious vegan spin on classic cheese and onion pie!",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "078e9599b1a828144a9d",
+      "image": "https://www.connoisseurusveg.com/wp-content/uploads/2019/11/vegan-cheese-onion-pie-22-of-23.jpg",
+      "ingredients": [
+        "1 large russet potato, (peeled and cut into 1-inch cubes)",
+        "3 tablespoons olive oil, (divided)",
+        "1 pound yellow onions, (thinly sliced)",
+        "2 garlic cloves, (minced)",
+        "3 tablespoons all-purpose flour",
+        "1 1/4 cups full fat coconut milk",
+        "3 tablespoons nutritional yeast flakes",
+        "1 tablespoon prepared whole grain mustard",
+        "1 tablespoon mild vinegar-based hot sauce ((such as Crystal brand))",
+        "2 tablespoons white miso paste",
+        "1/2 teaspoon salt, (or to taste)",
+        "Black pepper, (to taste)",
+        "2 sheets frozen vegan puff pastry ((about 1.1 pounds or 490 grams), thawed)"
+      ],
+      "lastCheckedAt": "2026-12-09T09:02:06Z",
+      "method": [
+        "Bring a medium pot of salted water to a boil and add the potato. Boil the potato until fork tender, about 10 minutes.",
+        "When the potatoes have finished cooking, drain them into a colander and return them to the pot.",
+        "While the potatoes boil, coat the bottom of a medium skillet with 2 tablespoons of oil and place it over medium low heat. Give the oil a minute to heat up, then add the onions.",
+        "Cook the onions for 15 to 20 minutes, stirring occasionally, until they are soft and just beginning to brown.",
+        "Raise the heat to medium, add the garlic and continue cooking for about 1 minute, until the garlic becomes very fragrant.",
+        "Being to sprinkle in the flour, a bit at a time, stirring to form a paste that coats the onions. Continue cooking and stirring for about a minute after adding the last of the flour.",
+        "Begin pouring in the coconut milk, a bit at a time, and whisking it in to blend it with the flour.",
+        "After all of the coconut milk has been added, stir in the nutritional yeast, mustard and hot sauce.",
+        "Spoon a bit of the sauce out into a small cup and whisk it together with the miso until smooth. Add the mixture to the skillet and whisk to combine.",
+        "Let the sauce simmer for 3 to 4 minutes, until very thick.",
+        "Remove the skillet from the heat and stir in the potato. Season the mixture with salt and pepper to taste.",
+        "Preheat the oven to 375°F.",
+        "Lightly oil the bottom of a 9-inch deep dish pie plate*.",
+        "Roll one of your puff pastry sheets until it's large enough to cover the bottom and sides of your pie plate. Drape it into the pie plate and use a fork to poke a few holes in the bottom.",
+        "Spoon the filing into the pie plate.",
+        "Roll the second puff pastry sheet until it's large enough to cover the top of the pie. Drape it over the pie.",
+        "Trim any excess pastry around the edges, then firmly pinch the top and bottom sheets together to form a seal.",
+        "Use a knife to cut a few slits in the top of the pie, then brush it with about 1 tablespoon of olive oil.",
+        "Place the pie into the oven and bake it until the top crust is flaky and beginning to brown, about 30 to 35 minutes.",
+        "Remove the pie from the oven and let it sit for at least 10 minutes before serving. You can slice it hot, in which case it will be a bit sloppy, or let it cool a bit to firm up.",
+        "Serve."
+      ],
+      "prepMinutes": 20,
+      "publishedAt": "",
+      "sourceId": "connoisseurus-veg",
+      "sourceName": "Connoisseurus Veg",
+      "title": "Vegan Cheese & Onion Pie",
+      "totalMinutes": 80,
+      "url": "https://www.connoisseurusveg.com/vegan-cheese-onion-pie",
+      "yield": "8"
     },
     "07974d53a9fb6c83c2b0": {
       "author": "",
@@ -8732,6 +9938,49 @@
       "totalMinutes": 375,
       "url": "https://www.bbcgoodfood.com/recipes/slow-cooker-potato-gratin",
       "yield": "6"
+    },
+    "0804f73600213bdea102": {
+      "author": "",
+      "categories": [
+        "Side",
+        "American",
+        "asparagus",
+        "garlic"
+      ],
+      "cookMinutes": 15,
+      "description": "",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0804f73600213bdea102",
+      "image": "https://www.connoisseurusveg.com/wp-content/uploads/2025/05/garlic-roasted-asparagus-sq.jpg",
+      "ingredients": [
+        "1 medium bunch asparagus ((about 1 pound))",
+        "1 tablespoon olive oil",
+        "2 garlic cloves, (minced)",
+        "1/4 teaspoon salt, (plus more to taste)"
+      ],
+      "lastCheckedAt": "2026-12-09T09:02:06Z",
+      "method": [
+        "Preheat the oven to 425°F.",
+        "Trim the woody ends from your asparagus spears (Note 1).",
+        "Arrange the asparagus spears in an even layer on a baking sheet, then drizzle them with the olive oil and sprinkle them with the garlic. Use your hands to rub the oil and garlic in.",
+        "Place the baking sheet into the oven and roast the asparagus for about 15 minutes, until the spears are tender and lightly browned in spots.",
+        "Sprinkle the asparagus with salt. Serve."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "connoisseurus-veg",
+      "sourceName": "Connoisseurus Veg",
+      "title": "Garlic Roasted Asparagus",
+      "totalMinutes": 25,
+      "url": "https://www.connoisseurusveg.com/garlic-roasted-asparagus",
+      "yield": "4"
     },
     "081b22b31e2b14ee5be8": {
       "author": "Alissa",
@@ -9811,6 +11060,46 @@
       "url": "https://www.connoisseurusveg.com/baked-vegetable-spring-rolls",
       "yield": "16 16 spring rolls"
     },
+    "08c68876c40f08959225": {
+      "author": "Sara Buenfeld",
+      "categories": [
+        "Condiment",
+        "Nut butter",
+        "nut-free recipes",
+        "Sunflower seeds"
+      ],
+      "cookMinutes": 8,
+      "description": "Can't eat peanuts? Try this sunflower butter instead for a nut-free spread. A blender will give the best results and it will keep for up to a month.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "08c68876c40f08959225",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/08/Sunflower-butter-9512940.jpg?resize=768,713",
+      "ingredients": [
+        "500g sunflower seeds",
+        "3 tbsp coconut oil melted (optional)",
+        "2 tbsp maple syrup (optional)"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Toast the seeds in a large, dry frying pan over a low heat, stirring so they don’t burn. This will enhance the flavour and help release the oils. Tip the seeds into a high-powered blender and blitz while they’re still warm, until finely chopped and powdery.",
+        "If your blender is high-speed, you can make the butter from the seeds alone – continue to blitz until the oils are released and the seeds turn into a smooth butter (this may take 20-30 mins), stopping to scrape down the sides and let the motor rest occasionally. If you don’t have a high-speed blender, slowly add the coconut oil with the motor running, and continue to blitz until the mix comes together into a ball, then transforms into butter.",
+        "Add the syrup and/or salt to taste, or leave plain. Spoon into sterilised jars (see tip, below) and chill until needed. Will keep chilled for up to a month."
+      ],
+      "prepMinutes": 30,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Sunflower butter",
+      "totalMinutes": 38,
+      "url": "https://www.bbcgoodfood.com/recipes/sunflower-butter",
+      "yield": "Makes 550g (about 40 tbsp)"
+    },
     "08c8a43b688bc07d2b24": {
       "author": "Good Food team",
       "categories": [
@@ -10887,6 +12176,71 @@
       "url": "https://thecozycook.com/mexican-egg-scramble",
       "yield": "4"
     },
+    "09d35a99a2687f416fae": {
+      "author": "",
+      "categories": [
+        "Entree",
+        "American",
+        "Italian",
+        "cauliflower",
+        "pasta",
+        "walnuts"
+      ],
+      "cookMinutes": 35,
+      "description": "Cauliflower and walnut crumbles are seasoned, baked and smothered in zesty tomato sauce to make this veganized version of spaghetti with meat sauce.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "09d35a99a2687f416fae",
+      "image": "https://www.connoisseurusveg.com/wp-content/uploads/2018/01/spaghetti-with-cauliflower-walnut-meat-sauce-sq.jpg",
+      "ingredients": [
+        "3 cups cauliflower florets ((about 1 medium crown))",
+        "1 cup chopped walnuts",
+        "1/4 cup nutritional yeast flakes",
+        "2 tablespoons soy sauce",
+        "2 teaspoons red wine vinegar",
+        "1/2 teaspoon liquid smoke ((optional))",
+        "1 teaspoon onion powder",
+        "1/2 teaspoon garlic powder",
+        "2 tablespoons olive oil",
+        "1 medium onion, (diced)",
+        "3 garlic cloves, (minced)",
+        "1 cup dry red wine",
+        "1 (28 ounce) can crushed tomatoes",
+        "1 (14 ounce) can diced tomatoes",
+        "1 teaspoon dried oregano",
+        "1/2 teaspoon red pepper flakes ((or to taste))",
+        "1 teaspoon organic granulated sugar",
+        "1/4 cup fresh basil, (chopped)",
+        "Salt and pepper to taste",
+        "12 ounces dried spaghetti"
+      ],
+      "lastCheckedAt": "2026-12-09T09:02:06Z",
+      "method": [
+        "Begin my making the cauliflower walnut crumbles. Preheat the oven to 375°F and line a baking sheet with parchment paper.",
+        "Place the cauliflower, walnuts, nutritional yeast, soy sauce, red wine vinegar, liquid smoke, onion powder, and garlic powder into the bowl of a food processor. Pulse until finely chopped, stopping to scrape down the insides of the bowl as needed.",
+        "Distribute the mixture evenly on the baking sheet and bake for about 30 minutes, flipping halfway through, until browned around the edges.",
+        "While the crumbles bake, coat the bottom of a large pot with olive oil and place it over medium heat. When the oil is hot, add the onion and sauté until soft and translucent, about 5 minutes. Add the garlic and sauté about 1 minute more, until very fragrant.",
+        "Stir in the wine and bring it to a simmer. Allow it to simmer until reduced by about half, about 5 minutes.",
+        "Stir in the crushed tomatoes, diced tomatoes, oregano, red pepper flakes, and sugar. Raise the heat and bring the mixture to a boil. Lower the heat and allow it to simmer, uncovered, until it thickens up a bit, about 25 minutes.",
+        "While the crumbles bake and the sauce simmers, bring a large pot of salted water to a boil. Add the pasta and cook it according to the package directions. When finished cooking, drain the pasta into a colander and return it to the pot. Toss with a dash of olive oil.",
+        "When the sauce finishes simmering, stir in the basil and season with salt and pepper to taste. Stir in the cauliflower-walnut crumbles.",
+        "Divide the pasta onto plates and top with sauce. Serve immediately."
+      ],
+      "prepMinutes": 15,
+      "publishedAt": "",
+      "sourceId": "connoisseurus-veg",
+      "sourceName": "Connoisseurus Veg",
+      "title": "Spaghetti with Cauliflower Walnut Meat Sauce",
+      "totalMinutes": 50,
+      "url": "https://www.connoisseurusveg.com/spaghetti-cauliflower-walnut-meat-sauce",
+      "yield": "6"
+    },
     "09d36c77898d3eb16f11": {
       "author": "Jennifer Joyce",
       "categories": [
@@ -11058,6 +12412,70 @@
       "totalMinutes": 35,
       "url": "https://rainbowplantlife.com/instant-pot-burrito-bowl-stuffed-peppers",
       "yield": "4"
+    },
+    "09e2e8784b7c3cd9b473": {
+      "author": "Liberty Mendez",
+      "categories": [
+        "Dinner",
+        "Lunch",
+        "Asparagus",
+        "Fresh peas",
+        "Ham hock",
+        "PASTRY",
+        "Peas",
+        "Savoury tart",
+        "Spring recipes",
+        "Tart"
+      ],
+      "cookMinutes": 85,
+      "description": "Nothing says spring more than peas and asparagus. Showcase their grassy sweetness by combining with ham hock in a luxurious quiche, encased in golden, flaky pastry",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "09e2e8784b7c3cd9b473",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/04/Pea-asparagus-and-ham-hock-tart-5c3da37.jpg?resize=768,713",
+      "ingredients": [
+        "200g fresh podded peas or use frozen (defrosted)",
+        "8 asparagus spears, halved",
+        "4 eggs",
+        "200g double cream",
+        "200g crème fraîche",
+        "flat-leaf parsley or mint (or use a mixture), finely chopped",
+        "6 spring onions finely chopped",
+        "1 lemon zested and juiced",
+        "25g parmesan finely grated",
+        "150g cooked ham hock shredded",
+        "250g plain flour",
+        "125g cold unsalted butter cut into cubes",
+        "2tsp mustard powder (optional)",
+        "30g parmesan finely grated",
+        "25g pea shoots",
+        "50g mangetout halved lengthways",
+        "½ tsp extra virgin olive oil"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "First, make the pastry. Rub the flour, butter, mustard powder (if using), parmesan and 1 tsp fine salt together in a large bowl using your fingertips until the mixture resembles sand. Or, do this by pulsing the ingredients together in a food processor. Gradually add 4-6 tbsp cold water, pressing the mixture together until you have a soft dough. Briefly knead the dough until smooth.",
+        "Roll the pastry out between two sheets of baking parchment until 3mm thick and large enough to line a 20 x 7cm loose-bottomed springform cake tin. Remove the top layer of parchment and invert the pastry into the tin, or drape it over the rolling pin and unravel it into the tin. Push the pastry into the base and up the side – there should be about 1½cm excess pastry that comes above the rim. Use your thumbs and index finger to crimp the excess around the edge. Chill for at least 1 hr 30 mins or overnight.",
+        "Meanwhile, cook the peas and asparagus in a pan of boiling water for 3 mins, or just 2 mins for defrosted frozen peas. Immediately plunge into a bowl of ice-cold water to halt the cooking process, and leave to cool in the bowl for 2 mins. Drain and set aside until needed.",
+        "Heat the oven to 200C/180C fan/gas 6. Prick the base of the chilled pastry case all over with a fork. Scrunch up a piece of baking parchment, then use it to line the case, leaving some overhanging. Fill the case all the way to the top with baking beans or uncooked dry beans or rice. Bake for 15 mins, then remove the beans and parchment and bake for 10-15 mins more until golden. Don’t worry if it shrinks from the edge slightly. Leave to cool while you make the filling.",
+        "Whisk together the eggs, double cream and crème fraîche, then mix in the herbs, spring onions, lemon zest and juice, parmesan and cooked peas. Season with sea salt and a good crack of black pepper, then pour the filling into the baked case. Sprinkle the shredded ham hock over, pressing it into the filling slightly, then arrange the asparagus spears on top.",
+        "Turn the oven down to 190C/170C fan/gas 5 and bake the quiche for 45-55 mins until golden on top with a slight wobble in the middle. Leave to cool for 20 mins in the tin, then serve warm or leave to cool completely and chill until needed. Will keep chilled for three days.",
+        "When ready to serve, toss the pea shoots and mangetout with the olive oil, then pile in the middle of the quiche. Cut into wedges to serve."
+      ],
+      "prepMinutes": 25,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Pea, asparagus & ham hock tart",
+      "totalMinutes": 110,
+      "url": "https://www.bbcgoodfood.com/recipes/pea-asparagus-ham-hock-tart",
+      "yield": "Serves 6-8"
     },
     "0a0cd6807644a1e2ac59": {
       "author": "Lulu Grimes",
@@ -11835,1402 +13253,6 @@
       "totalMinutes": 70,
       "url": "https://thecozycook.com/chicken-pot-pie-casserole",
       "yield": "6 6 people"
-    },
-    "0a8e723c1d6e5ed39cea": {
-      "author": "",
-      "categories": [
-        "Soup",
-        "American",
-        "Italian",
-        "Best",
-        "Creamy",
-        "Easy",
-        "Simple",
-        "Tomato Tortellini Soup",
-        "with Spinach"
-      ],
-      "cookMinutes": 70,
-      "description": "This creamy Tomato Tortellini Soup recipe is easy to make with cheese-filled tortellini, spinach, and the most flavorful broth. It also makes the best freezer meal idea!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0a8e723c1d6e5ed39cea",
-      "image": "https://thecozycook.com/wp-content/uploads/2022/01/Tomato-Tortellini-Soup-f2.jpg",
-      "ingredients": [
-        "1 teaspoon Italian seasonings",
-        "1 teaspoon mustard powder",
-        "½ teaspoon dried basil",
-        "1 pinch red pepper flakes",
-        "2 Tablespoons butter",
-        "2 teaspoons olive oil",
-        "1 yellow onion (diced)",
-        "½ cup carrots (diced)",
-        "2 cloves garlic (minced)",
-        "1 tablespoon tomato paste",
-        "1 teaspoon hot sauce",
-        "1 teaspoon Worcestershire sauce",
-        "1/2 cup dry white wine (see notes)",
-        "3 cups chicken broth",
-        "2 14.5 oz. cans diced tomatoes (undrained)",
-        "¾ cup heavy cream",
-        "2 cups spinach",
-        "2 cups refrigerated tortellini (see notes)",
-        "½ teaspoon salt (optional)",
-        "Parmesan cheese"
-      ],
-      "lastCheckedAt": "2026-12-08T19:51:39Z",
-      "method": [
-        "Instructions: Take out the heavy cream to allow it to come down to room temperature while the soup cooks. Combine the seasonings and set aside.",
-        "Instructions: Heat the butter and olive oil in a large pot over medium heat. Add the onions and carrots and stir to coat. Reduce to medium-low, cover and cook until the onions begin to caramelize, about 25 minutes. Lift the lid and stir every few minutes during cooking and reduce heat to low if vegetables begin to cook too rapidly.",
-        "Instructions: Add the garlic, seasonings, tomato paste, hot sauce, and Worcestershire sauce. Stir to combine, then add the wine. Let the wine bubble gently until reduced by half, about 4 minutes. Use a silicone spatula to stir and “clean” the bottom of the pot as it cooks.",
-        "Instructions: Add the diced tomatoes and chicken broth and remove from heat. Use an immersion blender to blend until smooth, or carefully transfer to a blender.",
-        "Instructions: Return to the stove. Bring to a boil, then reduce to a simmer. Let it simmer and reduce for 30 minutes, uncovered. It will thicken and the flavors will concentrate and blend together. Stir occasionally as it simmers.",
-        "Instructions: Reduce heat to low. Slowly add the cream, stirring continuously. Taste the soup and stir in ½ teaspoon of salt if desired.",
-        "Instructions: Add the spinach. (Optional: roughly chop the spinach prior to adding it.) Add the tortellini and cook for 3-4 minutes, or as instructed on Tortellini package. (If the tortellini requires a longer cooking time, add the spinach during the last 2-3 minutes.)",
-        "Instructions: Garnish with Parmesan cheese and serve!"
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "the-cozy-cook",
-      "sourceName": "The Cozy Cook",
-      "title": "Tomato Tortellini Soup",
-      "totalMinutes": 80,
-      "url": "https://thecozycook.com/tomato-tortellini-soup",
-      "yield": "11 11 cups"
-    },
-    "0aae006bcd0991927354": {
-      "author": "Chelsie Collins",
-      "categories": [
-        "Breakfast",
-        "Brunch",
-        "Chelsie Collins",
-        "Christmas",
-        "Gingerbread",
-        "Indulgent",
-        "Pancakes",
-        "Vegetarian",
-        "Winter"
-      ],
-      "cookMinutes": 20,
-      "description": "The ultimate Christmas breakfast treat, these American-style pancakes are lightly spiced with ginger and cinnamon, topped with maple syrup and dates",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0aae006bcd0991927354",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/gingerbread-pancakes-e5319b4.jpg?resize=440,400",
-      "ingredients": [
-        "150g self-raising flour",
-        "½ tsp baking powder",
-        "1 tsp ground ginger",
-        "1 tsp cinnamon",
-        "2 tsp golden caster sugar",
-        "1 egg beaten",
-        "½ tbsp maple syrup plus extra to serve",
-        "200ml full-fat milk or semi-skimmed milk",
-        "vegetable oil for frying",
-        "100g pitted dates chopped, to serve",
-        "100ml crème fraîche to serve"
-      ],
-      "lastCheckedAt": "2026-12-09T08:39:22Z",
-      "method": [
-        "Put the flour, baking powder, ginger, cinnamon and sugar in a large bowl with a pinch of salt. Combine the egg, maple syrup and milk in a jug. Gradually add to the dry ingredients, whisking until a smooth, silky batter forms.",
-        "Heat a drizzle of oil in a large, non-stick pan over a medium heat and ladle 2-3 small rounds into the pan. Cook for 1-2 mins until bubbles start to appear on the surface, then flip over and cook for a further 1 min until fluffy. Do this in batches until you have 10 pancakes.",
-        "Serve in a stack, with extra maple syrup, a blob of crème fraîche and dates scattered over."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Gingerbread pancakes",
-      "totalMinutes": 30,
-      "url": "https://www.bbcgoodfood.com/recipes/gingerbread-pancakes",
-      "yield": "Makes 10"
-    },
-    "0aae850d88003a85d289": {
-      "author": "",
-      "categories": [
-        "Main Course",
-        "Side Dish",
-        "American",
-        "Italian",
-        "Best",
-        "Easy",
-        "Oven",
-        "Porcupine Meatballs",
-        "Tomato Sauce"
-      ],
-      "cookMinutes": 55,
-      "description": "These Porcupine Meatballs are an easy roll and go recipe with no need to brown the meatballs or cook the rice! The rice steams in flavorful tomato sauce in the oven for juicy meatballs and fluffy rice every time!",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0aae850d88003a85d289",
-      "image": "https://thecozycook.com/wp-content/uploads/2026/03/Porcupine-Meatballs-f.jpg",
-      "ingredients": [
-        "⅓ cup crushed Ritz crackers (can sub plain or Italian breadcrumbs)",
-        "⅓ cup half and half",
-        "½ cup yellow onion (finely minced)",
-        "3 cloves garlic (minced)",
-        "¼ cup grated Parmesan cheese",
-        "1 large egg",
-        "½ teaspoon EACH: dried oregano, basil",
-        "1 lb. ground beef (80% lean)",
-        "½ lb. ground pork",
-        "Salt/Pepper",
-        "½ cup uncooked long grain white rice",
-        "2 teaspoons olive oil",
-        "3 cloves garlic (minced)",
-        "1 tablespoon tomato paste",
-        "¾ cup chicken broth",
-        "1 (14.5 oz.) can diced tomatoes (undrained)",
-        "24 oz. marinara sauce",
-        "1 tablespoon brown sugar",
-        "2 teaspoons Worcestershire sauce",
-        "1 teaspoon Dijon mustard",
-        "1 bay leaf",
-        "Freshly chopped parsley",
-        "Freshly grated parmesan"
-      ],
-      "lastCheckedAt": "2026-12-09T07:43:15Z",
-      "method": [
-        "Preheat oven to 350° F. Measure out ingredients before beginning.",
-        "Add the crushed Ritz crackers to a large bowl. Stir in the half and half (this mixture will continue to thicken). Add the minced onions, garlic, parmesan, egg, oregano, and basil and until well combined.",
-        "Season the pork and ground beef with salt and pepper and add it to the bowl. Stir until just combined (don’t overwork the meat or the meatballs can become tough).",
-        "Add the uncooked rice and stir until evenly combined. Roll into 1 ½-inch meatballs and set aside.",
-        "Heat the olive oil in a large, oven-safe skillet over medium heat. Add the garlic and cook for 1 minute. Add the tomato paste and cook for another minute.",
-        "Add the chicken broth and stir to combine. Add the diced tomatoes, marinara sauce, brown sugar, Worcestershire sauce, Dijon mustard, and bay leaf. Bring to a gentle bubble. (*If using a casserole dish, transfer the sauce to it now.)",
-        "Gently drop in the meatballs and spoon the sauce on top as you do so. Cover tightly to trap in the heat and transfer to the oven.",
-        "Bake for 55 minutes. Remove from the oven and spoon out any grease from the top. Top with parsley and parmesan. Serve with Garlic Bread With Cheese or No Knead Bread with Olive Oil Bread Dip!"
-      ],
-      "prepMinutes": 25,
-      "publishedAt": "",
-      "sourceId": "the-cozy-cook",
-      "sourceName": "The Cozy Cook",
-      "title": "Porcupine Meatballs",
-      "totalMinutes": 80,
-      "url": "https://thecozycook.com/porcupine-meatballs",
-      "yield": "6 6 people"
-    },
-    "0ab2c84d99a6a315839a": {
-      "author": "Madeleine Olivia",
-      "categories": [
-        "Dinner",
-        "Lunch",
-        "Side Dish",
-        "Mediterranean",
-        "Middle Eastern",
-        "Broccoli",
-        "classic moroccan recipes",
-        "Lentils",
-        "moroccan food",
-        "Tabbouleh",
-        "vegan moroccan food"
-      ],
-      "cookMinutes": null,
-      "description": "A healthy, plant based tabbouleh with brocolli, pomegranate and spinach.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0ab2c84d99a6a315839a",
-      "image": "https://madeleineolivia.co.uk/wp-content/uploads/2022/03/ma-green-300k-83.jpg",
-      "ingredients": [
-        "1 large head of broccoli (or 2 smaller, cut in florets)",
-        "1 large onion (sliced)",
-        "3-4 whole garlic gloves (No need to peal.)",
-        "2 tbsp olive oil",
-        "1 tsp ras el hanout (I used a heaped tsp. )",
-        "300 g dried green lentils (rinsed or a 440g tin)",
-        "1 green apple (chopped)",
-        "pomegranate seeds (Just a handful. (optional))",
-        "200 g baby spinach",
-        "coriander & mint (total of a large bunch )",
-        "2 tbsp apple cider or white wine vinegar.",
-        "salt & pepper (to taste)",
-        "50 g mixed nuts/seeds. (I used pumkin, sunflower and flaked almonds) (A good sprinkle, omit for NFO)",
-        "1 lemon or lime (cut into wedges to serve (optional))",
-        "150 ml vegan yogurt",
-        "2 tsp tahini",
-        "1 lemon (zest and juice )",
-        "1/2 tsp chilli flakes (optional)",
-        "sea salt & pepper (to taste)"
-      ],
-      "lastCheckedAt": "2026-12-09T08:11:38Z",
-      "method": [
-        "Preheat the oven to 200C",
-        "To make the dressing, whisk the tahini with the juice of the lemon (about 2 tbsp). Add the yogurt, chilli flakes, lemon zest, season with sea salt and combine.",
-        "In a large roasting tin, add the oil, ras el hanout and salt & pepper, together with the broccoli florets, garlic cloves and onion. Toss to coat and spread out. Roast for 20/25 mins, tossing halfway through.",
-        "If using dried lentils, add in a pan with 500ml salted boiling water and simmer for about 25 mins until lentils are tender. If using tinned (we did), heat through and then drain. Add the spinach to a dry pan with a tablespoon of water, and heat to wilt.",
-        "Once the lentils are cooked, add to a large bowl, together with the spinach, chopped apple and the rest of the tabbouleh ingredients. Check seasoning. Gently toss to combine.",
-        "Once the broccoli and onion wedges are ready, remove from oven and tumble over the lentils. Toss everything together, sprinkle with nuts/seeds and pomegranate seeds if using.",
-        "Serve with dollops of the tahini yogurt, and wedges of lemon or lime!"
-      ],
-      "prepMinutes": 25,
-      "publishedAt": "",
-      "sourceId": "madeleine-olivia",
-      "sourceName": "Madeleine Olivia",
-      "title": "Broccoli & Lentil Tabbouleh",
-      "totalMinutes": 40,
-      "url": "https://madeleineolivia.co.uk/broccoli-lentil-tabbouleh",
-      "yield": "4"
-    },
-    "0ab8526b075e68cbf0dd": {
-      "author": "",
-      "categories": [
-        "Main Course",
-        "Chinese",
-        "sticky sriracha tofu",
-        "vegan tofu recipe"
-      ],
-      "cookMinutes": null,
-      "description": "Crispy baked tofu glazed in a sticky sriracha and sesame sauce.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0ab8526b075e68cbf0dd",
-      "image": "https://schoolnightvegan.com/wp-content/uploads/2019/09/sticky-sriracha-tofu-15-e1568035939788.jpg",
-      "ingredients": [
-        "300 g tofu ((extra firm))",
-        "6 tbsp cornflour",
-        "1/2 tsp Chinese five spice",
-        "pinch fine sea salt",
-        "2 tbsp vegetable oil",
-        "1 tbsp vegetable oil",
-        "thumb sized piece ginger ((peeled and sliced into match-sticks))",
-        "2 dried red chillis",
-        "2 cloves garlic ((crushed))",
-        "2 spring onions ((sliced into 1cm pieces, white section separated from the green section))",
-        "60 ml soy sauce",
-        "60 ml rice vinegar",
-        "80 ml vegetable stock",
-        "2 tbsp light brown sugar",
-        "1/2 tbsp sriracha",
-        "1 tbsp corn starch ((+1 tbsp water))",
-        "1/2 tbsp white sesame seeds"
-      ],
-      "lastCheckedAt": "2026-12-08T20:28:13Z",
-      "method": [
-        "To Make the Crispy Tofu: Preheat the oven to 200c.",
-        "To Make the Crispy Tofu: Slice the drained, pressed tofu into 16 rectangles.",
-        "To Make the Crispy Tofu: In a medium bowl, mix together the corn flour, Chinese five spice and salt. Toss the Tofu in the corn flour mixture. Spread on a baking sheet and drizzle with the oil.",
-        "To Make the Crispy Tofu: Place in the oven and bake for 35 minutes (or until golden brown and crispy), flipping the tofu half way through. While baking make the sauce. Once baked, remove from the oven.",
-        "To Make the Sticky Sriracha Sauce: In a frying pan or wock over a medium/high heat, add the oil and bring to temperature.",
-        "To Make the Sticky Sriracha Sauce: Add the ginger and fry for around 30 seconds before adding the chillis, garlic and the white parts of the spring onions. Fry for a further minute or two then add the soy sauce, vinegar, stock, sugar and sriracha sauce. Reduce the heat to medium and allow to simmer for a few minutes.",
-        "To Make the Sticky Sriracha Sauce: Whisk together the corn starch with the tbsp of water in a small bowl then add the corn starch slurry to the sauce. Stir and simmer until thickened and sticky.",
-        "To Make the Sticky Sriracha Sauce: Add the crispy tofu, sesame seeds and green spring onion pieces and stir to combine. Serve with steamed or boiled rice."
-      ],
-      "prepMinutes": null,
-      "publishedAt": "",
-      "sourceId": "school-night-vegan",
-      "sourceName": "School Night Vegan",
-      "title": "Sticky Sriracha Tofu",
-      "totalMinutes": null,
-      "url": "https://schoolnightvegan.com/home/sriracha-tofu",
-      "yield": "2"
-    },
-    "0ae1c826ef934c05f5b5": {
-      "author": "Poppy O'Toole",
-      "categories": [
-        "Lunch",
-        "bacon quiche",
-        "Mozzarella",
-        "Potato pie",
-        "Quiche",
-        "Quiche recipes"
-      ],
-      "cookMinutes": 50,
-      "description": "Try this innovative way to use potatoes – as a stand-in for a pastry case for a quiche with a cheese and bacon filling. Serve with a green salad on the side",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0ae1c826ef934c05f5b5",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/11/Viral-smashed-potato-quiche-3058e6a.jpg?resize=768,698",
-      "ingredients": [
-        "500g baby potatoes",
-        "neutral-tasting oil (such as vegetable), for the tin",
-        "4 eggs beaten",
-        "150g soured cream",
-        "150ml double cream",
-        "1 tbsp American-style mustard",
-        "handful of chives chopped",
-        "3 spring onions sliced",
-        "200g smoked bacon lardons cooked until crispy",
-        "75g grated mozzarella"
-      ],
-      "lastCheckedAt": "2026-12-08T18:57:22Z",
-      "method": [
-        "Halve the potatoes and put in a pan of cold water. Season well with salt, then bring to the boil. Once boiling, cook for 20 mins, until tender when pierced with a knife. Drain in a colander.",
-        "Heat the oven to 200C/180C fan/gas 6. Lightly oil a 23cm springform cake tin and tip in the potatoes. Use the bottom of a mug or a clean, smaller tin to press the potatoes down in an even layer and create a uniform base and side.",
-        "Whisk the eggs with the cream, mustard, most of the chives, the spring onions, bacon lardons and a pinch of salt and pepper in a jug. Pour this into the potato base, then sprinkle over the grated mozzarella.",
-        "Bake the quiche for 25-30 mins until the centre is just set and the top lightly browned. Sprinkle over the remaining chives. Leave to cool before slicing."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Potato crust quiche",
-      "totalMinutes": 65,
-      "url": "https://www.bbcgoodfood.com/recipes/potato-crust-quiche",
-      "yield": "8"
-    },
-    "0af9c16ad20b5a116a64": {
-      "author": "Barney Desmazery",
-      "categories": [
-        "Dinner",
-        "Snack",
-        "air fryer recipes",
-        "Black beans",
-        "Easy family dinners",
-        "Friday night",
-        "loaded nachos",
-        "Movie night",
-        "Nachos",
-        "Salsa"
-      ],
-      "cookMinutes": 15,
-      "description": "Rustle up these loaded nachos for the ultimate family-friendly snack. They're cheesy, crunchy and easy enough to knock up quickly for a movie night",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0af9c16ad20b5a116a64",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/06/Air-fryer-black-bean-and-double-cheese-nachos-with-easy-salsa-54ca658.jpg?resize=768,713",
-      "ingredients": [
-        "2 large, ripe, firm tomatoes",
-        "1 small red onion peeled",
-        "1 tsp olive oil",
-        "½ lime juiced (save the other ½ for the nachos)",
-        "pinch of chilli powder (optional)",
-        "400g can black beans drained and rinsed",
-        "1 tsp Cajun-style or fajita seasoning",
-        "½ lime juiced",
-        "200g salted tortilla chips",
-        "75g mature cheddar grated",
-        "100g grated mozzarella or whole mozzarella, torn",
-        "small handful of coriander roughly chopped (optional)"
-      ],
-      "lastCheckedAt": "2026-12-08T19:43:07Z",
-      "method": [
-        "For the salsa, coarsely grate the tomatoes into a bowl, discarding any skin left behind, then grate in the onion. Stir in the olive oil, lime juice and chilli powder, if using, and a pinch of salt, then set aside. Can be made a day ahead and chilled.",
-        "Tip the beans into a bowl with the Cajun seasoning and the rest of the lime juice, then use a potato masher to roughly mash. Line the air fryer basket with baking parchment. Layer in half the tortilla chips, half the beans and half the cheese, then repeat to make a second layer.",
-        "Air-fry at 200C for 8-10 mins, or until the cheese is melted, golden and bubbling. Use the sides of the parchment to lift the nachos onto a platter, then spoon over half the tomato salsa and scatter over the coriander, if using. Serve with the rest of the salsa on the side."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Air fryer nachos",
-      "totalMinutes": 25,
-      "url": "https://www.bbcgoodfood.com/recipes/air-fryer-nachos",
-      "yield": "4"
-    },
-    "0b0e77eb3298e6dd8c0d": {
-      "author": "Samuel Goldsmith",
-      "categories": [
-        "Dinner",
-        "easy one pot",
-        "Orzo",
-        "Pasta",
-        "Tomato"
-      ],
-      "cookMinutes": 20,
-      "description": "Have a glut of tomatoes? Put them to good use in this one-pan orzo dish, perfect for a family midweek dinner. Finish with fresh parsley and plenty of parmesan",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b0e77eb3298e6dd8c0d",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2023/03/One-pot-tomato-orzo-eee0c8d.jpg?resize=768,713",
-      "ingredients": [
-        "1 tbsp olive or rapeseed oil",
-        "1 red onion finely chopped",
-        "2 garlic cloves finely grated",
-        "1 chilli deseeded and finely chopped",
-        "600g cherry tomatoes chopped",
-        "400g orzo",
-        "800ml vegetable stock",
-        "handful of parsley roughly chopped",
-        "grated parmesan or vegetarian alternative, to serve (optional)"
-      ],
-      "lastCheckedAt": "2026-12-09T08:00:02Z",
-      "method": [
-        "Heat the oil in a large saucepan or frying pan over a medium heat and fry the onion for 4-6 mins until softened but not golden.",
-        "Add the garlic and chilli, and cook for 1 min more to soften. Stir in the cherry tomatoes and cook for 5 mins until starting to break down.",
-        "Stir in the orzo, then pour in the stock. Cook for 8-10 mins until the liquid has reduced and the orzo is tender – add a few tablespoons of water if it begins to dry out.",
-        "Scatter in three-quarters of the parsley and stir this through before serving in bowls topped with the remaining parsley and a grating of parmesan, if you like."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "One-pot tomato orzo",
-      "totalMinutes": 30,
-      "url": "https://www.bbcgoodfood.com/recipes/one-pot-tomato-orzo",
-      "yield": "4"
-    },
-    "0b11232f9378aa9fa82a": {
-      "author": "Minimalist Baker",
-      "categories": [
-        "Salad",
-        "Side",
-        "Gluten-Free",
-        "Vegan",
-        "chicory salad",
-        "fall salad recipes",
-        "green salad",
-        "thanksgiving salad",
-        "vegan salad"
-      ],
-      "cookMinutes": 5,
-      "description": "The perfect Thanksgiving salad: fresh, bright, crunchy greens with sweet, crisp pear or apple, toasted hazelnuts or pepitas, and optional (vegan) goat cheese. An easy, beautiful, nourishing side ready in just 15 minutes!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b11232f9378aa9fa82a",
-      "image": "https://minimalistbaker.com/wp-content/uploads/2023/08/The-Perfect-Thanksgiving-Green-Salad-SQUARE.jpg",
-      "ingredients": [
-        "6 cups tender baby greens, torn into bite-sized pieces",
-        "3 cups chicories of choice, torn into bite-sized pieces",
-        "1 ½ tsp olive oil",
-        "1 tsp lemon juice",
-        "1 tsp apple cider vinegar ((or sub champagne vinegar or white wine vinegar))",
-        "Flaky sea salt & freshly ground black pepper to taste",
-        "1 small-medium Asian or Bosc pear, core removed, thinly sliced",
-        "1/4 cup toasted pepitas ((or chopped hazelnuts or slivered almonds))",
-        "Vegan goat cheese"
-      ],
-      "lastCheckedAt": "2026-12-08T20:26:18Z",
-      "method": [
-        "If serving with homemade vegan goat cheese (optional), prepare it at least 30 minutes before serving. It adds extra decadence but isn’t essential, especially when pairing with a creamy or decadent meal!",
-        "If you don’t already have toasted pepitas (or almonds or hazelnuts), toast them first. In a small skillet, toast over low-medium heat, stirring/tossing occasionally until the pepitas begin to pop and puff up — about 3-5 minutes — or until the hazelnuts/almonds become fragrant and lightly browned — about 6-10 minutes. Remove from heat and set aside. Roughly chop the hazelnuts if they’re whole.",
-        "To a large serving bowl, add tender baby greens and chicories. See notes below if preparing the salad in advance to bring to an event. Drizzle with olive oil, lemon juice, and vinegar, then sprinkle with a few pinches of flaky salt (gently crushed between your fingers) and a few grinds of fresh black pepper. Toss to evenly coat the greens. Taste and adjust, adding more oil for richness or if dry, lemon juice for brightness, vinegar for sweetness, salt for overall flavor, or black pepper for kick.",
-        "Add the sliced pear or apple and toasted pepitas (or nuts) and gently toss again, just a couple times. Immediately before serving, garnish with vegan goat cheese (optional) and more freshly ground black pepper. Enjoy!",
-        "Best when fresh. If preparing in advance, store components separately. Not freezer friendly."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "minimalist-baker",
-      "sourceName": "Minimalist Baker",
-      "title": "The Perfect Thanksgiving Salad (15 Minutes!)",
-      "totalMinutes": 15,
-      "url": "https://minimalistbaker.com/the-perfect-thanksgiving-salad",
-      "yield": "4 4 (side servings)"
-    },
-    "0b175ee87a7d65a4f081": {
-      "author": "Anna Glover",
-      "categories": [
-        "Breakfast",
-        "high protein",
-        "high protein breakfast",
-        "overnight oats",
-        "Porridge oats",
-        "protein powder"
-      ],
-      "cookMinutes": null,
-      "description": "Kickstart the day with these overnight oats made using protein powder. The perfect make-ahead breakfast if you have an early morning workout planned",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b175ee87a7d65a4f081",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/02/OvernightOats-bf5484f.jpg?resize=768,713",
-      "ingredients": [
-        "2 tbsp (30g) protein powder (vanilla flavour works well)",
-        "200g Flahavan's porridge oats (gluten free if required)",
-        "400ml milk (any kind)",
-        "75g frozen blueberries, raspberries plus extra to serve",
-        "2 tbsp chia seeds",
-        "2 tsp maple syrup (or other sweetener), to taste",
-        "2 tbsp peanut butter (or other nut butter), plus extra to serve",
-        "4 tbsp Greek yogurt to serve"
-      ],
-      "lastCheckedAt": "2026-12-08T19:43:07Z",
-      "method": [
-        "Mix all the ingredients except the yogurt together in a bowl, add 100ml cold water, then cover and chill overnight. You can also divide the mixture between jars or individual ramekins or glasses if you prefer.",
-        "When you're ready to serve, mix the oats again and add a splash of milk or water if you want to loosen them a little. Serve with the yogurt, extra nut butter and frozen blueberries."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Protein overnight oats",
-      "totalMinutes": 10,
-      "url": "https://www.bbcgoodfood.com/recipes/protein-overnight-oats",
-      "yield": "4"
-    },
-    "0b246434dc3e85bc864b": {
-      "author": "Helena Busiakiewicz",
-      "categories": [
-        "Dinner",
-        "Chestnut mushrooms",
-        "Chickpeas",
-        "Fajitas",
-        "Mushrooms",
-        "Spring onions",
-        "Tortilla wraps",
-        "veggie meals"
-      ],
-      "cookMinutes": 30,
-      "description": "Enjoy these mushroom and chickpea fajitas with chipotle as an easy veggie dinner. Serve with yogurt, wraps, cheddar and spring onion salsa on the side",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b246434dc3e85bc864b",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/04/Smoky-mushroom-and-chickpea-fajitas-8609b7e.jpg?resize=768,713",
-      "ingredients": [
-        "8 spring onions ends removed",
-        "3 tbsp olive oil",
-        "10g chives finely chopped",
-        "1 lime juiced",
-        "1 red onion sliced",
-        "250g chestnut mushrooms",
-        "2 garlic cloves sliced",
-        "1 tsp chipotle paste (optional)",
-        "400g can chickpeas drained",
-        "1 tbsp fajita seasoning",
-        "low-fat natural yogurt to serve",
-        "8 wholemeal tortilla wraps to serve",
-        "grated cheddar to serve"
-      ],
-      "lastCheckedAt": "2026-12-08T20:08:51Z",
-      "method": [
-        "Toast the spring onions for 5-6 mins in a large, dry frying pan, turning frequently, until charred. Remove from the pan, leave to cool slightly, then roughly chop. Mix with 2 tbsp of the oil, the chives and lime juice. Season and set aside.",
-        "Pour the remaining 1 tbsp oil into the frying pan. Tip in the onion and mushrooms, and cook for 10-12 mins over a medium heat until golden. Stir in the garlic, chipotle paste, if using and chickpeas, and cook for 5 mins until piping hot.",
-        "Add the fajita seasoning and a splash of water, then mix well. Serve straight from the pan with the yogurt, wraps, cheddar and spring onion salsa on the side."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Smoky mushroom & chickpea fajitas with charred spring onion salsa",
-      "totalMinutes": 40,
-      "url": "https://www.bbcgoodfood.com/recipes/smoky-mushroom-chickpea-fajitas-with-charred-spring-onion-salsa",
-      "yield": ""
-    },
-    "0b41f3b1118050e93aaf": {
-      "author": "Cassie Best",
-      "categories": [
-        "Dinner",
-        "Basil pesto",
-        "Mozzarella",
-        "Pasta"
-      ],
-      "cookMinutes": 15,
-      "description": "Serve up this simple spread for the kids to enjoy, including pesto pasta with mini mozzarella balls, tomatoes and garlic bread",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b41f3b1118050e93aaf",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2023/08/Pesto-pasta-spread-201bed4.jpg?resize=768,713",
-      "ingredients": [
-        "350g pasta any shape you like 100g fresh pesto (vegetarian if needed)",
-        "100g crème fraîche",
-        "small bunch of basil leaves picked",
-        "½ lemon zested, plus a little juice",
-        "mini mozzarella balls",
-        "olives",
-        "rainbow cherry tomatoes halved",
-        "garlic bread",
-        "thin-stemmed broccoli spears or green beans"
-      ],
-      "lastCheckedAt": "2026-12-09T08:00:02Z",
-      "method": [
-        "Cook the pasta following pack instructions. Drain and return to the pan with a splash of the water.",
-        "Add the pesto, crème fraiche, basil and lemon zest, plus a squeeze of juice. Season and mix well. Serve the pasta at the table with the accompaniments for everyone to add themselves."
-      ],
-      "prepMinutes": 5,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Pesto pasta spread",
-      "totalMinutes": 20,
-      "url": "https://www.bbcgoodfood.com/recipes/pesto-pasta-spread",
-      "yield": "4"
-    },
-    "0b6941b4d4759434f57b": {
-      "author": "Sara Buenfeld",
-      "categories": [
-        "Dinner",
-        "Lunch",
-        "Soup",
-        "Starter",
-        "Chicken",
-        "chicken leftovers recipe",
-        "easy healthy chicken soup",
-        "Fibre",
-        "Folate",
-        "Gluten free",
-        "goodhealth",
-        "Healthy",
-        "Healthy chicken recipe",
-        "Healthy soup",
-        "Low calorie",
-        "Low fat",
-        "Sara Buenfeld",
-        "Sweetcorn",
-        "Winter"
-      ],
-      "cookMinutes": 135,
-      "description": "Make a stock from roast dinner leftovers to create this chicken and sweetcorn soup. The bone broth adds important minerals and it's low in fat and calories",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b6941b4d4759434f57b",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/chicken-sweetcorn-soup-812b251.jpg?resize=440,400",
-      "ingredients": [
-        "1 chicken carcass",
-        "4 thin slices fresh ginger plus 1 tbsp finely grated",
-        "2 onions quartered",
-        "3 garlic cloves finely grated",
-        "2 tsp apple cider vinegar",
-        "325g can sweetcorn",
-        "3 spring onions whites thinly sliced, greens sliced at an angle",
-        "100g cooked chicken shredded",
-        "2 tsp tamari",
-        "2 eggs beaten",
-        "few drops sesame oil to serve (optional)"
-      ],
-      "lastCheckedAt": "2026-12-09T08:39:22Z",
-      "method": [
-        "Boil a large kettle of water. Break the carcass into a big non-stick pan and add the ginger slices, onion and two-thirds of the garlic. Cook, stirring, for about 2 mins – the meat will stick to the base of the pan, but this will add to the flavour. Pour in 1.5 litres of boiling water, stir in the vinegar, then cover and simmer for 2 hrs.",
-        "Put a large sieve over a bowl and pour through the contents of the pan. Measure the liquid in the bowl – you want around 450ml. If you have too much, return to the pan and boil with the lid off to reduce it. Transfer the onion from the sieve to a bowl with three-quarters of the sweetcorn. Blitz until smooth with a hand blender.",
-        "Return the broth to the pan, and tip in the puréed corn, remaining sweetcorn and garlic, the grated ginger, the whites of the spring onions and the chicken. Simmer for 5 mins, then stir in the tamari. Turn off the heat, and quickly drizzle in the egg, stirring a little to create egg threads. Season with pepper, then ladle into the bowls. Top with the spring onion greens and a few drops of sesame oil, if using."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Chicken & sweetcorn soup",
-      "totalMinutes": 145,
-      "url": "https://www.bbcgoodfood.com/recipes/chicken-sweetcorn-soup",
-      "yield": "2"
-    },
-    "0b6fb458264d87280905": {
-      "author": "Esther Clark",
-      "categories": [
-        "Buffet",
-        "Snack",
-        "Supper",
-        "Cobb salad",
-        "Esther Clark",
-        "goodhealth",
-        "Nachos",
-        "New Year's eve",
-        "Party",
-        "Sharing",
-        "Sharing platter"
-      ],
-      "cookMinutes": 12,
-      "description": "Enjoy this turkey cobb salad as a healthy party platter to use up Christmas leftovers. It's full of vibrant flavours like pancetta, avocado, eggs, chicory and tomatoes",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b6fb458264d87280905",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/turkey-cobb-salad-58e38b4.jpg?resize=440,400",
-      "ingredients": [
-        "6 eggs",
-        "50g (about 7) thin slices pancetta",
-        "50ml rapeseed oil",
-        "3 tbsp cider vinegar",
-        "1⁄2 tbsp Dijon mustard",
-        "1 tbsp finely chopped parsley",
-        "1 small garlic clove finely grated",
-        "500g cooked turkey breast, sliced",
-        "3 heads of mixed chicory leaves separated",
-        "2 medium avocados peeled, stoned and sliced",
-        "4 medium tomatoes quartered",
-        "2 tbsp mixed seeds"
-      ],
-      "lastCheckedAt": "2026-12-08T19:43:07Z",
-      "method": [
-        "Cook the eggs in a large pan of boiling water for 8 mins. Drain, transfer to a bowl of cold water and leave to cool. Or if using an air fryer, you can place the eggs in a single layer in the air fryer basket and cook at 180C for 12 mins, then transfer to cold water to cool.",
-        "Heat the grill to high. Put the pancetta on a baking sheet lined with foil and grill for 3-4 mins, or until crisp. Pat with kitchen paper to remove any excess oil and leave to cool. Or if using an air fryer increase the air fryer temperature to 200C and cook the pancetta in a single layer for 2-3 mins until crisp.",
-        "Whisk the oil, vinegar, mustard, parsley and garlic together. Peel and halve the eggs.",
-        "Arrange the turkey, chicory, avocado, tomatoes, pancetta and eggs on a large platter. Drizzle over the dressing, season and serve with the seeds on the side for sprinkling over."
-      ],
-      "prepMinutes": 25,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Turkey cobb salad",
-      "totalMinutes": 37,
-      "url": "https://www.bbcgoodfood.com/recipes/turkey-cobb-salad",
-      "yield": "8"
-    },
-    "0b714c5102f8a158f7ab": {
-      "author": "",
-      "categories": [
-        "Side",
-        "American",
-        "baking",
-        "cornmeal",
-        "quick bread"
-      ],
-      "cookMinutes": 20,
-      "description": "Moist, buttery, and just a bit sweet, this vegan cornbread is a perfect side dish at cookouts, with a bowl of chili, or on its own! It's also super easy to make and can be ready in about 30 minutes.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b714c5102f8a158f7ab",
-      "image": "https://www.connoisseurusveg.com/wp-content/uploads/2023/04/vegan-cornbread-23-sq.jpg",
-      "ingredients": [
-        "1 cup unflavored non-dairy milk",
-        "1/3 cup vegetable oil ((or your favorite baking oil))",
-        "1/4 cup maple syrup",
-        "2 tablespoons ground flaxseed",
-        "1 1/4 cup all-purpose flour",
-        "1 cup yellow cornmeal",
-        "1/3 cup organic granulated sugar",
-        "4 teaspoons baking powder",
-        "3/4 teaspoon salt"
-      ],
-      "lastCheckedAt": "2026-12-08T19:01:34Z",
-      "method": [
-        "Preheat the oven to 425°F.",
-        "Lightly oil a 9 x 9 inch baking dish. (see Note)",
-        "In a small bowl or liquid measuring cup, stir together the milk, oil, maple syrup, and flaxseed.",
-        "In a large mixing bowl, whisk together the flour, cornmeal, sugar, baking powder, and salt.",
-        "Use a spoon to form a well in the center of the flour mixture, then pour in the milk mixture.",
-        "Stir the ingredients together just until fully blended.",
-        "Pour the batter into the prepared baking dish.",
-        "Bake until lightly browned on top and a toothpick inserted into the center comes out clean, about 20 minutes.",
-        "Transfer the pan to a cooling rack and allow it to cool for a bit before slicing and serving."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "connoisseurus-veg",
-      "sourceName": "Connoisseurus Veg",
-      "title": "Irresistible Vegan Cornbread",
-      "totalMinutes": 30,
-      "url": "https://www.connoisseurusveg.com/vegan-cornbread",
-      "yield": "12"
-    },
-    "0b7712679e16e222a34d": {
-      "author": "Samuel Goldsmith",
-      "categories": [
-        "Side dish",
-        "Air fryer garlic bread",
-        "air fryer recipes",
-        "Baguettes",
-        "Garlic bread"
-      ],
-      "cookMinutes": 10,
-      "description": "Make garlic bread in the air-fryer to enjoy with pizza or pasta using small baguettes or a ciabatta loaf. You can add cheese, if you like",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b7712679e16e222a34d",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/03/AirFryerGarlicBread-ea8fcde.jpg?resize=768,713",
-      "ingredients": [
-        "2 small baguettes (about 125g per baguette), or 1 ciabatta loaf",
-        "50g butter softened",
-        "3 garlic cloves finely grated or crushed",
-        "2 tbsp chopped parsley",
-        "2 tbsp grated parmesan or mature cheddar (optional)"
-      ],
-      "lastCheckedAt": "2026-12-09T07:31:07Z",
-      "method": [
-        "If using baguettes, slice diagonally along the top at 2-3cm intervals, ensuring you don’t cut all the way through. If using a ciabatta loaf, cut in half crosswise through the middle, then split each piece in half through the equator (as though you’re creating mini pizzas).",
-        "Mix together the softened butter, garlic and parsley to fully combine. Heat the air-fryer to 180C.",
-        "Spread the garlic butter into the cuts of the baguettes or over the cut sides of the ciabatta, then sprinkle over the cheese, if using. If you’re worried about butter dripping into the air-fryer, put the bread on a sheet of foil, then transfer to the air-fryer basket and bake for 8-10 mins until golden and crunchy, and the cheese has browned. You may need to do this in batches, depending on the size of the basket."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Air fryer garlic bread",
-      "totalMinutes": 20,
-      "url": "https://www.bbcgoodfood.com/recipes/air-fryer-garlic-bread",
-      "yield": "4"
-    },
-    "0b7a8ae272fb6f49a1a8": {
-      "author": "",
-      "categories": [
-        "Dessert",
-        "American",
-        "single serving",
-        "vegan cake"
-      ],
-      "cookMinutes": 1,
-      "description": "Satisfy your sweet cravings in minutes with this rich chocolate vegan mug cake. You can make it with just a handful of ingredients that you probably have on hand!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b7a8ae272fb6f49a1a8",
-      "image": "https://www.connoisseurusveg.com/wp-content/uploads/2021/07/vegan-chocolate-mug-cake-sq.jpg",
-      "ingredients": [
-        "1/4 cup all-purpose flour",
-        "2 tablespoons cocoa powder",
-        "1/4 teaspoon baking powder",
-        "Pinch salt",
-        "Pinch cinnamon ((optional))",
-        "3 tablespoons non-dairy milk",
-        "2 tablespoons maple syrup",
-        "1 tablespoon canola oil ((or baking oil of choice))",
-        "1/4 teaspoon vanilla extract",
-        "2 tablespoons vegan chocolate chips"
-      ],
-      "lastCheckedAt": "2026-12-08T19:01:34Z",
-      "method": [
-        "Stir the flour, cocoa, baking powder, salt and cinnamon together in a microwave-safe mug.",
-        "Add the milk, maple syrup, oil, and vanilla. Stir until completely blended.",
-        "Stir in the chocolate chips.",
-        "Microwave the mug for 1 minute, then check to see if it's done. If not, continue microwaving in 15 second intervals.",
-        "Let the cake cool briefly, the serve it inside the mug with a spoon. Be careful when digging in, as mug cakes can be very ho inside! Optionally top it with a scoop of vegan vanilla ice cream."
-      ],
-      "prepMinutes": 2,
-      "publishedAt": "",
-      "sourceId": "connoisseurus-veg",
-      "sourceName": "Connoisseurus Veg",
-      "title": "Chocolate Vegan Mug Cake",
-      "totalMinutes": 3,
-      "url": "https://www.connoisseurusveg.com/vegan-mug-cake",
-      "yield": "1"
-    },
-    "0b951ec0c7a4c4d30563": {
-      "author": "",
-      "categories": [
-        "Lunch",
-        "Main Course",
-        "All",
-        "English",
-        "vegan fish and chips"
-      ],
-      "cookMinutes": 25,
-      "description": "Crispy vegan fish and chips made from flaky, marinated tofu in a crispy delicious beer batter. Served with golden brown air-fryer chips and vegan tartar sauce!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0b951ec0c7a4c4d30563",
-      "image": "https://schoolnightvegan.com/wp-content/uploads/2024/07/vegan-fish-and-chips-39-1.jpg",
-      "ingredients": [
-        "400 g firm tofu (drained)",
-        "1 tbsp white miso paste",
-        "1/2 tsp fine sea salt",
-        "1 tsp sugar",
-        "2 tbsp boiling water",
-        "Juice of 1 lemon",
-        "1 tbsp caper brine",
-        "2 sheets sushi nori (or 4 tbsp nori flakes)",
-        "2 bay leaves",
-        "1 tsp dried dill",
-        "1 tsp dried chives",
-        "1/2 tsp dried parsley",
-        "1 tbsp potato starch (or sub for cornstarch)",
-        "1 tbsp cold water",
-        "900 g Maris piper potatoes (sliced into thick chips)",
-        "3 tbsp vegetable oil",
-        "1 tsp flaky sea salt",
-        "80 g cake flour or plain white flour plus 4 tbsp extra for dusting",
-        "1 tsp baking powder",
-        "25 g cornstarch",
-        "Pinch turmeric",
-        "125 ml beer or sub for carbonated water or cloudy lemonade (cold)",
-        "One batch vegan tartare sauce",
-        "1 lemon (sliced into wedges)",
-        "small bunch of fresh dill."
-      ],
-      "lastCheckedAt": "2026-12-09T08:48:56Z",
-      "method": [
-        "To Make the Vegan fish: Slice the drained tofu in half width-ways, to make two squares of tofu. Then slice again into four rough triangles.",
-        "To Make the Vegan fish: Sandwich the tofu between a few sheets of kitchen towel and press with a heavy object like a cast iron saucepan. Leave to drain for 10-30 mins.",
-        "To Make the Vegan fish: Meanwhile, make the marinade by mixing together the miso paste, fine sea salt, sugar and boiling water in a small bowl.",
-        "To Make the Vegan fish: Leave to cool for a few minutes then add the lemon juice and caper brine. Transfer the marinade to a shallow baking dish then set aside.",
-        "To Make the Vegan fish: Place one of the pressed tofu triangles between two chopsticks and score horizontal slices right along the tofu, using the chopsticks to ensure you don’t slice all the way through. Repeat with the remaining pieces of tofu.",
-        "To Make the Vegan fish: Place the tofu scored-side-down into the marinade. Cover with plastic wrap and leave to marinate for at least 30 mins, ideally in the fridge overnight.",
-        "To Make the Vegan fish: Once marinated, remove the tofu from the baking dish and place scored-side-down on a chopping board.",
-        "To Make the Vegan fish: Place the sushi nori, bay leaves, dried dill, dried chives and dried parsley in the cup of a blender or a spice grinder. Blend or grind until finely chopped but stop before the mixture becomes a powder.",
-        "To Make the Vegan fish: Spread the blended nori mixture onto a flat plate.",
-        "To Make the Vegan fish: In a small bowl, mix together the potato starch and cold water to form a paste. Use a pastry brush or teaspoon to cover the top (non-scored side) of the tofu pieces with the starch paste.",
-        "To Make the Vegan fish: Carefully lift a piece of tofu and dunk the pasted side into the blended nori mixture, coating the entire top. Set aside and repeat with the remaining pieces of tofu. Set aside.",
-        "To Make the Chips: Place a large pan of water over medium heat and bring to a rolling boil. Season liberally with salt then add the chipped potatoes.",
-        "To Make the Chips: Cook the chips for 3 minutes exactly (timed from the point the water begins to boil again) then drain into a colander and leave to steam for 5 mins.",
-        "To Make the Chips: Meanwhile, preheat the oven to 200 °C (fan) or (if using) the air fryer to 185 °C.",
-        "To Make the Chips: Transfer the chips to a large bowl and drizzle with the vegetable oil. Carefully toss to coat then transfer to a large baking tray (for oven baked chips) or the air fryer basket (for air fried chips).",
-        "To Make the Chips: Bake or air fry for 25 minutes, flipping carefully half way through.",
-        "To Make the Chips: While the chips cook, finish cooking your vegan fish.",
-        "To Make the Batter: In a medium bowl, whisk together all the batter ingredients. In a separate medium bowl, place the extra 4 tbsp of flour.",
-        "To Make the Batter: Very carefully, dunk each piece of vegan fish into the bowl of flour, making sure they’re entirely coated.",
-        "To Make the Batter: Place a deep saucepan or wok over medium/low heat and add around 2 inches of vegetable oil. Bring to 185 °C. If you don’t have a thermometer, heat until a teaspoon of batter bubbles immediately and starts to brown rapidly when added to the hot oil.",
-        "To Make the Batter: Carefully dunk two pieces of vegan fish into the batter then gently lay into the oil, making sure they’re not touching. Fry for around 5-8 minutes on each side or until golden and crispy.",
-        "To Make the Batter: Remove from the oil and lay on a sheet of kitchen roll to absorb any excess oil. Repeat with the remaining two pieces of vegan fish.",
-        "To Make the Batter: Remove the chips from the oven or air fryer and immediately sprinkle with the flaky sea salt.",
-        "To Make the Batter: Serve the vegan fish and chips together with a side of vegan tartare sauce, a good squeeze of lemon juice and a sprinkling of fresh dill."
-      ],
-      "prepMinutes": 60,
-      "publishedAt": "",
-      "sourceId": "school-night-vegan",
-      "sourceName": "School Night Vegan",
-      "title": "Vegan Fish and Chips",
-      "totalMinutes": 85,
-      "url": "https://schoolnightvegan.com/home/the-crispiest-beer-battered-vegan-fish-and-chips",
-      "yield": "4"
-    },
-    "0b9c16068373b0cd15cd": {
-      "categories": [],
-      "description": "",
-      "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
-      },
-      "extractionMethod": "sitemap",
-      "extractionStatus": "metadata",
-      "id": "0b9c16068373b0cd15cd",
-      "image": "",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-08T20:33:35Z",
-      "lastError": "HTTP 429",
-      "method": [],
-      "publishedAt": "",
-      "sourceId": "vegan-richa",
-      "sourceName": "Vegan Richa",
-      "title": "Maple Oat Wheat Bread",
-      "url": "https://www.veganricha.com/maple-oat-wheat-bread"
-    },
-    "0ba4c7bf786b565fff0a": {
-      "categories": [],
-      "description": "A cosy English countryside bedroom makeover using Farrow & Ball Setting PlASTER, vintage furniture, and soft layered furnishings.",
-      "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
-      },
-      "extractionMethod": "metadata",
-      "extractionStatus": "metadata",
-      "id": "0ba4c7bf786b565fff0a",
-      "image": "https://madeleineolivia.co.uk/wp-content/uploads/2025/08/2M9A9594-1-683x1024.jpg",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-09T08:45:29Z",
-      "method": [],
-      "publishedAt": "",
-      "sourceId": "madeleine-olivia",
-      "sourceName": "Madeleine Olivia",
-      "title": "English Country Cottage Pink Bedroom Tour - Madeleine Olivia",
-      "url": "https://madeleineolivia.co.uk/english-country-cottage-pink-bedroom-tour"
-    },
-    "0bb284cec4c8c2d9072c": {
-      "author": "Ailsa Burt",
-      "categories": [
-        "Dinner",
-        "Anchovies",
-        "Broccoli",
-        "Feta",
-        "Green lentils",
-        "Lentils",
-        "roast chicken leftovers"
-      ],
-      "cookMinutes": 20,
-      "description": "Roast a chicken, then use it in a quick weeknight meal later in the week by adding a can of green lentils, anchovies, feta, broccoli and lemon",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0bb284cec4c8c2d9072c",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/04/Lemony-chicken-lentils-7a80131.jpg?resize=768,713",
-      "ingredients": [
-        "1 broccoli (about 400g)",
-        "2 tbsp leftover chicken fat (from roast chicken)",
-        "3 leftover roasted garlic cloves mashed (from the roast chicken recipe below)",
-        "2 anchovy fillets in oil, drained",
-        "2 x 400g can green lentils drained and rinsed",
-        "300g leftover chicken shredded (from the roast chicken recipe, below)",
-        "1 lemon zested and juiced",
-        "2 tbsp extra virgin olive oil",
-        "100g feta crumbled",
-        "5g dill finely chopped"
-      ],
-      "lastCheckedAt": "2026-12-08T20:08:51Z",
-      "method": [
-        "Cut the broccoli florets then the stalk into bite-sized pieces and keep separate. Heat the leftover chicken fat in a frying pan over a medium-high heat and tip in the broccoli stalks with 100ml water. Bring to a boil and cook for 4 mins. Mix in the florets and cook for a further 3 mins until all the water has evaporated. Mix in the roasted garlic and anchovies and sizzle for 4 mins until the anchovies have dissolved.",
-        "Tip in the lentils along with the chicken, lemon juice, oil and 3 tbsp water. Cover with a lid and reduce the heat to low. Cook for 5 mins until the chicken is heated through. Serve with the feta, dill and lemon zest scattered over the top."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Lemony chicken lentils",
-      "totalMinutes": 35,
-      "url": "https://www.bbcgoodfood.com/recipes/lemony-chicken-lentils",
-      "yield": "4"
-    },
-    "0bc360110dcee1529671": {
-      "author": "Ailsa Burt",
-      "categories": [
-        "Dessert",
-        "Caramels",
-        "christmas sweets",
-        "Coconut",
-        "Coconut cream",
-        "Edible gifts"
-      ],
-      "cookMinutes": 25,
-      "description": "Make these caramels as a Christmas treat for family and friends. Add in other festive goodies and wrap up in a gift box for a thoughtful present",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0bc360110dcee1529671",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2023/10/Coconut-caramels-c95d053.jpg?resize=768,713",
-      "ingredients": [
-        "85g unsalted butter plus extra for the tin",
-        "200ml coconut cream",
-        "½ tsp vanilla extract",
-        "150g golden granulated sugar",
-        "150g golden syrup",
-        "4 tbsp desiccated coconut",
-        "flavourless oil such as sunflower, for cutting"
-      ],
-      "lastCheckedAt": "2026-12-09T07:31:07Z",
-      "method": [
-        "Butter and line the base and sides of a 20 x 30cm tin with baking parchment. Pour the coconut cream into a saucepan along with the butter and vanilla, then bring to a simmer. Swirl the pan to melt the butter, then remove from the heat.",
-        "In a separate pan, melt the sugar and golden syrup together, stirring occasionally. Once the sugar granules have dissolved, bring to the boil and cook until the temperature reaches 155C on a sugar thermometer. Take off the heat and swiftly whisk through the coconut mixture. Return to the heat and cook until the mixture reaches 127C, constantly whisking.",
-        "Pour the caramel into the tin, tilting so it reaches the corners. Leave to set for 15 mins, then sprinkle over the desiccated coconut. Leave to cool completely at room temperature. Cut into squares using a very sharp, slightly oiled knife, then wrap each one in a square of baking parchment, twisting it at the sides. Will keep in an airtight container for one week."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Coconut caramels",
-      "totalMinutes": 35,
-      "url": "https://www.bbcgoodfood.com/recipes/coconut-caramels",
-      "yield": "Makes 20-25"
-    },
-    "0bc6332fd6180a8bfdbf": {
-      "author": "Ailsa Burt",
-      "categories": [
-        "Dinner",
-        "Gammon",
-        "Glazed ham",
-        "glazed ham recipe",
-        "Mustard",
-        "Wholegrain mustard"
-      ],
-      "cookMinutes": 120,
-      "description": "Make this sticky, sweet and spicy ham at Christmas. Sure to be a crowd-pleaser, the herbs, apple and three types of mustard create big flavour",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0bc6332fd6180a8bfdbf",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/11/Mustard-and-apple-glazed-ham-3a660d4.jpg?resize=768,713",
-      "ingredients": [
-        "2½ tbsp wholegrain mustard plus extra to serve (optional)",
-        "1½ tbsp Dijon mustard",
-        "100g light brown soft sugar",
-        "100ml apple juice from concentrate",
-        "200ml dry cider",
-        "75ml apple cider vinegar",
-        "3 tbsp English mustard",
-        "2-3 echalion shallots (optional)",
-        "2.5kg unsmoked, boneless gammon",
-        "2 tbsp English mustard powder",
-        "10 cloves",
-        "small bunch of sage",
-        "5 bay leaves plus few to garnish (optional)"
-      ],
-      "lastCheckedAt": "2026-12-08T19:43:07Z",
-      "method": [
-        "Put the gammon in the largest, deepest saucepan you have and pour over enough cold water to cover it by at least 5cm. Add the mustard powder, cloves, sage and bay, then cover and bring to the boil. Simmer for 1 hr 20 mins, skimming off any foam. Turn off the heat and leave to rest, covered, for 1 hr. Carefully remove the ham from the liquid (you can strain and freeze the cooking liquid to use in soups, stews or for cooking dried beans).",
-        "While the ham is cooking, make the glaze. Tip the wholegrain and Dijon mustards, sugar, apple juice, cider and vinegar into a saucepan and bring to a simmer. Cook over a medium heat until the sugar has dissolved, then turn up the heat and bubble for 15-20 mins until the mixture is reduced and syrupy.",
-        "Heat the oven to 200C/180C fan/gas 6. Remove any rind from the ham, then score the fat in a criss- cross pattern using a sharp knife. Put in a roasting tin, fat-side up, then brush over the English mustard. Halve the shallots and add to the tin around the ham along with a few more bay leaves, if using. Pour half the glaze over the ham and roast for 30-40 mins, basting every 10 mins using the remaining glaze, until sticky and cooked through. Remove and rest the ham for 5 mins before lifting onto a serving board. Surround with the sticky shallots and bay for a festive garnish, if you like, and more mustard on the side."
-      ],
-      "prepMinutes": 25,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Mustard & apple glazed ham",
-      "totalMinutes": 145,
-      "url": "https://www.bbcgoodfood.com/recipes/mustard-apple-glazed-ham",
-      "yield": "12"
-    },
-    "0bd6411d9e8ddf9d35aa": {
-      "author": "",
-      "categories": [
-        "Appetizer",
-        "American",
-        "vegan fritters",
-        "veggie fritters"
-      ],
-      "cookMinutes": 20,
-      "description": "Crispy on the outside, tender and flavorful on the inside! These vegetable fritters take minutes to make and are perfect for snacking. Serve them with smoky chipotle mayo that's good enough to eat from a spoon!",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0bd6411d9e8ddf9d35aa",
-      "image": "https://www.connoisseurusveg.com/wp-content/uploads/2022/04/vegetable-fritters-22-sq.jpg",
-      "ingredients": [
-        "1/2 cup vegan mayo",
-        "1 teaspoon vinegar-based hot sauce ((such as Cholula))",
-        "1/2 teaspoon chipotle chile powder",
-        "1/2 teaspoon smoked paprika",
-        "Salt to taste",
-        "1/2 pound carrots ((about 2 to 3 medium carrots) shredded)",
-        "1/2 pound broccoli ((about 1 small crown), finely minced)",
-        "1/4 cup chopped scallions ((about 2 scallions))",
-        "1 garlic clove, (minced)",
-        "2/3 cup all-purpose flour",
-        "1/3 cup panko breadcrumbs",
-        "1/2 teaspoon ground cumin",
-        "Pinch cayenne pepper",
-        "1 teaspoon salt",
-        "1/2 teaspoon black pepper",
-        "1/2 cup water",
-        "1 tablespoon lemon juice",
-        "1/3 cup peanut oil ((or high heat oil of choice), plus more as needed)",
-        "Chopped chives ((optional))"
-      ],
-      "lastCheckedAt": "2026-12-08T18:46:56Z",
-      "method": [
-        "Begin my making the chipotle mayo. Mix all ingredients in a small bowl. Taste-test and adjust the seasonings to your liking.",
-        "To make the fritters, add the carrots, broccoli, scallions, and garlic to a large mixing bowl. Stir to evenly distribute the ingredients.",
-        "Add the flour, breadcrumbs, cumin, cayenne pepper, salt, and black pepper. Stir until well-mixed.",
-        "Stir in the lemon juice and water. Test the mixture by pressing some together in your hands. It should hold together. If the mixture is too crumbly, add a splash of water. If it's too wet, add a bit of flour.",
-        "Place a medium skillet over medium heat. Add oil to the skillet until it's about 1/8 inch deep.",
-        "When the oil begins to shimmer, shape the veggie mixture into 2-inch patties and add them directly to the skillet. Only add as many patties as you can fit without crowding the skillet.",
-        "Cook the fritters for about 4 minutes on each side, until browned and crispy. Transfer the cooked fritters to a paper towel-lined plate.",
-        "Continue cooking the fritters in batches until all of the veggie mixture has been used. Add oil to the skillet between batches as needed.",
-        "Serve the fritters with a sprinkling of chives (optional) with aioli on the side."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "connoisseurus-veg",
-      "sourceName": "Connoisseurus Veg",
-      "title": "Easy Vegetable Fritters with Chipotle Mayo",
-      "totalMinutes": 30,
-      "url": "https://www.connoisseurusveg.com/vegetable-fritters",
-      "yield": "12 12 fritters"
-    },
-    "0bd978b7c29aefde48ef": {
-      "author": "Minimalist Baker",
-      "categories": [
-        "Sauce",
-        "Gluten-Free",
-        "Mexican-Inspired",
-        "Vegan",
-        "cashew sauce",
-        "creamy jalapeno sauce"
-      ],
-      "cookMinutes": null,
-      "description": "A savory, subtly spicy, creamy jalapeño sauce for bowls, tacos, and beyond! Vegan, gluten-free, oil-free, and just 6 ingredients!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0bd978b7c29aefde48ef",
-      "image": "https://minimalistbaker.com/wp-content/uploads/2022/11/Creamy-jalapeno-sauce-SQUARE.jpg",
-      "ingredients": [
-        "3/4 cup raw cashews",
-        "1/2 small jalapeño, roughly chopped ((1/2 small jalapeño yields ~2 Tbsp or 17 g))",
-        "1/2-1 Tbsp nutritional yeast",
-        "2/3 cup filtered water",
-        "1 Tbsp lime juice",
-        "1/2 medium clove garlic, peeled",
-        "1/4 tsp sea salt"
-      ],
-      "lastCheckedAt": "2026-12-09T08:13:26Z",
-      "method": [
-        "Add cashews to a heatproof bowl and cover with hot water by at least 1-2 inches. Soak for at least 15 minutes.",
-        "Drain the cashews and add them to a high-speed blender with the remaining ingredients (jalapeño, nutritional yeast, water, lime juice, garlic, and salt). Blend on high until smooth and creamy. Taste and adjust, as needed, adding more nutritional yeast for cheesiness, lime juice for brightness, jalapeño for heat, or salt for overall flavor.",
-        "Use immediately as a dip or on bowls, quesadillas, salads, enchiladas, tacos, and beyond. Store leftover sauce in an airtight container in the refrigerator for up to 4-5 days."
-      ],
-      "prepMinutes": 20,
-      "publishedAt": "",
-      "sourceId": "minimalist-baker",
-      "sourceName": "Minimalist Baker",
-      "title": "Creamy Cashew Jalapeño Sauce (6 Ingredients!)",
-      "totalMinutes": 20,
-      "url": "https://minimalistbaker.com/creamy-cashew-jalapeno-sauce",
-      "yield": "10 10 (~2 Tbsp servings)"
-    },
-    "0bdb28b2f3ea8a64e615": {
-      "categories": [],
-      "description": "Sage green cabinetry, Quartz worktops and exposed granite...after 5 months of renovating, our country farmhouse kitchen is finally finished!",
-      "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
-      },
-      "extractionMethod": "metadata",
-      "extractionStatus": "metadata",
-      "id": "0bdb28b2f3ea8a64e615",
-      "image": "https://madeleineolivia.co.uk/wp-content/uploads/2021/12/IMG_6696.jpg",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-09T07:39:14Z",
-      "method": [],
-      "publishedAt": "",
-      "sourceId": "madeleine-olivia",
-      "sourceName": "Madeleine Olivia",
-      "title": "English Country Farmhouse Kitchen Tour - Madeleine Olivia",
-      "url": "https://madeleineolivia.co.uk/country-farmhouse-kitchen-tour"
-    },
-    "0bf3334936aa4a44cc4c": {
-      "author": "Samuel Goldsmith",
-      "categories": [
-        "Dinner",
-        "Indian",
-        "alternative sunday lunch",
-        "Jalfrezi",
-        "Mushroom",
-        "PASTRY",
-        "Savoury pie"
-      ],
-      "cookMinutes": 60,
-      "description": "Be inspired by the classic Indian curry and make this flavour-packed pie, which is made extra-special by working spices into the pastry. It’s sure to please a crowd",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0bf3334936aa4a44cc4c",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/02/Mushroom-jalfrezi-pie-30ae2e4.jpg?resize=768,713",
-      "ingredients": [
-        "1kg mushrooms sliced",
-        "2 tbsp vegetable or sunflower oil",
-        "1 onion sliced",
-        "1 red pepper chopped",
-        "3 garlic cloves crushed or finely grated",
-        "1-2 green chillies finely chopped (deseeded, if you like)",
-        "2 tsp ground cumin",
-        "2 tsp ground coriander",
-        "1 tsp ground turmeric",
-        "2 tsp garam masala",
-        "400g can chopped tomatoes",
-        "120g spinach",
-        "200g plain flour plus extra for dusting",
-        "100g wholemeal plain flour (or use more plain flour)",
-        "150g cold butter cut into cubes",
-        "1 tbsp caraway seeds",
-        "1 egg yolk or ½ tbsp plant milk (if using egg yolk, freeze the white to use in another recipe), plus extra for brushing"
-      ],
-      "lastCheckedAt": "2026-12-08T19:43:07Z",
-      "method": [
-        "For the pastry, put the flours and butter in a food processor. Blitz until the mixture resembles fine breadcrumbs (you can also rub them together using your fingers). Tip in the caraway seeds and pulse to combine. Add the egg yolk or plant milk and pulse again until you have a soft dough. If needed, add more plant milk or water, ½ tsp at a time, just to bring the dough together. Chill for 20 mins.",
-        "Tip the mushrooms into a large frying pan. Cook over a medium heat until the liquid has been released and evaporated, about 15 mins. Drizzle in the oil, then add the onions and peppers. Fry for 8-10 mins until the mushrooms are golden and the veg has softened.",
-        "Stir in the garlic and chillies and cook for 1-2 mins until fragrant. Add the spices, stir and cook for 1 min before adding the tomatoes and half a can of water. Stir, then cook for 5-10 mins until thickened slightly, adding a little water if needed to loosen. Add the spinach and cook for a few minutes to wilt.",
-        "Heat the oven to 200C/180C fan/gas 6. Tip the mixture into a pie dish. Roll the pastry out on a lightly floured surface until ½cm thick and large enough to cover the dish. Lay it on top and crimp the edges to seal. Poke a couple of holes in the top for steam to escape, then brush with some egg yolk or plant milk. Bake for 30-35 mins until golden."
-      ],
-      "prepMinutes": 40,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Mushroom jalfrezi pie",
-      "totalMinutes": 100,
-      "url": "https://www.bbcgoodfood.com/recipes/mushroom-jalfrezi-pie",
-      "yield": "6"
     }
   },
   "schemaVersion": 2
