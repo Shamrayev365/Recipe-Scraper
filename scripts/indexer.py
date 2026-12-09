@@ -2133,7 +2133,9 @@ def index_source(
     feed_urls = list(source.get("feedUrls") or [])
     if source.get("feedUrl"):
         feed_urls.append(source["feedUrl"])
-    if not feed_urls and source.get("siteUrl"):
+    # An explicit empty feedUrls list disables feed discovery (e.g. a feed
+    # that redirects to plain HTTP); discovery only fills an absent config.
+    if not feed_urls and "feedUrls" not in source and source.get("siteUrl"):
         try:
             body, final_url, _ = fetcher.fetch(
                 source["siteUrl"], accept="text/html,application/xhtml+xml", delay=delay,
@@ -2741,6 +2743,12 @@ def prune_non_matching(
     pruned = 0
     for recipe in recipes:
         source = sources_by_id.get(recipe.get("sourceId", ""))
+        if source is None and recipe.get("sourceId") and not recipe.get("browserImported"):
+            # Source removed from config (e.g. blocked/metadata-only):
+            # drop its non-extracted records, keep any full extraction.
+            if recipe.get("extractionStatus") != "extracted":
+                pruned += 1
+                continue
         if source and not url_matches_source(recipe.get("url", ""), source):
             if recipe.get("extractionStatus") != "extracted":
                 pruned += 1

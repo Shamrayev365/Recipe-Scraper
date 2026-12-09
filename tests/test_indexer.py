@@ -488,10 +488,17 @@ class PhaseOneTests(unittest.TestCase):
             {"sourceId": "bbc-good-food", "url": "https://www.bbcgoodfood.com/recipes/soup",
              "extractionStatus": "extracted"},
         ]
+        existing += [
+            {"sourceId": "removed-source", "url": "https://example.com/a",
+             "extractionStatus": "metadata"},
+            {"sourceId": "removed-source", "url": "https://example.com/b",
+             "extractionStatus": "extracted"},
+        ]
         kept, pruned = prune_non_matching(existing, {"bbc-good-food": BBC_SOURCE})
-        self.assertEqual(pruned, 1)
+        self.assertEqual(pruned, 2)
         self.assertEqual([item["url"] for item in kept],
-                         ["https://www.bbcgoodfood.com/recipes/soup"])
+                         ["https://www.bbcgoodfood.com/recipes/soup",
+                          "https://example.com/b"])
 
     def test_other_source_patterns(self):
         allrecipes = {"includePathPatterns": [r"^/recipe/\d+/[^/]+$", r"^/[^/]+-\d{5,}$"],
@@ -1130,10 +1137,10 @@ class WordPressRestTests(unittest.TestCase):
         # (Allrecipes, Serious Eats), BBC and the rate-limited sources
         # (Vegan Richa, Easy Cheesy Vegetarian) deliberately do not.
         self.assertEqual(opted_in, [
-            "connoisseurus-veg", "cookie-and-kate", "jessica-in-the-kitchen",
+            "connoisseurus-veg", "jessica-in-the-kitchen",
             "lazy-cat-kitchen", "love-and-lemons", "madeleine-olivia",
             "minimalist-baker", "rainbow-plant-life", "school-night-vegan",
-            "the-cozy-cook", "vegan-huggs"])
+            "the-cozy-cook"])
         lazy = next(item for item in sources["sources"]
                     if item["id"] == "lazy-cat-kitchen")
         self.assertTrue(lazy["prioritiseMetadataRetries"])
@@ -1526,8 +1533,18 @@ class TimeBudgetAndBlockedTests(unittest.TestCase):
         for sid in ("allrecipes","serious-eats"):
             self.assertEqual(by[sid]["timeBudgetSeconds"],60)
             self.assertEqual(by[sid]["blockedStopAfter"],3)
-        for sid in ("love-and-lemons","cookie-and-kate","tinned-tomatoes","jessica-in-the-kitchen","vegan-huggs"):
+        for sid in ("love-and-lemons","tinned-tomatoes","jessica-in-the-kitchen"):
             self.assertIn(sid,by)
+        # Blocked from GitHub Actions (HTTP 403, metadata-only): removed.
+        for sid in ("cookie-and-kate","vegan-huggs"):
+            self.assertNotIn(sid,by)
+        self.assertEqual(by["love-and-lemons"]["sitemapUrls"],
+                         ["https://www.loveandlemons.com/sitemap.xml"])
+        tinned=by["tinned-tomatoes"]
+        self.assertEqual(tinned["feedUrls"],[])
+        self.assertEqual(tinned["processBudget"],25)
+        self.assertGreaterEqual(tinned["requestDelaySeconds"],2)
+        self.assertEqual(tinned["rateLimitStopAfter"],3)
 
 
 if __name__ == "__main__":

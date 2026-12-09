@@ -83,9 +83,17 @@ and Lazy Cat Kitchen (75 candidates/run each; Lazy Cat prioritises due
 metadata retries), Rainbow Plant Life, Minimalist Baker and Madeleine
 Olivia (50 each), plus Vegan Richa and Easy Cheesy Vegetarian (25 each with
 longer request delays after HTTP 429 rate limiting in the first live run).
-Second-wave sources added 9 December 2026: Love and Lemons, Cookie and Kate
-and Tinned Tomatoes, plus Jessica in the Kitchen and Vegan Huggs after audit
-(both show WP Recipe Maker print routes, suggesting structured recipe data).
+Second-wave sources added 9 December 2026: Love and Lemons (sitemap at
+`/sitemap.xml` per robots.txt, not `sitemap_index.xml`), Tinned Tomatoes
+(sitemap discovery only — its Blogger feed redirects to plain-HTTP
+FeedBurner, which fails HTTPS validation; 25 candidates/run at a 3s delay
+after HTTP 429s) and Jessica in the Kitchen after audit. Cookie and Kate
+and Vegan Huggs were added in the same batch but removed the same day:
+both returned HTTP 403 to GitHub Actions for sitemap/feed and pages,
+yielding only metadata-only records, and reliably indexable sources are
+preferred. Removing a source prunes its non-extracted records on the next
+indexer run. An explicit empty `feedUrls` list disables homepage feed
+discovery.
 Trial/deferred after audit: It Doesn't Taste Like Chicken and Nora Cooks
 (named AI crawlers disallowed), Pick Up Limes (no feed, premium/app content,
 text/data-mining reservation), The Veg Space (schema/copyright concerns),

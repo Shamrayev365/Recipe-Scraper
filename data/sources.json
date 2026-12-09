@@ -94,39 +94,6 @@
       "excludePathPatterns": [
         "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
         "^/\\d+-",
-        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$"
-      ],
-      "feedUrls": [
-        "https://cookieandkate.com/feed/"
-      ],
-      "id": "cookie-and-kate",
-      "includePathPatterns": [
-        "^/[^/]+$"
-      ],
-      "name": "Cookie and Kate",
-      "pendingUrlLimit": 10000,
-      "processBudget": 50,
-      "requestDelaySeconds": 1,
-      "siteUrl": "https://cookieandkate.com",
-      "sitemapExcludePatterns": [
-        "google-news"
-      ],
-      "sitemapFileLimit": 10,
-      "sitemapIncludePatterns": [
-        "^/post-sitemap\\d*\\.xml$"
-      ],
-      "sitemapUrlLimit": 5000,
-      "sitemapUrls": [
-        "https://cookieandkate.com/sitemap_index.xml"
-      ],
-      "timeBudgetSeconds": 600,
-      "wordpressRest": true
-    },
-    {
-      "enabled": true,
-      "excludePathPatterns": [
-        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
-        "^/\\d+-",
         "^/(?:about|contact|privacy-policy|recipe-index|recipes)$",
         "^/simple-vegetarian-recipes(?:/|$)"
       ],
@@ -250,7 +217,7 @@
       ],
       "sitemapUrlLimit": 5000,
       "sitemapUrls": [
-        "https://www.loveandlemons.com/sitemap_index.xml"
+        "https://www.loveandlemons.com/sitemap.xml"
       ],
       "timeBudgetSeconds": 600,
       "wordpressRest": true
@@ -450,17 +417,16 @@
       "excludePathPatterns": [
         "^/(?:search|p)(?:/|$)"
       ],
-      "feedUrls": [
-        "https://www.tinnedtomatoes.com/feeds/posts/default?alt=rss"
-      ],
+      "feedUrls": [],
       "id": "tinned-tomatoes",
       "includePathPatterns": [
         "^/\\d{4}/\\d{2}/[^/]+\\.html$"
       ],
       "name": "Tinned Tomatoes",
       "pendingUrlLimit": 10000,
-      "processBudget": 50,
-      "requestDelaySeconds": 1,
+      "processBudget": 25,
+      "rateLimitStopAfter": 3,
+      "requestDelaySeconds": 3,
       "siteUrl": "https://www.tinnedtomatoes.com",
       "sitemapFileLimit": 10,
       "sitemapUrlLimit": 5000,
@@ -468,39 +434,6 @@
         "https://www.tinnedtomatoes.com/sitemap.xml"
       ],
       "timeBudgetSeconds": 600
-    },
-    {
-      "enabled": true,
-      "excludePathPatterns": [
-        "^/(?:about|author|category|tag|recipes|recipe-index|cookbook|shop|wprm_print|wp-admin|wp-content|wp-json|feed|page|privacy|contact)(?:/|$)",
-        "^/\\d+-",
-        "^/(?:about|contact|privacy-policy|recipe-index|recipes)$"
-      ],
-      "feedUrls": [
-        "https://veganhuggs.com/feed/"
-      ],
-      "id": "vegan-huggs",
-      "includePathPatterns": [
-        "^/[^/]+$"
-      ],
-      "name": "Vegan Huggs",
-      "pendingUrlLimit": 10000,
-      "processBudget": 50,
-      "requestDelaySeconds": 1,
-      "siteUrl": "https://veganhuggs.com",
-      "sitemapExcludePatterns": [
-        "google-news"
-      ],
-      "sitemapFileLimit": 10,
-      "sitemapIncludePatterns": [
-        "^/post-sitemap\\d*\\.xml$"
-      ],
-      "sitemapUrlLimit": 5000,
-      "sitemapUrls": [
-        "https://veganhuggs.com/sitemap_index.xml"
-      ],
-      "timeBudgetSeconds": 600,
-      "wordpressRest": true
     },
     {
       "enabled": true,
