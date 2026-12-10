@@ -1052,11 +1052,22 @@ function normaliseWorkerUrl(value) {
   }
 }
 
+// New families create a household on this bridge with one tap; they
+// never see Cloudflare or keys.  The original household keeps using
+// its own saved workerUrl + key exactly as before.
+const DEFAULT_BRIDGE_WORKER_URL =
+  "https://cleanrecipe-bridge.james-m-hirst.workers.dev";
+
 function cleanBridgeSettings(value) {
   const source = value && typeof value === "object" ? value : {};
+  const householdId = String(source.householdId || "").trim().slice(0, 64);
   return {
     workerUrl: normaliseWorkerUrl(source.workerUrl),
     key: String(source.key || "").trim().slice(0, 200),
+    householdId: /^[A-Za-z0-9_-]{16,64}$/.test(householdId)
+      ? householdId : "",
+    householdToken: String(source.householdToken || "")
+      .trim().slice(0, 200),
     syncEnabled: source.syncEnabled === true
   };
 }
@@ -1083,7 +1094,7 @@ function ourGroceriesPayload(items) {
 }
 
 // --- Household shared sync --------------------------------------------
-// The household shares one bridge key and acts as a single user: meal
+// A household acts as a single user: meal
 // plan, manual items, Got (excluded) items and favourites live in one
 // state document on the Worker (Cloudflare KV).  Local storage stays
 // as the offline cache; last write wins by updatedAt (ms epoch).
@@ -1154,13 +1165,46 @@ function householdStateUrl(workerUrl) {
 // Invite link carries bridge URL + key in the URL fragment, which is
 // never sent to a server.  It is still a password: anyone holding the
 // link can read and overwrite the shared plan.
+function householdSyncReady(settings) {
+  const clean = cleanBridgeSettings(settings);
+  return Boolean(clean.syncEnabled && clean.workerUrl &&
+    (clean.key || (clean.householdId && clean.householdToken)));
+}
+
+function householdAuthHeaders(settings) {
+  const clean = cleanBridgeSettings(settings);
+  if (clean.householdId && clean.householdToken) {
+    return {
+      "x-household-id": clean.householdId,
+      "x-household-token": clean.householdToken
+    };
+  }
+  return { "x-cleanrecipe-key": clean.key };
+}
+
+// Invite link carries the household credentials in the URL fragment,
+// which is never sent to a server.  It is still a password: anyone
+// holding the link can read and overwrite the shared plan.  New
+// households share id + token (never the legacy key, even if this
+// browser also has one saved); the original household's old-format
+// bridge + key links keep working unchanged.
 function householdInviteLink(baseUrl, settings) {
   const clean = cleanBridgeSettings(settings);
   const base = String(baseUrl || "").split("#")[0];
-  if (!base || !clean.workerUrl || !clean.key) return "";
-  const params = new URLSearchParams({
-    bridge: clean.workerUrl, key: clean.key, sync: "1"
-  });
+  if (!base || !clean.workerUrl) return "";
+  let params;
+  if (clean.householdId && clean.householdToken) {
+    params = new URLSearchParams({
+      bridge: clean.workerUrl, household: clean.householdId,
+      token: clean.householdToken, sync: "1"
+    });
+  } else if (clean.key) {
+    params = new URLSearchParams({
+      bridge: clean.workerUrl, key: clean.key, sync: "1"
+    });
+  } else {
+    return "";
+  }
   return `${base}#/settings?${params}`;
 }
 
@@ -1174,9 +1218,13 @@ function parseHouseholdInvite(hash) {
   const settings = cleanBridgeSettings({
     workerUrl: params.get("bridge") || "",
     key: params.get("key") || "",
+    householdId: params.get("household") || "",
+    householdToken: params.get("token") || "",
     syncEnabled: params.get("sync") === "1"
   });
-  return settings.workerUrl && settings.key ? settings : null;
+  return settings.workerUrl &&
+    (settings.key || (settings.householdId && settings.householdToken))
+    ? settings : null;
 }
 
 // --- Suggested Recipes -------------------------------------------------
@@ -1579,7 +1627,8 @@ if (typeof module !== "undefined" && module.exports) {
     cleanBridgeSettings, bringBridgePageUrl, bringBridgeDeeplink,
     ourGroceriesPayload, cleanHouseholdState, householdStateFromLocal,
     mergeHouseholdState, householdStateUrl, householdInviteLink,
-    parseHouseholdInvite,
+    parseHouseholdInvite, householdSyncReady, householdAuthHeaders,
+    DEFAULT_BRIDGE_WORKER_URL,
     cleanFavouriteIds, toggleFavouriteId, metadataRank, compareSearchResults,
     isStapleIngredient, leftoverPackFor, computeLeftovers,
     formatLeftoverAmount, candidateTextMatchesName,
@@ -2500,6 +2549,78 @@ if (typeof document !== "undefined") {
     document.getElementById("bridge-key").value = settings.key;
     const toggle = document.getElementById("household-sync-toggle");
     if (toggle) toggle.checked = settings.syncEnabled;
+    refreshHouseholdControls(settings);
+  }
+
+  // Non-technical household controls: fresh devices see one
+  // "Create household" button; devices already sharing (legacy key
+  // or household token) just see "Share with family".  Rotate/delete
+  // only apply to created households, never the original one.
+  function refreshHouseholdControls(settings) {
+    const clean = cleanBridgeSettings(settings || loadBridgeSettings());
+    const created = Boolean(clean.householdId && clean.householdToken);
+    const sharing = householdSyncReady(clean);
+    const create = document.getElementById("create-household");
+    if (create) create.hidden = sharing;
+    const share = document.getElementById("share-with-family");
+    if (share) share.hidden = !sharing;
+    for (const id of ["rotate-household", "delete-household"]) {
+      const button = document.getElementById(id);
+      if (button) button.hidden = !created;
+    }
+  }
+
+  async function createHousehold() {
+    const message = document.getElementById("meal-message");
+    const existing = loadBridgeSettings();
+    const workerUrl = existing.workerUrl || DEFAULT_BRIDGE_WORKER_URL;
+    setSyncStatus("syncing");
+    try {
+      const response = await fetch(`${workerUrl}/household/create`,
+        { method: "POST" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.householdId || !data.token) {
+        throw new Error(data.error ||
+          `Could not create household (${response.status})`);
+      }
+      saveBridgeSettings({
+        ...existing, workerUrl,
+        householdId: data.householdId, householdToken: data.token,
+        syncEnabled: true
+      });
+      fillBridgeSettingsForm();
+      state.sync.updatedAt = Date.now();
+      persistSyncUpdatedAt();
+      await pushHouseholdState();
+      message.textContent = "Household created. Tap Share with " +
+        "family to send the invite link to your household.";
+    } catch (error) {
+      setSyncStatus("offline", error.message);
+      message.textContent = `Could not create household: ${error.message}`;
+    }
+  }
+
+  async function copyHouseholdInvite() {
+    const message = document.getElementById("meal-message");
+    const saved = loadBridgeSettings();
+    const settings = cleanBridgeSettings({
+      ...saved,
+      workerUrl: document.getElementById("bridge-worker-url").value ||
+        saved.workerUrl,
+      key: document.getElementById("bridge-key").value || saved.key,
+      syncEnabled: true
+    });
+    const link = householdInviteLink(
+      `${location.origin}${location.pathname}`, settings);
+    if (!link) {
+      message.textContent =
+        "Create a household first, then share the invite link.";
+      return;
+    }
+    message.textContent = await copyText(link)
+      ? "Invite link copied. Send it privately to your family: " +
+        "anyone with it can read and change the shared plan."
+      : "Copy failed; your browser blocked clipboard access.";
   }
 
   // --- Household shared sync (DOM side) -------------------------------
@@ -2507,11 +2628,6 @@ if (typeof document !== "undefined") {
   // (debounced) to the Worker and the shared state is pulled on load
   // and on demand; last write wins by updatedAt.  The key is only ever
   // sent to the configured Worker, in the X-CleanRecipe-Key header.
-
-  function householdSyncReady(settings) {
-    return Boolean(settings && settings.syncEnabled &&
-      settings.workerUrl && settings.key);
-  }
 
   function setSyncStatus(status, detail) {
     state.sync.status = status;
@@ -2579,7 +2695,7 @@ if (typeof document !== "undefined") {
         method: "PUT",
         headers: {
           "content-type": "application/json",
-          "x-cleanrecipe-key": settings.key
+          ...householdAuthHeaders(settings)
         },
         body: JSON.stringify(householdStateFromLocal(
           state.mealPlan, state.favourites, state.sync.updatedAt))
@@ -2611,7 +2727,7 @@ if (typeof document !== "undefined") {
     setSyncStatus("syncing");
     try {
       const response = await fetch(householdStateUrl(settings.workerUrl), {
-        headers: { "x-cleanrecipe-key": settings.key }
+        headers: householdAuthHeaders(settings)
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -2930,6 +3046,7 @@ if (typeof document !== "undefined") {
       .addEventListener("submit", event => {
         event.preventDefault();
         const settings = cleanBridgeSettings({
+          ...loadBridgeSettings(),
           workerUrl: document.getElementById("bridge-worker-url").value,
           key: document.getElementById("bridge-key").value,
           syncEnabled:
@@ -2958,24 +3075,66 @@ if (typeof document !== "undefined") {
         }
       });
     document.getElementById("copy-household-invite")
+      .addEventListener("click", copyHouseholdInvite);
+    document.getElementById("share-with-family")
+      .addEventListener("click", copyHouseholdInvite);
+    document.getElementById("create-household")
+      .addEventListener("click", async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try { await createHousehold(); }
+        finally { button.disabled = false; }
+      });
+    document.getElementById("rotate-household")
       .addEventListener("click", async () => {
         const message = document.getElementById("meal-message");
-        const settings = cleanBridgeSettings({
-          workerUrl: document.getElementById("bridge-worker-url").value,
-          key: document.getElementById("bridge-key").value,
-          syncEnabled: true
-        });
-        const link = householdInviteLink(
-          `${location.origin}${location.pathname}`, settings);
-        if (!link) {
-          message.textContent =
-            "Enter the Worker URL and key first, then copy the invite link.";
-          return;
+        const settings = loadBridgeSettings();
+        if (!window.confirm("Replace the invite link? The old link " +
+            "will stop working; family already set up will need " +
+            "the new link.")) return;
+        try {
+          const response = await fetch(
+            `${settings.workerUrl}/household/rotate`, {
+              method: "POST",
+              headers: householdAuthHeaders(settings)
+            });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.token) {
+            throw new Error(data.error || `Worker returned ${response.status}`);
+          }
+          saveBridgeSettings({ ...settings, householdToken: data.token });
+          fillBridgeSettingsForm();
+          message.textContent = "New invite link ready: tap Share " +
+            "with family to copy it. The old link no longer works.";
+        } catch (error) {
+          message.textContent = `Could not replace invite link: ${error.message}`;
         }
-        message.textContent = await copyText(link)
-          ? "Invite link copied. Treat it as a password: anyone with " +
-            "it can read and change the shared plan."
-          : "Copy failed; your browser blocked clipboard access.";
+      });
+    document.getElementById("delete-household")
+      .addEventListener("click", async () => {
+        const message = document.getElementById("meal-message");
+        const settings = loadBridgeSettings();
+        if (!window.confirm("Delete this household and its shared " +
+            "plan? This cannot be undone.")) return;
+        try {
+          const response = await fetch(
+            `${settings.workerUrl}/household`, {
+              method: "DELETE",
+              headers: householdAuthHeaders(settings)
+            });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(data.error || `Worker returned ${response.status}`);
+          }
+          saveBridgeSettings({ ...settings, householdId: "",
+            householdToken: "", syncEnabled: false });
+          fillBridgeSettingsForm();
+          setSyncStatus("local");
+          message.textContent = "Household deleted. This device " +
+            "keeps its local copy of the plan.";
+        } catch (error) {
+          message.textContent = `Could not delete household: ${error.message}`;
+        }
       });
     document.getElementById("send-bring-bridge")
       .addEventListener("click", () => {

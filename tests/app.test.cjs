@@ -11,6 +11,7 @@ const {
   cleanFavouriteIds, toggleFavouriteId, compareSearchResults, computeLeftovers,
   cleanHouseholdState, householdStateFromLocal, mergeHouseholdState,
   householdStateUrl, householdInviteLink, parseHouseholdInvite,
+  householdSyncReady, householdAuthHeaders, DEFAULT_BRIDGE_WORKER_URL,
   candidateTextMatchesName, suggestRecipes, suggestedRecipesForPlan
 } = require("../assets/app.js");
 
@@ -419,9 +420,11 @@ test("bridge worker URL and settings cleaning", () => {
   assert.equal(normaliseWorkerUrl("not a url"), "");
   assert.deepEqual(cleanBridgeSettings(
     { workerUrl: "https://x.workers.dev/", key: "  abc  " }),
-    { workerUrl: "https://x.workers.dev", key: "abc", syncEnabled: false });
+    { workerUrl: "https://x.workers.dev", key: "abc", householdId: "",
+      householdToken: "", syncEnabled: false });
   assert.deepEqual(cleanBridgeSettings(null),
-    { workerUrl: "", key: "", syncEnabled: false });
+    { workerUrl: "", key: "", householdId: "", householdToken: "",
+      syncEnabled: false });
   assert.equal(cleanBridgeSettings({ syncEnabled: true }).syncEnabled, true);
 });
 
@@ -626,7 +629,8 @@ test("household invite link round trip", () => {
   const parsed = parseHouseholdInvite(link.slice(link.indexOf("#")));
   assert.deepEqual(parsed, {
     workerUrl: "https://bridge.example.workers.dev",
-    key: "s3cret key", syncEnabled: true
+    key: "s3cret key", householdId: "", householdToken: "",
+    syncEnabled: true
   });
   assert.equal(householdInviteLink("https://x.example/", {}), "");
   assert.equal(parseHouseholdInvite("#/meal-plan"), null);
@@ -634,4 +638,37 @@ test("household invite link round trip", () => {
   assert.equal(householdStateUrl("https://bridge.example.workers.dev/"),
     "https://bridge.example.workers.dev/household/state");
   assert.equal(householdStateUrl(""), "");
+});
+
+test("created-household invite link round trip, legacy key not leaked", () => {
+  const settings = {
+    workerUrl: DEFAULT_BRIDGE_WORKER_URL,
+    key: "legacy-secret",
+    householdId: "AbCdEfGhIjKlMnOpQrStUv",
+    householdToken: "tok-en_123",
+    syncEnabled: true
+  };
+  const link = householdInviteLink(
+    "https://shamrayev365.github.io/Recipe-Scraper/", settings);
+  assert.ok(!link.includes("legacy-secret"));
+  assert.ok(!link.includes("key="));
+  const parsed = parseHouseholdInvite(link.slice(link.indexOf("#")));
+  assert.deepEqual(parsed, { ...settings, key: "" });
+  assert.ok(householdSyncReady(parsed));
+  assert.deepEqual(householdAuthHeaders(parsed), {
+    "x-household-id": settings.householdId,
+    "x-household-token": settings.householdToken
+  });
+  // Legacy settings still sync with the old header and old link format.
+  const legacy = { workerUrl: "https://bridge.example.workers.dev",
+    key: "s3cret", syncEnabled: true };
+  assert.ok(householdSyncReady(legacy));
+  assert.deepEqual(householdAuthHeaders(legacy),
+    { "x-cleanrecipe-key": "s3cret" });
+  assert.ok(!householdSyncReady({ ...legacy, syncEnabled: false }));
+  assert.ok(!householdSyncReady(
+    { workerUrl: DEFAULT_BRIDGE_WORKER_URL, syncEnabled: true }));
+  // Malformed household ids are dropped by cleaning.
+  assert.equal(cleanBridgeSettings(
+    { householdId: "../bad", householdToken: "x" }).householdId, "");
 });

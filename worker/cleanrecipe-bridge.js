@@ -7,11 +7,16 @@
 //  2. POST /ourgroceries  (header X-CleanRecipe-Key)
 //     Adds items to OurGroceries via its unofficial web API, using the
 //     account credentials stored as Worker secrets.
-//  3. GET/PUT /household/state  (header X-CleanRecipe-Key)
-//     Shared household meal plan / shopping list / favourites, stored
-//     as one JSON value in the HOUSEHOLD_KV KV namespace. The whole
-//     household shares one key and acts as a single user;
-//     last write wins by updatedAt.
+//  3. Household sharing (meal plan / shopping list / favourites in
+//     HOUSEHOLD_KV, last write wins by updatedAt):
+//       - Legacy household: GET/PUT /household/state with header
+//         X-CleanRecipe-Key matching CLEANRECIPE_KEY, stored under
+//         the original KV key. Unchanged for the original family.
+//       - New families: POST /household/create mints a household id
+//         + random token (only its SHA-256 hash is stored); state
+//         calls then send X-Household-Id + X-Household-Token and are
+//         isolated per household. POST /household/rotate replaces
+//         the token; DELETE /household removes meta + state.
 //
 // Secrets (wrangler secret put ...):
 //   CLEANRECIPE_KEY, OUR_GROCERIES_EMAIL, OUR_GROCERIES_PASSWORD
@@ -26,6 +31,8 @@ const MAX_ENCODED_LENGTH = 30000;
 const MAX_BODY_BYTES = 65536;
 const MAX_HOUSEHOLD_BODY_BYTES = 262144;
 const HOUSEHOLD_KV_KEY = "household-state-v1";
+const HOUSEHOLD_ID_PATTERN = /^[A-Za-z0-9_-]{16,64}$/;
+const CREATE_LIMIT_PER_HOUR = 5;
 const OG_BASE = "https://www.ourgroceries.com";
 const DEFAULT_ORIGIN = "https://shamrayev365.github.io";
 
@@ -204,6 +211,87 @@ export function householdKeyMatches(provided, env) {
     keysMatch(provided, env.HOUSEHOLD_TOKEN);
 }
 
+export function isValidHouseholdId(value) {
+  return HOUSEHOLD_ID_PATTERN.test(String(value || ""));
+}
+
+function randomBase64Url(byteLength) {
+  const bytes = new Uint8Array(byteLength);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+export async function hashHouseholdToken(token) {
+  const digest = await crypto.subtle.digest(
+    "SHA-256", new TextEncoder().encode(String(token || "")));
+  return [...new Uint8Array(digest)]
+    .map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function householdMetaKey(id) { return `household:${id}:meta`; }
+function householdStateKey(id) { return `household:${id}:state`; }
+
+function kvReady(env) {
+  return Boolean(env.HOUSEHOLD_KV &&
+    typeof env.HOUSEHOLD_KV.get === "function" &&
+    typeof env.HOUSEHOLD_KV.put === "function");
+}
+
+// Best-effort creation rate limit: KV is eventually consistent, so
+// this blunts casual abuse rather than guaranteeing a hard cap.
+// Only a hash of the IP is stored, with a short TTL.
+async function creationRateLimited(request, env) {
+  const ip = request.headers.get("cf-connecting-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    "unknown";
+  const hour = new Date().toISOString().slice(0, 13);
+  const key = `household-create-rate:${await hashHouseholdToken(ip)}:${hour}`;
+  let count = 0;
+  try { count = Number(await env.HOUSEHOLD_KV.get(key)) || 0; }
+  catch (_error) { count = 0; }
+  if (count >= CREATE_LIMIT_PER_HOUR) return true;
+  try {
+    await env.HOUSEHOLD_KV.put(key, String(count + 1),
+      { expirationTtl: 7200 });
+  } catch (_error) { /* best effort */ }
+  return false;
+}
+
+// Resolve which household a state/rotate/delete call belongs to.
+// Returns { kvKey, householdId } or { status, error }.
+// No X-Household-Id header = the legacy household, exactly as before.
+async function resolveHousehold(request, env) {
+  const householdId = request.headers.get("x-household-id") || "";
+  if (!householdId) {
+    if (!env.CLEANRECIPE_KEY && !env.HOUSEHOLD_TOKEN) {
+      return { status: 501, error: "Household sync not configured: " +
+        "CLEANRECIPE_KEY secret missing on the Worker" };
+    }
+    if (!householdKeyMatches(request.headers.get("x-cleanrecipe-key"),
+        env)) {
+      return { status: 401, error: "Bad key" };
+    }
+    return { kvKey: HOUSEHOLD_KV_KEY, householdId: "" };
+  }
+  if (!isValidHouseholdId(householdId)) {
+    return { status: 401, error: "Bad household" };
+  }
+  let meta = null;
+  try {
+    const raw = await env.HOUSEHOLD_KV.get(householdMetaKey(householdId));
+    if (raw) meta = JSON.parse(raw);
+  } catch (_error) { meta = null; }
+  const token = request.headers.get("x-household-token") || "";
+  if (!meta || !meta.tokenHash || !token ||
+      !keysMatch(await hashHouseholdToken(token), meta.tokenHash)) {
+    return { status: 401, error: "Bad household" };
+  }
+  return { kvKey: householdStateKey(householdId), householdId, meta };
+}
+
 // --- OurGroceries unofficial API (minimal client) --------------------
 // Sign-in form -> ourgroceries-auth cookie; /your-lists/ page carries
 // g_teamId and g_staticMetalist; commands are JSON POSTs to
@@ -339,8 +427,8 @@ function corsHeaders(env, request) {
   const allowed = (env.ALLOWED_ORIGIN || DEFAULT_ORIGIN).trim();
   const origin = request.headers.get("origin") || "";
   const headers = {
-    "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
-    "access-control-allow-headers": "content-type, x-cleanrecipe-key",
+    "access-control-allow-methods": "GET, PUT, POST, DELETE, OPTIONS",
+    "access-control-allow-headers": "content-type, x-cleanrecipe-key, x-household-id, x-household-token",
     "access-control-max-age": "86400",
     vary: "Origin"
   };
@@ -387,34 +475,98 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
     }
   }
 
-  if (url.pathname === "/household/state") {
+  if (url.pathname === "/household/create" ||
+      url.pathname === "/household/rotate" ||
+      url.pathname === "/household/state" ||
+      url.pathname === "/household") {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204,
         headers: corsHeaders(env, request) });
     }
-    if (request.method !== "GET" && request.method !== "PUT") {
-      return jsonResponse(env, request, 405, { error: "GET or PUT only" });
-    }
-    if (!env.HOUSEHOLD_KV || typeof env.HOUSEHOLD_KV.get !== "function" ||
-        typeof env.HOUSEHOLD_KV.put !== "function") {
+    if (!kvReady(env)) {
       return jsonResponse(env, request, 501, {
         error: "Household sync not configured: HOUSEHOLD_KV KV " +
           "binding missing on the Worker"
       });
     }
-    if (!env.CLEANRECIPE_KEY && !env.HOUSEHOLD_TOKEN) {
-      return jsonResponse(env, request, 501, {
-        error: "Household sync not configured: CLEANRECIPE_KEY " +
-          "secret missing on the Worker"
+
+    if (url.pathname === "/household/create") {
+      if (request.method !== "POST") {
+        return jsonResponse(env, request, 405, { error: "POST only" });
+      }
+      const text = await request.text().catch(() => "");
+      if (text.length > 4096) {
+        return jsonResponse(env, request, 400, { error: "Body too large" });
+      }
+      if (await creationRateLimited(request, env)) {
+        return jsonResponse(env, request, 429, {
+          error: "Too many households created; try again later"
+        });
+      }
+      const householdId = randomBase64Url(16);
+      const token = randomBase64Url(32);
+      await env.HOUSEHOLD_KV.put(householdMetaKey(householdId),
+        JSON.stringify({
+          tokenHash: await hashHouseholdToken(token),
+          createdAt: Date.now()
+        }));
+      return jsonResponse(env, request, 201, {
+        householdId,
+        token,
+        invite: { bridge: url.origin, householdId, token }
       });
     }
-    if (!householdKeyMatches(request.headers.get("x-cleanrecipe-key"),
-        env)) {
-      return jsonResponse(env, request, 401, { error: "Bad key" });
+
+    const resolved = await resolveHousehold(request, env);
+    if (resolved.error) {
+      return jsonResponse(env, request, resolved.status,
+        { error: resolved.error });
+    }
+
+    if (url.pathname === "/household/rotate") {
+      if (request.method !== "POST") {
+        return jsonResponse(env, request, 405, { error: "POST only" });
+      }
+      if (!resolved.householdId) {
+        return jsonResponse(env, request, 400, {
+          error: "The original household key is managed in Cloudflare"
+        });
+      }
+      const token = randomBase64Url(32);
+      await env.HOUSEHOLD_KV.put(
+        householdMetaKey(resolved.householdId), JSON.stringify({
+          ...resolved.meta,
+          tokenHash: await hashHouseholdToken(token),
+          rotatedAt: Date.now()
+        }));
+      return jsonResponse(env, request, 200,
+        { householdId: resolved.householdId, token });
+    }
+
+    if (url.pathname === "/household") {
+      if (request.method !== "DELETE") {
+        return jsonResponse(env, request, 405, { error: "DELETE only" });
+      }
+      if (!resolved.householdId) {
+        return jsonResponse(env, request, 400, {
+          error: "The original household cannot be deleted this way"
+        });
+      }
+      if (typeof env.HOUSEHOLD_KV.delete === "function") {
+        await env.HOUSEHOLD_KV.delete(resolved.kvKey);
+        await env.HOUSEHOLD_KV.delete(
+          householdMetaKey(resolved.householdId));
+      }
+      return jsonResponse(env, request, 200, { ok: true });
+    }
+
+    // GET/PUT /household/state (legacy or per-household, resolved above)
+    if (request.method !== "GET" && request.method !== "PUT") {
+      return jsonResponse(env, request, 405, { error: "GET or PUT only" });
     }
     let existing = null;
     try {
-      const raw = await env.HOUSEHOLD_KV.get(HOUSEHOLD_KV_KEY);
+      const raw = await env.HOUSEHOLD_KV.get(resolved.kvKey);
       if (raw) existing = validateHouseholdState(JSON.parse(raw));
     } catch (_error) { existing = null; }
     if (request.method === "GET") {
@@ -443,7 +595,7 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
         error: "Newer shared state exists", state: existing
       });
     }
-    await env.HOUSEHOLD_KV.put(HOUSEHOLD_KV_KEY, JSON.stringify(state));
+    await env.HOUSEHOLD_KV.put(resolved.kvKey, JSON.stringify(state));
     return jsonResponse(env, request, 200,
       { ok: true, updatedAt: state.updatedAt });
   }

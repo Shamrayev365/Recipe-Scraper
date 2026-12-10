@@ -9,12 +9,20 @@ household sharing:
 - **OurGroceries (backup):** `POST /ourgroceries` with header
   `X-CleanRecipe-Key` adds items to your shared OurGroceries list
   using its unofficial web API.
-- **Household sync:** `GET`/`PUT /household/state` with header
-  `X-CleanRecipe-Key` stores one shared state document (meal plan,
-  manual items, Got items, favourites) in a Cloudflare KV namespace
-  bound as `HOUSEHOLD_KV`. The whole household uses the same key and
-  acts as a single user; last change wins. Without the KV binding
-  the endpoint returns a clear 501 and the app stays local-only.
+- **Household sync:** shared state documents (meal plan, manual
+  items, Got items, favourites) in a Cloudflare KV namespace bound
+  as `HOUSEHOLD_KV`; each household acts as a single user, last
+  change wins. The original household uses header
+  `X-CleanRecipe-Key` (`CLEANRECIPE_KEY`) and its original KV key,
+  unchanged. Other families tap **Create household** in the app:
+  `POST /household/create` mints an isolated household id + random
+  token (only the token's SHA-256 hash is stored, creation is
+  rate-limited per IP), and their devices send `X-Household-Id` +
+  `X-Household-Token`. `POST /household/rotate` replaces a token
+  (old invite links stop working); `DELETE /household` removes a
+  created household. No Cloudflare account or secret is needed for
+  created households. Without the KV binding the endpoints return
+  a clear 501 and the app stays local-only.
 
 ## One-time setup
 
@@ -101,3 +109,24 @@ the shared plan is pulled when the app loads, and **Refresh shared
 plan** on the meal-plan page pulls on demand. If two people edit at
 once, the later change wins the whole plan. Offline edits stay in
 that browser and push on the next change or refresh once back online.
+
+## Multi-family households (other families, no Cloudflare for them)
+
+One manual step for the Worker owner, then it is automatic:
+
+1. **Redeploy the updated Worker code:** Workers & Pages →
+   `cleanrecipe-bridge` → Edit code → replace the contents with the
+   current `cleanrecipe-bridge.js` from this repository → Deploy.
+   The existing `HOUSEHOLD_KV` binding and `CLEANRECIPE_KEY` secret
+   carry over; no new secret or binding is needed.
+2. The original household needs no changes at all: same key, same
+   shared plan, old invite links still work.
+3. A new family opens CleanRecipe → Meal Planning & Shopping List →
+   **Create household**, then **Share with family** to copy their
+   invite link and send it privately to their household. Opening
+   the link sets up each phone in one tap. They never see
+   Cloudflare, keys or settings.
+4. **Replace invite link** (in Share with family & shopping
+   settings) rotates a created household's token if a link leaks;
+   family already set up need the new link. **Delete household**
+   removes that household's shared plan from KV.

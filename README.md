@@ -265,19 +265,22 @@ sizes are heuristics, so treat leftovers as estimates.
 ### Household sharing
 
 Meal plan, manual items, Got items and favourites can be shared
-across the household as a single user: everyone uses the same bridge
-Worker URL and `CLEANRECIPE_KEY`, ticked on under **Shopping
-settings → Share meal plan & shopping list with my household**. The
-state lives in a Cloudflare KV namespace bound to the Worker as
-`HOUSEHOLD_KV` (`GET`/`PUT /household/state`); each browser keeps a
-local offline copy, changes push automatically (debounced), the
-shared plan is pulled on load and via **Refresh shared plan**, and
-last change wins. A **Copy household invite link** button produces a
-one-tap setup link for another phone — it carries the key in its URL
-fragment, so treat it as a password. Full one-time Cloudflare steps
-(create KV namespace, bind `HOUSEHOLD_KV`, redeploy Worker, set
-`CLEANRECIPE_KEY`) are in `worker/README.md`. Without the KV binding
-the Worker returns 501 and the app stays local-only.
+across a household as a single user. The original household uses
+the bridge Worker URL and `CLEANRECIPE_KEY` exactly as before.
+Other families need no Cloudflare account or key: **Create
+household** on the meal-plan page mints an isolated household on
+the same Worker (random id + token, only the token hash stored in
+the `HOUSEHOLD_KV` namespace), and **Share with family** copies a
+one-tap invite link for their household. State lives in Cloudflare
+KV (`GET`/`PUT /household/state`); each browser keeps a local
+offline copy, changes push automatically (debounced), the shared
+plan is pulled on load and via **Refresh shared plan**, and last
+change wins. Invite links carry credentials in their URL fragment,
+so treat them as passwords; created households can replace their
+invite link (token rotation) or delete the household from settings.
+Full one-time Cloudflare steps for the Worker owner are in
+`worker/README.md`. Without the KV binding the Worker returns 501
+and the app stays local-only.
 
 ### Send to Bring (one tap) and OurGroceries (backup)
 

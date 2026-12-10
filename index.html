@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https:; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>CleanRecipe</title>
-  <link rel="stylesheet" href="assets/app.css?v=20261210-household">
-  <script src="assets/app.js?v=20261210-household" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261210-multifamily">
+  <script src="assets/app.js?v=20261210-multifamily" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -145,9 +145,14 @@
           <div id="plan-list"></div>
           <p id="household-sync-status" class="hint" role="status">Local only — household sync is off</p>
           <div class="button-row">
+            <button id="create-household" type="button">Create household</button>
+            <button id="share-with-family" type="button" hidden>Share with family</button>
             <button id="refresh-shared-plan" type="button" class="secondary">Refresh shared plan</button>
             <button id="clear-plan" type="button" class="secondary">Clear plan</button>
           </div>
+          <p class="hint">Create a household to share this meal plan,
+             shopping list and favourites with your family. They open
+             your invite link once — no accounts or setup.</p>
           <h3>Add an item manually</h3>
           <form id="manual-item-form">
             <label class="field"><span>Item (quantity optional)</span>
@@ -179,13 +184,14 @@
           </div>
 
           <details id="shopping-settings">
-            <summary>Shopping settings (one-time setup)</summary>
-            <p>Deploy the bridge Worker once, then paste its URL and key
-               here. They are saved in this browser only. Full steps:
-               <a href="https://github.com/Shamrayev365/Recipe-Scraper/blob/main/worker/README.md"
-                  target="_blank" rel="noopener noreferrer">worker/README.md</a>
-               in the repository.</p>
+            <summary>Share with family &amp; shopping settings</summary>
+            <p>Most families need nothing here: create a household
+               above, or open an invite link. The advanced fields are
+               only for the original household and shopping-app
+               sending.</p>
             <form id="bridge-settings-form">
+              <details>
+                <summary>Advanced settings</summary>
               <label class="field"><span>Bridge Worker URL</span>
                 <input id="bridge-worker-url" type="url" inputmode="url"
                        placeholder="https://cleanrecipe-bridge.example.workers.dev">
@@ -194,22 +200,25 @@
                 <input id="bridge-key" type="password" autocomplete="off"
                        placeholder="The key you set as a Worker secret">
               </label>
+              </details>
               <label class="toggle"><input id="household-sync-toggle" type="checkbox">
                 Share meal plan &amp; shopping list with my household</label>
-              <p class="hint">Everyone in the household uses the same Worker
-                 URL and key and acts as one user. The plan, manual items,
-                 Got items and favourites sync through the Worker;
-                 last change wins. This browser keeps an offline copy.</p>
+              <p class="hint">Everyone in the household acts as one
+                 user. The plan, manual items, Got items and favourites
+                 sync automatically; last change wins. This browser
+                 keeps an offline copy.</p>
               <button type="submit" class="secondary">Save shopping settings</button>
             </form>
             <p id="household-sync-status-settings" class="hint" role="status">Local only — household sync is off</p>
             <div class="button-row">
-              <button id="copy-household-invite" type="button" class="secondary">Copy household invite link</button>
+              <button id="copy-household-invite" type="button" class="secondary">Share with family</button>
+              <button id="rotate-household" type="button" class="secondary" hidden>Replace invite link</button>
+              <button id="delete-household" type="button" class="secondary" hidden>Delete household</button>
             </div>
             <p class="hint">The invite link sets up another phone in one tap.
-               It contains the household key, so treat it as a password:
-               anyone with the link can read and change the shared plan.
-               Send it privately, never post it publicly.</p>
+               Treat it as a password: anyone with the link can read
+               and change the shared plan. Send it privately, never
+               post it publicly.</p>
           </details>
 
           <details>
