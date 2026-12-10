@@ -12,3 +12,9 @@ workers_dev = true
 # [vars]
 # OUR_GROCERIES_LIST_NAME = "Groceries"
 # ALLOWED_ORIGIN = "https://shamrayev365.github.io"
+#
+# Household sync KV (create namespace, then uncomment with its id):
+#   npx wrangler kv namespace create HOUSEHOLD_KV
+# [[kv_namespaces]]
+# binding = "HOUSEHOLD_KV"
+# id = "<namespace id from the create command>"

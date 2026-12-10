@@ -1056,7 +1056,8 @@ function cleanBridgeSettings(value) {
   const source = value && typeof value === "object" ? value : {};
   return {
     workerUrl: normaliseWorkerUrl(source.workerUrl),
-    key: String(source.key || "").trim().slice(0, 200)
+    key: String(source.key || "").trim().slice(0, 200),
+    syncEnabled: source.syncEnabled === true
   };
 }
 
@@ -1079,6 +1080,103 @@ function bringBridgeDeeplink(workerUrl, items) {
 
 function ourGroceriesPayload(items) {
   return { items: items.map(item => bringItemFor(item)) };
+}
+
+// --- Household shared sync --------------------------------------------
+// The household shares one bridge key and acts as a single user: meal
+// plan, manual items, Got (excluded) items and favourites live in one
+// state document on the Worker (Cloudflare KV).  Local storage stays
+// as the offline cache; last write wins by updatedAt (ms epoch).
+
+function cleanHouseholdState(value) {
+  const source = value && typeof value === "object" ? value : {};
+  const plan = source.mealPlan && typeof source.mealPlan === "object"
+    ? source.mealPlan : {};
+  const dishes = (Array.isArray(plan.dishes) ? plan.dishes : [])
+    .slice(0, 50)
+    .filter(dish => dish && typeof dish.title === "string" &&
+      Array.isArray(dish.ingredients))
+    .map(dish => ({
+      id: cleanImportedText(dish.id, 100),
+      title: cleanImportedText(dish.title, 300),
+      sourceName: cleanImportedText(dish.sourceName, 120),
+      url: isHttpsUrl(dish.url || "") ? dish.url : "",
+      multiplier: Math.min(20, Math.max(0.1, Number(dish.multiplier) || 1)),
+      ingredients: dish.ingredients.slice(0, 200)
+        .map(line => cleanImportedText(line, 500)).filter(Boolean)
+    }))
+    .filter(dish => dish.title && dish.ingredients.length);
+  const manualSource = Array.isArray(plan.manual)
+    ? plan.manual : source.manualItems;
+  const manual = (Array.isArray(manualSource) ? manualSource : [])
+    .slice(0, 100).map(line => cleanImportedText(line, 200)).filter(Boolean);
+  const excludedSource = Array.isArray(plan.excluded) ? plan.excluded
+    : (Array.isArray(source.excluded) ? source.excluded : source.got);
+  const excluded = (Array.isArray(excludedSource) ? excludedSource : [])
+    .slice(0, 500).map(key => cleanImportedText(key, 200)).filter(Boolean);
+  let updatedAt = Number(source.updatedAt);
+  if (!Number.isFinite(updatedAt) || updatedAt < 0) {
+    updatedAt = Date.parse(String(source.updatedAt || "")) || 0;
+  }
+  return {
+    version: 1,
+    updatedAt: Math.floor(updatedAt),
+    mealPlan: { dishes, manual, excluded },
+    manualItems: manual,
+    excluded,
+    favourites: cleanFavouriteIds(source.favourites)
+  };
+}
+
+function householdStateFromLocal(mealPlan, favourites, updatedAt) {
+  return cleanHouseholdState({
+    version: 1,
+    updatedAt: updatedAt || 0,
+    mealPlan: mealPlan || { dishes: [], manual: [], excluded: [] },
+    favourites: favourites || []
+  });
+}
+
+// Last-write-wins merge: the newer updatedAt takes the whole state.
+function mergeHouseholdState(local, remote) {
+  const cleanLocal = cleanHouseholdState(local);
+  if (!remote) return cleanLocal;
+  const cleanRemote = cleanHouseholdState(remote);
+  return cleanRemote.updatedAt > cleanLocal.updatedAt
+    ? cleanRemote : cleanLocal;
+}
+
+function householdStateUrl(workerUrl) {
+  const base = normaliseWorkerUrl(workerUrl);
+  return base ? `${base}/household/state` : "";
+}
+
+// Invite link carries bridge URL + key in the URL fragment, which is
+// never sent to a server.  It is still a password: anyone holding the
+// link can read and overwrite the shared plan.
+function householdInviteLink(baseUrl, settings) {
+  const clean = cleanBridgeSettings(settings);
+  const base = String(baseUrl || "").split("#")[0];
+  if (!base || !clean.workerUrl || !clean.key) return "";
+  const params = new URLSearchParams({
+    bridge: clean.workerUrl, key: clean.key, sync: "1"
+  });
+  return `${base}#/settings?${params}`;
+}
+
+function parseHouseholdInvite(hash) {
+  const text = String(hash || "");
+  const queryIndex = text.indexOf("?");
+  if (queryIndex < 0) return null;
+  if (!text.slice(0, queryIndex).startsWith("#/settings") &&
+      !text.slice(0, queryIndex).startsWith("#/meal-plan")) return null;
+  const params = new URLSearchParams(text.slice(queryIndex + 1));
+  const settings = cleanBridgeSettings({
+    workerUrl: params.get("bridge") || "",
+    key: params.get("key") || "",
+    syncEnabled: params.get("sync") === "1"
+  });
+  return settings.workerUrl && settings.key ? settings : null;
 }
 
 // --- Suggested Recipes -------------------------------------------------
@@ -1479,7 +1577,10 @@ if (typeof module !== "undefined" && module.exports) {
     bringListPayload, bringItemFor, BRING_DEEPLINK_URL, BRING_LIST_PAGE_URL,
     ourGroceriesText, ourGroceriesCsv, encodeBase64Url, normaliseWorkerUrl,
     cleanBridgeSettings, bringBridgePageUrl, bringBridgeDeeplink,
-    ourGroceriesPayload, cleanFavouriteIds, toggleFavouriteId, metadataRank, compareSearchResults,
+    ourGroceriesPayload, cleanHouseholdState, householdStateFromLocal,
+    mergeHouseholdState, householdStateUrl, householdInviteLink,
+    parseHouseholdInvite,
+    cleanFavouriteIds, toggleFavouriteId, metadataRank, compareSearchResults,
     isStapleIngredient, leftoverPackFor, computeLeftovers,
     formatLeftoverAmount, candidateTextMatchesName,
     matchCandidateIngredients, scoreLeftoverMatch, suggestionReason,
@@ -1501,6 +1602,12 @@ if (typeof document !== "undefined") {
     bodyCache: new Map(),
     mealPlan: null,
     favourites: loadFavourites(),
+    sync: {
+      status: "local",
+      updatedAt: loadSyncUpdatedAt(),
+      timer: null,
+      suppress: false
+    },
     suggestionEnriched: new Set(),
     suggestionToken: 0
   };
@@ -1514,11 +1621,22 @@ if (typeof document !== "undefined") {
     }
   }
 
+  function loadSyncUpdatedAt() {
+    try {
+      const value = Number(
+        localStorage.getItem("cleanrecipe.householdUpdatedAt"));
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    } catch (_error) {
+      return 0;
+    }
+  }
+
   function saveFavourites() {
     try {
       localStorage.setItem("cleanrecipe.favourites",
         JSON.stringify(state.favourites));
     } catch (_error) { /* storage full; favourites work for this session */ }
+    markHouseholdChanged();
   }
 
   function isFavourite(recipe) {
@@ -2088,6 +2206,7 @@ if (typeof document !== "undefined") {
     try {
       localStorage.setItem("cleanrecipe.mealPlan", JSON.stringify(state.mealPlan));
     } catch (_error) { /* storage full; plan still works for this session */ }
+    markHouseholdChanged();
   }
 
   async function addRecipeToPlan(recipe, multiplier, button) {
@@ -2379,6 +2498,161 @@ if (typeof document !== "undefined") {
     const settings = loadBridgeSettings();
     document.getElementById("bridge-worker-url").value = settings.workerUrl;
     document.getElementById("bridge-key").value = settings.key;
+    const toggle = document.getElementById("household-sync-toggle");
+    if (toggle) toggle.checked = settings.syncEnabled;
+  }
+
+  // --- Household shared sync (DOM side) -------------------------------
+  // Local storage is the offline cache.  When sync is on, changes push
+  // (debounced) to the Worker and the shared state is pulled on load
+  // and on demand; last write wins by updatedAt.  The key is only ever
+  // sent to the configured Worker, in the X-CleanRecipe-Key header.
+
+  function householdSyncReady(settings) {
+    return Boolean(settings && settings.syncEnabled &&
+      settings.workerUrl && settings.key);
+  }
+
+  function setSyncStatus(status, detail) {
+    state.sync.status = status;
+    const labels = {
+      shared: "Shared plan synced",
+      syncing: "Syncing shared plan…",
+      offline: "Offline — changes saved on this device only",
+      local: "Local only — household sync is off"
+    };
+    const text = (labels[status] || labels.local) +
+      (detail ? ` (${detail})` : "");
+    for (const id of ["household-sync-status",
+        "household-sync-status-settings"]) {
+      const node = document.getElementById(id);
+      if (node) node.textContent = text;
+    }
+  }
+
+  function persistSyncUpdatedAt() {
+    try {
+      localStorage.setItem("cleanrecipe.householdUpdatedAt",
+        String(state.sync.updatedAt));
+    } catch (_error) { /* ignore */ }
+  }
+
+  function markHouseholdChanged() {
+    if (state.sync.suppress) return;
+    state.sync.updatedAt = Date.now();
+    persistSyncUpdatedAt();
+    if (!householdSyncReady(loadBridgeSettings())) {
+      setSyncStatus("local");
+      return;
+    }
+    if (state.sync.timer) clearTimeout(state.sync.timer);
+    state.sync.timer = setTimeout(() => { pushHouseholdState(); }, 800);
+  }
+
+  function applyHouseholdState(remote) {
+    const clean = cleanHouseholdState(remote);
+    state.sync.suppress = true;
+    try {
+      state.mealPlan = clean.mealPlan;
+      state.favourites = clean.favourites;
+      state.sync.updatedAt = clean.updatedAt;
+      persistSyncUpdatedAt();
+      saveMealPlan();
+      saveFavourites();
+    } finally {
+      state.sync.suppress = false;
+    }
+    updateFavouritesCount();
+    renderMealPlan();
+    if (!document.getElementById("search-view").hidden) renderRecipes();
+  }
+
+  async function pushHouseholdState() {
+    const settings = loadBridgeSettings();
+    if (!householdSyncReady(settings)) {
+      setSyncStatus("local");
+      return false;
+    }
+    setSyncStatus("syncing");
+    try {
+      const response = await fetch(householdStateUrl(settings.workerUrl), {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+          "x-cleanrecipe-key": settings.key
+        },
+        body: JSON.stringify(householdStateFromLocal(
+          state.mealPlan, state.favourites, state.sync.updatedAt))
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 409 && data.state) {
+        // Someone else wrote a newer plan; adopt it.
+        applyHouseholdState(data.state);
+        setSyncStatus("shared", "updated from household");
+        return true;
+      }
+      if (!response.ok) {
+        throw new Error(data.error || `Worker returned ${response.status}`);
+      }
+      setSyncStatus("shared");
+      return true;
+    } catch (error) {
+      setSyncStatus("offline", error.message);
+      return false;
+    }
+  }
+
+  async function pullHouseholdState() {
+    const settings = loadBridgeSettings();
+    if (!householdSyncReady(settings)) {
+      setSyncStatus("local");
+      return false;
+    }
+    setSyncStatus("syncing");
+    try {
+      const response = await fetch(householdStateUrl(settings.workerUrl), {
+        headers: { "x-cleanrecipe-key": settings.key }
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || `Worker returned ${response.status}`);
+      }
+      if (!data.state) {
+        // First device to sync seeds the shared state from local.
+        if (!state.sync.updatedAt) {
+          state.sync.updatedAt = Date.now();
+          persistSyncUpdatedAt();
+        }
+        return pushHouseholdState();
+      }
+      const local = householdStateFromLocal(
+        state.mealPlan, state.favourites, state.sync.updatedAt);
+      const winner = mergeHouseholdState(local, data.state);
+      if (winner.updatedAt === cleanHouseholdState(data.state).updatedAt &&
+          winner.updatedAt > local.updatedAt) {
+        applyHouseholdState(winner);
+        setSyncStatus("shared", "updated from household");
+        return true;
+      }
+      if (local.updatedAt > winner.updatedAt) return pushHouseholdState();
+      setSyncStatus("shared");
+      return true;
+    } catch (error) {
+      setSyncStatus("offline", error.message);
+      return false;
+    }
+  }
+
+  // Invite link (#/settings?bridge=…&key=…&sync=1): save the settings,
+  // then strip the key out of the address bar/history straight away.
+  function consumeHouseholdInvite() {
+    const invite = parseHouseholdInvite(location.hash);
+    if (!invite) return false;
+    saveBridgeSettings(invite);
+    try {
+      history.replaceState(null, "", `${location.pathname}#/meal-plan`);
+    } catch (_error) { location.hash = "#/meal-plan"; }
+    return true;
   }
 
   function showView(name) {
@@ -2403,9 +2677,12 @@ if (typeof document !== "undefined") {
         return;
       }
     }
-    if (hash === "#/meal-plan") {
+    if (hash === "#/meal-plan" || hash.startsWith("#/settings")) {
       showView("meal");
       renderMealPlan();
+      if (hash.startsWith("#/settings")) {
+        document.getElementById("shopping-settings").open = true;
+      }
       return;
     }
     if (hash === "#/sources") {
@@ -2419,7 +2696,13 @@ if (typeof document !== "undefined") {
   }
 
   function initialiseControls() {
+    const invited = consumeHouseholdInvite();
     state.mealPlan = loadMealPlan();
+    if (invited) {
+      document.getElementById("meal-message").textContent =
+        "Household sharing set up from invite link. " +
+        "You now share the meal plan and shopping list.";
+    }
     document.getElementById("search-form").addEventListener("submit", event => event.preventDefault());
     for (const id of ["search-input", "source-filter", "status-filter", "sort-select"]) {
       document.getElementById(id).addEventListener("input", renderRecipes);
@@ -2641,12 +2924,16 @@ if (typeof document !== "undefined") {
     });
 
     fillBridgeSettingsForm();
+    setSyncStatus(householdSyncReady(loadBridgeSettings())
+      ? "syncing" : "local");
     document.getElementById("bridge-settings-form")
       .addEventListener("submit", event => {
         event.preventDefault();
         const settings = cleanBridgeSettings({
           workerUrl: document.getElementById("bridge-worker-url").value,
-          key: document.getElementById("bridge-key").value
+          key: document.getElementById("bridge-key").value,
+          syncEnabled:
+            document.getElementById("household-sync-toggle").checked
         });
         saveBridgeSettings(settings);
         fillBridgeSettingsForm();
@@ -2654,6 +2941,41 @@ if (typeof document !== "undefined") {
           settings.workerUrl
             ? "Shopping settings saved in this browser."
             : "Worker URL must be a valid https:// address; not saved.";
+        if (householdSyncReady(settings)) {
+          pullHouseholdState();
+        } else {
+          setSyncStatus("local");
+        }
+      });
+    document.getElementById("refresh-shared-plan")
+      .addEventListener("click", async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+          await pullHouseholdState();
+        } finally {
+          button.disabled = false;
+        }
+      });
+    document.getElementById("copy-household-invite")
+      .addEventListener("click", async () => {
+        const message = document.getElementById("meal-message");
+        const settings = cleanBridgeSettings({
+          workerUrl: document.getElementById("bridge-worker-url").value,
+          key: document.getElementById("bridge-key").value,
+          syncEnabled: true
+        });
+        const link = householdInviteLink(
+          `${location.origin}${location.pathname}`, settings);
+        if (!link) {
+          message.textContent =
+            "Enter the Worker URL and key first, then copy the invite link.";
+          return;
+        }
+        message.textContent = await copyText(link)
+          ? "Invite link copied. Treat it as a password: anyone with " +
+            "it can read and change the shared plan."
+          : "Copy failed; your browser blocked clipboard access.";
       });
     document.getElementById("send-bring-bridge")
       .addEventListener("click", () => {
@@ -2752,6 +3074,7 @@ if (typeof document !== "undefined") {
   }
 
   initialiseControls();
+  pullHouseholdState();
   loadData().catch(error => {
     document.getElementById("result-summary").textContent = error.message;
     document.getElementById("empty-state").hidden = false;

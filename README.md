@@ -262,6 +262,23 @@ Each suggestion shows its reason, a favourite star and an
 **Add to meal plan** button; adding one re-ranks the list. Pack
 sizes are heuristics, so treat leftovers as estimates.
 
+### Household sharing
+
+Meal plan, manual items, Got items and favourites can be shared
+across the household as a single user: everyone uses the same bridge
+Worker URL and `CLEANRECIPE_KEY`, ticked on under **Shopping
+settings → Share meal plan & shopping list with my household**. The
+state lives in a Cloudflare KV namespace bound to the Worker as
+`HOUSEHOLD_KV` (`GET`/`PUT /household/state`); each browser keeps a
+local offline copy, changes push automatically (debounced), the
+shared plan is pulled on load and via **Refresh shared plan**, and
+last change wins. A **Copy household invite link** button produces a
+one-tap setup link for another phone — it carries the key in its URL
+fragment, so treat it as a password. Full one-time Cloudflare steps
+(create KV namespace, bind `HOUSEHOLD_KV`, redeploy Worker, set
+`CLEANRECIPE_KEY`) are in `worker/README.md`. Without the KV binding
+the Worker returns 501 and the app stays local-only.
+
 ### Send to Bring (one tap) and OurGroceries (backup)
 
 Both go through a small Cloudflare Worker in `worker/` (see

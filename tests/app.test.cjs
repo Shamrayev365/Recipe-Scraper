@@ -9,6 +9,8 @@ const {
   encodeBase64Url, normaliseWorkerUrl, cleanBridgeSettings,
   bringBridgePageUrl, bringBridgeDeeplink, ourGroceriesPayload,
   cleanFavouriteIds, toggleFavouriteId, compareSearchResults, computeLeftovers,
+  cleanHouseholdState, householdStateFromLocal, mergeHouseholdState,
+  householdStateUrl, householdInviteLink, parseHouseholdInvite,
   candidateTextMatchesName, suggestRecipes, suggestedRecipesForPlan
 } = require("../assets/app.js");
 
@@ -417,8 +419,10 @@ test("bridge worker URL and settings cleaning", () => {
   assert.equal(normaliseWorkerUrl("not a url"), "");
   assert.deepEqual(cleanBridgeSettings(
     { workerUrl: "https://x.workers.dev/", key: "  abc  " }),
-    { workerUrl: "https://x.workers.dev", key: "abc" });
-  assert.deepEqual(cleanBridgeSettings(null), { workerUrl: "", key: "" });
+    { workerUrl: "https://x.workers.dev", key: "abc", syncEnabled: false });
+  assert.deepEqual(cleanBridgeSettings(null),
+    { workerUrl: "", key: "", syncEnabled: false });
+  assert.equal(cleanBridgeSettings({ syncEnabled: true }).syncEnabled, true);
 });
 
 test("bring bridge encoding and deeplink", () => {
@@ -582,4 +586,52 @@ test("metadata-only results demoted but visible", () => {
     assert.equal(ranked[ranked.length-1].id, "meta", sort);
     assert.equal(ranked.length, 3);
   }
+});
+
+test("household sync state cleaning and last-write-wins merge", () => {
+  const local = householdStateFromLocal(
+    { dishes: [{ id: "r1", title: "Soup", sourceName: "BBC",
+        url: "https://example.com/soup", multiplier: 1,
+        ingredients: ["1 onion"] }],
+      manual: ["milk"], excluded: ["salt"] },
+    ["r1"], 1000);
+  assert.equal(local.version, 1);
+  assert.deepEqual(local.manualItems, ["milk"]);
+  assert.deepEqual(local.excluded, ["salt"]);
+  assert.deepEqual(local.favourites, ["r1"]);
+
+  const newer = { ...local, updatedAt: 2000, favourites: ["r2"],
+    mealPlan: { dishes: [], manual: ["bread"], excluded: [] } };
+  const winner = mergeHouseholdState(local, newer);
+  assert.equal(winner.updatedAt, 2000);
+  assert.deepEqual(winner.mealPlan.manual, ["bread"]);
+  assert.deepEqual(winner.favourites, ["r2"]);
+  // Older or missing remote never overwrites local.
+  assert.equal(mergeHouseholdState(newer, local).updatedAt, 2000);
+  assert.equal(mergeHouseholdState(local, null).updatedAt, 1000);
+  // Untrusted remote fields are sanitised.
+  const cleaned = cleanHouseholdState({ updatedAt: 5,
+    mealPlan: { dishes: [{ title: "<b>X</b>", url: "javascript:alert(1)",
+      ingredients: ["1 egg"] }], manual: [], excluded: [] } });
+  assert.equal(cleaned.mealPlan.dishes[0].title, "X");
+  assert.equal(cleaned.mealPlan.dishes[0].url, "");
+});
+
+test("household invite link round trip", () => {
+  const link = householdInviteLink(
+    "https://shamrayev365.github.io/Recipe-Scraper/",
+    { workerUrl: "https://bridge.example.workers.dev", key: "s3cret key" });
+  assert.ok(link.startsWith(
+    "https://shamrayev365.github.io/Recipe-Scraper/#/settings?"));
+  const parsed = parseHouseholdInvite(link.slice(link.indexOf("#")));
+  assert.deepEqual(parsed, {
+    workerUrl: "https://bridge.example.workers.dev",
+    key: "s3cret key", syncEnabled: true
+  });
+  assert.equal(householdInviteLink("https://x.example/", {}), "");
+  assert.equal(parseHouseholdInvite("#/meal-plan"), null);
+  assert.equal(parseHouseholdInvite("#/settings?bridge=http://x&key=y"), null);
+  assert.equal(householdStateUrl("https://bridge.example.workers.dev/"),
+    "https://bridge.example.workers.dev/household/state");
+  assert.equal(householdStateUrl(""), "");
 });

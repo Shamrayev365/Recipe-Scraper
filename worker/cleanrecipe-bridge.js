@@ -1,22 +1,31 @@
 // CleanRecipe bridge Worker (single file, no build step).
 //
-// Two jobs:
+// Three jobs:
 //  1. GET /bring/<base64url JSON {title, items:[strings]}>
 //     Renders a schema.org Recipe page so Bring's import deeplink can
 //     fetch it. Stateless: the list lives only in the URL.
 //  2. POST /ourgroceries  (header X-CleanRecipe-Key)
 //     Adds items to OurGroceries via its unofficial web API, using the
 //     account credentials stored as Worker secrets.
+//  3. GET/PUT /household/state  (header X-CleanRecipe-Key)
+//     Shared household meal plan / shopping list / favourites, stored
+//     as one JSON value in the HOUSEHOLD_KV KV namespace. The whole
+//     household shares one key and acts as a single user;
+//     last write wins by updatedAt.
 //
 // Secrets (wrangler secret put ...):
 //   CLEANRECIPE_KEY, OUR_GROCERIES_EMAIL, OUR_GROCERIES_PASSWORD
-// Optional vars: OUR_GROCERIES_LIST_NAME, ALLOWED_ORIGIN
+// Optional: HOUSEHOLD_TOKEN (alternative household key; defaults to
+//   CLEANRECIPE_KEY), OUR_GROCERIES_LIST_NAME, ALLOWED_ORIGIN
+// KV binding: HOUSEHOLD_KV (household sync only)
 
 const MAX_ITEMS = 200;
 const MAX_ITEM_LENGTH = 300;
 const MAX_TITLE_LENGTH = 200;
 const MAX_ENCODED_LENGTH = 30000;
 const MAX_BODY_BYTES = 65536;
+const MAX_HOUSEHOLD_BODY_BYTES = 262144;
+const HOUSEHOLD_KV_KEY = "household-state-v1";
 const OG_BASE = "https://www.ourgroceries.com";
 const DEFAULT_ORIGIN = "https://shamrayev365.github.io";
 
@@ -118,6 +127,81 @@ export function validateOurGroceriesItems(body) {
   }).filter(Boolean);
   if (!items.length) throw new Error("no valid items");
   return items;
+}
+
+// --- Household shared state ------------------------------------------
+// One household = one shared key = one state document.  Everything is
+// whitelisted, length-capped and count-capped before it reaches KV,
+// mirroring the caps the app applies to its local meal plan.
+
+function cleanStateText(value, limit) {
+  if (value === null || value === undefined) return "";
+  return String(value).replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ").trim().slice(0, limit).trim();
+}
+
+function cleanStateList(value, maxCount, maxLength) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, maxCount)
+    .map(entry => cleanStateText(entry, maxLength)).filter(Boolean);
+}
+
+function cleanStateDish(dish) {
+  if (!dish || typeof dish !== "object") return null;
+  const title = cleanStateText(dish.title, 300);
+  const ingredients = cleanStateList(dish.ingredients, 200, 500);
+  if (!title || !ingredients.length) return null;
+  let url = "";
+  try {
+    const parsed = new URL(String(dish.url || ""));
+    if (parsed.protocol === "https:") url = parsed.toString();
+  } catch (_error) { /* url is optional */ }
+  const multiplier = Number(dish.multiplier);
+  return {
+    id: cleanStateText(dish.id, 100),
+    title,
+    sourceName: cleanStateText(dish.sourceName, 120),
+    url,
+    multiplier: Number.isFinite(multiplier)
+      ? Math.min(20, Math.max(0.1, multiplier)) : 1,
+    ingredients
+  };
+}
+
+export function validateHouseholdState(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    throw new Error("state object required");
+  }
+  const plan = body.mealPlan && typeof body.mealPlan === "object"
+    ? body.mealPlan : {};
+  const dishes = (Array.isArray(plan.dishes) ? plan.dishes : [])
+    .slice(0, 50).map(cleanStateDish).filter(Boolean);
+  // manualItems / excluded (or got) may be top-level or inside mealPlan.
+  const manual = cleanStateList(
+    Array.isArray(plan.manual) ? plan.manual : body.manualItems, 100, 200);
+  const excluded = cleanStateList(
+    Array.isArray(plan.excluded) ? plan.excluded
+      : (Array.isArray(body.excluded) ? body.excluded : body.got),
+    500, 200);
+  const favourites = [...new Set(
+    cleanStateList(body.favourites, 1000, 100))];
+  let updatedAt = Number(body.updatedAt);
+  if (!Number.isFinite(updatedAt) || updatedAt < 0) {
+    updatedAt = Date.parse(String(body.updatedAt || "")) || 0;
+  }
+  return {
+    version: 1,
+    updatedAt: Math.floor(updatedAt),
+    mealPlan: { dishes, manual, excluded },
+    manualItems: manual,
+    excluded,
+    favourites
+  };
+}
+
+export function householdKeyMatches(provided, env) {
+  return keysMatch(provided, env.CLEANRECIPE_KEY) ||
+    keysMatch(provided, env.HOUSEHOLD_TOKEN);
 }
 
 // --- OurGroceries unofficial API (minimal client) --------------------
@@ -255,7 +339,7 @@ function corsHeaders(env, request) {
   const allowed = (env.ALLOWED_ORIGIN || DEFAULT_ORIGIN).trim();
   const origin = request.headers.get("origin") || "";
   const headers = {
-    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-methods": "GET, PUT, POST, OPTIONS",
     "access-control-allow-headers": "content-type, x-cleanrecipe-key",
     "access-control-max-age": "86400",
     vary: "Origin"
@@ -301,6 +385,67 @@ export async function handleRequest(request, env, fetchImpl = fetch) {
       return new Response("Invalid shopping list link\n", { status: 400,
         headers: { "content-type": "text/plain; charset=utf-8" } });
     }
+  }
+
+  if (url.pathname === "/household/state") {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204,
+        headers: corsHeaders(env, request) });
+    }
+    if (request.method !== "GET" && request.method !== "PUT") {
+      return jsonResponse(env, request, 405, { error: "GET or PUT only" });
+    }
+    if (!env.HOUSEHOLD_KV || typeof env.HOUSEHOLD_KV.get !== "function" ||
+        typeof env.HOUSEHOLD_KV.put !== "function") {
+      return jsonResponse(env, request, 501, {
+        error: "Household sync not configured: HOUSEHOLD_KV KV " +
+          "binding missing on the Worker"
+      });
+    }
+    if (!env.CLEANRECIPE_KEY && !env.HOUSEHOLD_TOKEN) {
+      return jsonResponse(env, request, 501, {
+        error: "Household sync not configured: CLEANRECIPE_KEY " +
+          "secret missing on the Worker"
+      });
+    }
+    if (!householdKeyMatches(request.headers.get("x-cleanrecipe-key"),
+        env)) {
+      return jsonResponse(env, request, 401, { error: "Bad key" });
+    }
+    let existing = null;
+    try {
+      const raw = await env.HOUSEHOLD_KV.get(HOUSEHOLD_KV_KEY);
+      if (raw) existing = validateHouseholdState(JSON.parse(raw));
+    } catch (_error) { existing = null; }
+    if (request.method === "GET") {
+      return jsonResponse(env, request, 200, { state: existing });
+    }
+    let body;
+    try {
+      const text = await request.text();
+      if (text.length > MAX_HOUSEHOLD_BODY_BYTES) {
+        throw new Error("too large");
+      }
+      body = JSON.parse(text);
+    } catch (_error) {
+      return jsonResponse(env, request, 400, { error: "Invalid JSON body" });
+    }
+    let state;
+    try {
+      state = validateHouseholdState(body);
+    } catch (error) {
+      return jsonResponse(env, request, 400, { error: error.message });
+    }
+    // Last write wins: refuse to clobber a newer shared state and hand
+    // it back so the stale device can adopt it instead.
+    if (existing && existing.updatedAt > state.updatedAt) {
+      return jsonResponse(env, request, 409, {
+        error: "Newer shared state exists", state: existing
+      });
+    }
+    await env.HOUSEHOLD_KV.put(HOUSEHOLD_KV_KEY, JSON.stringify(state));
+    return jsonResponse(env, request, 200,
+      { ok: true, updatedAt: state.updatedAt });
   }
 
   if (url.pathname === "/ourgroceries") {

@@ -171,3 +171,110 @@ test("ourgroceries login failure is sanitised", async () => {
   assert.match(text, /sign-in failed/);
   assert.ok(!text.includes("hunter2"));
 });
+
+import { validateHouseholdState } from "../worker/cleanrecipe-bridge.js";
+
+function mockKv() {
+  const store = new Map();
+  return {
+    store,
+    async get(key) { return store.has(key) ? store.get(key) : null; },
+    async put(key, value) { store.set(key, value); }
+  };
+}
+
+const HOUSEHOLD_STATE = {
+  version: 1,
+  updatedAt: 1000,
+  mealPlan: {
+    dishes: [{ id: "r1", title: "Tofu <b>stir fry</b>",
+      sourceName: "BBC Good Food", url: "https://example.com/tofu",
+      multiplier: 2, ingredients: ["400g tofu", "2 garlic cloves"] },
+      { title: "No ingredients", ingredients: [] }],
+    manual: ["500g potatoes"],
+    excluded: ["tofu"]
+  },
+  favourites: ["r1", "r1", "r2"]
+};
+
+test("household state validation caps and mirrors fields", () => {
+  const state = validateHouseholdState(HOUSEHOLD_STATE);
+  assert.equal(state.version, 1);
+  assert.equal(state.updatedAt, 1000);
+  assert.equal(state.mealPlan.dishes.length, 1);
+  assert.equal(state.mealPlan.dishes[0].title, "Tofu stir fry");
+  assert.deepEqual(state.manualItems, ["500g potatoes"]);
+  assert.deepEqual(state.excluded, ["tofu"]);
+  assert.deepEqual(state.favourites, ["r1", "r2"]);
+  // Top-level manualItems/got aliases are accepted.
+  const alias = validateHouseholdState(
+    { updatedAt: "2026-12-10T00:00:00Z", manualItems: ["milk"],
+      got: ["salt"] });
+  assert.deepEqual(alias.mealPlan.manual, ["milk"]);
+  assert.deepEqual(alias.mealPlan.excluded, ["salt"]);
+  assert.ok(alias.updatedAt > 0);
+  assert.throws(() => validateHouseholdState(null));
+  assert.throws(() => validateHouseholdState([1, 2]));
+});
+
+test("household state requires KV binding and key", async () => {
+  const noKv = await handleRequest(new Request(
+    "https://bridge.example/household/state",
+    { headers: { "x-cleanrecipe-key": "test-key" } }), ENV);
+  assert.equal(noKv.status, 501);
+  assert.match((await noKv.json()).error, /HOUSEHOLD_KV/);
+
+  const env = { ...ENV, HOUSEHOLD_KV: mockKv() };
+  const badKey = await handleRequest(new Request(
+    "https://bridge.example/household/state",
+    { headers: { "x-cleanrecipe-key": "wrong" } }), env);
+  assert.equal(badKey.status, 401);
+
+  const noSecret = await handleRequest(new Request(
+    "https://bridge.example/household/state",
+    { headers: { "x-cleanrecipe-key": "anything" } }),
+    { HOUSEHOLD_KV: mockKv() });
+  assert.equal(noSecret.status, 501);
+  assert.match((await noSecret.json()).error, /CLEANRECIPE_KEY/);
+});
+
+test("household state put/get round trip and last-write-wins", async () => {
+  const env = { ...ENV, HOUSEHOLD_KV: mockKv() };
+  const headers = { "content-type": "application/json",
+    "x-cleanrecipe-key": "test-key",
+    origin: "https://shamrayev365.github.io" };
+
+  const empty = await handleRequest(new Request(
+    "https://bridge.example/household/state", { headers }), env);
+  assert.equal(empty.status, 200);
+  assert.deepEqual(await empty.json(), { state: null });
+  assert.equal(empty.headers.get("access-control-allow-origin"),
+    "https://shamrayev365.github.io");
+
+  const put = await handleRequest(new Request(
+    "https://bridge.example/household/state",
+    { method: "PUT", headers, body: JSON.stringify(HOUSEHOLD_STATE) }),
+    env);
+  assert.equal(put.status, 200);
+  assert.deepEqual(await put.json(), { ok: true, updatedAt: 1000 });
+
+  const got = await handleRequest(new Request(
+    "https://bridge.example/household/state", { headers }), env);
+  const { state } = await got.json();
+  assert.equal(state.mealPlan.dishes[0].title, "Tofu stir fry");
+  assert.deepEqual(state.favourites, ["r1", "r2"]);
+
+  // A stale device must not clobber the newer shared state.
+  const stale = await handleRequest(new Request(
+    "https://bridge.example/household/state",
+    { method: "PUT", headers,
+      body: JSON.stringify({ ...HOUSEHOLD_STATE, updatedAt: 500,
+        mealPlan: { dishes: [], manual: [], excluded: [] } }) }), env);
+  assert.equal(stale.status, 409);
+  assert.equal((await stale.json()).state.updatedAt, 1000);
+
+  const badBody = await handleRequest(new Request(
+    "https://bridge.example/household/state",
+    { method: "PUT", headers, body: "not json" }), env);
+  assert.equal(badBody.status, 400);
+});

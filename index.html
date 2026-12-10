@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https:; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>CleanRecipe</title>
-  <link rel="stylesheet" href="assets/app.css?v=20261209-sources2">
-  <script src="assets/app.js?v=20261209-sources2" defer></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261210-household">
+  <script src="assets/app.js?v=20261210-household" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -133,8 +133,8 @@
         <h1 id="meal-heading">Meal Planning &amp; Shopping List</h1>
         <p>Add dishes from search or a recipe page. Quantities are scaled by
            each dish’s multiplier and combined into one shopping list, so two
-           dishes needing chickpeas total up instead of listing twice. The
-           plan is saved in this browser.</p>
+           dishes needing chickpeas total up instead of listing twice. The plan is saved in this browser, and can be shared with your
+           household (see Shopping settings).</p>
       </div>
 
       <div class="sources-layout">
@@ -143,7 +143,9 @@
           <p id="plan-empty" class="hint">No dishes yet. Use “Add to meal plan”
              on a search result or recipe page.</p>
           <div id="plan-list"></div>
+          <p id="household-sync-status" class="hint" role="status">Local only — household sync is off</p>
           <div class="button-row">
+            <button id="refresh-shared-plan" type="button" class="secondary">Refresh shared plan</button>
             <button id="clear-plan" type="button" class="secondary">Clear plan</button>
           </div>
           <h3>Add an item manually</h3>
@@ -188,12 +190,26 @@
                 <input id="bridge-worker-url" type="url" inputmode="url"
                        placeholder="https://cleanrecipe-bridge.example.workers.dev">
               </label>
-              <label class="field"><span>OurGroceries key (CLEANRECIPE_KEY)</span>
+              <label class="field"><span>Household / OurGroceries key (CLEANRECIPE_KEY)</span>
                 <input id="bridge-key" type="password" autocomplete="off"
                        placeholder="The key you set as a Worker secret">
               </label>
+              <label class="toggle"><input id="household-sync-toggle" type="checkbox">
+                Share meal plan &amp; shopping list with my household</label>
+              <p class="hint">Everyone in the household uses the same Worker
+                 URL and key and acts as one user. The plan, manual items,
+                 Got items and favourites sync through the Worker;
+                 last change wins. This browser keeps an offline copy.</p>
               <button type="submit" class="secondary">Save shopping settings</button>
             </form>
+            <p id="household-sync-status-settings" class="hint" role="status">Local only — household sync is off</p>
+            <div class="button-row">
+              <button id="copy-household-invite" type="button" class="secondary">Copy household invite link</button>
+            </div>
+            <p class="hint">The invite link sets up another phone in one tap.
+               It contains the household key, so treat it as a password:
+               anyone with the link can read and change the shared plan.
+               Send it privately, never post it publicly.</p>
           </details>
 
           <details>
