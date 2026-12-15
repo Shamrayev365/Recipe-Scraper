@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T13:06:27Z",
+  "generatedAt": "2026-12-15T13:22:13Z",
   "recipes": {
     "00000702d64ef070547f": {
       "author": "",
@@ -1271,6 +1271,62 @@
       "totalMinutes": 70,
       "url": "https://www.bbcgoodfood.com/recipes/lime-pickle",
       "yield": "Makes a 500g jar"
+    },
+    "006f350b4939c4bc6019": {
+      "author": "Rosie Birkett",
+      "categories": [
+        "Dinner",
+        "Main course",
+        "Supper",
+        "Italian",
+        "Comfort Food",
+        "easy risotto recipe",
+        "Egg yolk",
+        "Risotto",
+        "Rosie Birkett",
+        "Saffron",
+        "saffron risotto",
+        "Spring",
+        "Spring recipe",
+        "spring risotto"
+      ],
+      "cookMinutes": 35,
+      "description": "A beautiful bright and easy risotto with an egg yolk added at the end to give a lovely silky richness - perfect for lunchtime entertaining",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "006f350b4939c4bc6019",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/saffron-risotto-a0e9b8d.jpg?resize=430,400",
+      "ingredients": [
+        "1.2 litres/2 pints chicken stock",
+        "2 tbsp butter",
+        "1 tbsp olive oil",
+        "1 onion very finely chopped",
+        "350g arborio risotto rice",
+        "125ml Fino sherry or dry white wine",
+        "½ tsp saffron",
+        "50g parmesan or vegetarian alternative, grated",
+        "1 egg yolk",
+        "rocket salad, to serve (optional)"
+      ],
+      "lastCheckedAt": "2026-12-15T13:07:40Z",
+      "method": [
+        "Heat the stock in a pan over a very low heat – have a ladle at the ready. Melt the butter and olive oil in a high-sided, non-stick frying pan. Add the onion and a large pinch of salt, then cook, stirring, for 5 mins until softened and fragrant but not colouring. Tip in the rice and coat in the oil and butter, cooking for a few mins until beginning to toast. Pour in the wine and cook, stirring, until it’s absorbed. Add the saffron and begin to add the stock, a ladle at a time, stirring continually. Add more stock as it’s absorbed. After 25-30 mins, all the stock should be absorbed and the rice should be creamy and al dente.",
+        "Add the Parmesan and stir until melted. Turn off the heat and stir in the egg yolk. Season and serve with a peppery rocket salad, if you like."
+      ],
+      "prepMinutes": 5,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Saffron risotto",
+      "totalMinutes": 40,
+      "url": "https://www.bbcgoodfood.com/recipes/saffron-risotto",
+      "yield": "4"
     },
     "0070425da2551e1074ca": {
       "author": "Tom Kerridge",
@@ -3375,6 +3431,64 @@
       "url": "https://www.bbcgoodfood.com/recipes/gulab-jamun",
       "yield": "Makes 16 (serves 6-8)"
     },
+    "012249e11a91e5a0f03b": {
+      "author": "Tom Kerridge",
+      "categories": [
+        "Dessert",
+        "British",
+        "2 of 5-a-day",
+        "Budget",
+        "easy crumble",
+        "easy winter dessert",
+        "Fibre",
+        "Ginger",
+        "Rhubarb",
+        "rhubarb crumble recipe",
+        "Tom Kerridge",
+        "Winter"
+      ],
+      "cookMinutes": 45,
+      "description": "This super easy, lightly spiced crumble can be prepared ahead of time - a comfort food favourite that makes a great budget-friendly dinner party dessert",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "012249e11a91e5a0f03b",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/rhubarb-ginger-crumble-73031a0.jpg?resize=440,400",
+      "ingredients": [
+        "75g butter",
+        "100g golden caster sugar",
+        "2 vanilla pods seeds scraped out",
+        "3 Bramley apples peeled and chopped",
+        "600g rhubarb cut into even chunks",
+        "100g stem ginger finely chopped",
+        "clotted cream sprinkled with ground ginger, to serve",
+        "200g plain flour",
+        "100g cold butter diced",
+        "85g jumbo rolled oats",
+        "85g light brown soft sugar",
+        "100g shelled pistachios chopped"
+      ],
+      "lastCheckedAt": "2026-12-15T13:07:40Z",
+      "method": [
+        "Heat oven to 180C/160C fan/gas 4. First, make the topping. In a bowl, rub the flour and butter together with your fingertips until it resembles fine breadcrumbs. Add in the oats and sugar, and stir with a wooden spoon to form a coarse crumble.",
+        "Spread out the crumble in an even layer on a baking tray and bake in the centre of the oven for 15 mins until golden, with larger clusters of crumble formed. Once the mixture has cooled slightly, stir through the nuts.",
+        "Next, make the crumble filling. Melt the butter in a heavy-based saucepan, then add the sugar and vanilla, and give everything a good stir. Tip in the apple and cook for 5 mins, stirring constantly, until the apples have turned into a thick purée. Once the apples have broken down, add the rhubarb and ginger. Stir well, then simmer for 5 mins until the rhubarb has just begun to soften. Pour the filling into a bowl and leave to cool.",
+        "Once ready to eat, divide the crumble filling into six individual pie dishes, or one larger dish if you prefer, then top with the crumble topping. Can be assembled a day ahead and kept in the fridge, or frozen. To reheat from frozen, cook for an extra 15 mins until piping hot throughout. Bake in the centre of the oven for 15 mins, until bubbling throughout. Serve with the clotted cream."
+      ],
+      "prepMinutes": 30,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Rhubarb & ginger crumble",
+      "totalMinutes": 75,
+      "url": "https://www.bbcgoodfood.com/recipes/rhubarb-ginger-crumble",
+      "yield": "6"
+    },
     "0128292c4456f759513b": {
       "author": "Diana Henry",
       "categories": [
@@ -4168,6 +4282,62 @@
       "url": "https://thecozycook.com/roasted-broccoli",
       "yield": "4 4 people"
     },
+    "015423cf5a3d9a476c74": {
+      "categories": [],
+      "cookMinutes": 60,
+      "description": "Tempeh bolognese is a vegan rendition of this classic sauce. Deeply savoury and full of umami, perfect for batch prep and full of protein.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "dom-recipe-card",
+      "extractionStatus": "extracted",
+      "id": "015423cf5a3d9a476c74",
+      "image": "https://cdn77-s3.lazycatkitchen.com/wp-content/uploads/2026/01/tempeh-bolognese.jpg",
+      "ingredients": [
+        "15 g / 0.5 oz dried porcini mushrooms OR use a mushroom stock cube",
+        "2-4 tbsp / 30-60 ml olive oil*",
+        "1 onion, finely diced",
+        "3 large garlic cloves, finely diced",
+        "350 g / 12 oz mushrooms, I used chestnut/cremini",
+        "220 g / 8 oz tempeh, I used smoked tempeh",
+        "400 g / 14 oz tomato passata",
+        "180 ml / ¾ cup red wine* (optional)",
+        "1 tsp (more if using plain tempeh) smoked paprika",
+        "15 ml / 1 tbsp soy sauce (or tamari if GF)",
+        "2 tsp Italian dried herbs",
+        "salt & pepper, to taste",
+        "10 ml / 2 tsp quality balsamic",
+        "5 ml / 1 tsp brown sugar or date syrup (optional)",
+        "1/8 tsp ground nutmeg (optional)",
+        "Remaining Ingredients: 500 g / 17.6 oz favourite pasta, cooked al dente",
+        "Remaining Ingredients: chopped parsley, (optional)",
+        "Remaining Ingredients: vegan parmesan (optional), I use homemade nut-free parm"
+      ],
+      "lastCheckedAt": "2026-12-15T13:13:24Z",
+      "method": [
+        "Steep dried porcini mushrooms in 2 cups (500 ml) of boiling water. Set to infuse for at least 30 mins, the longer the better (overnight ideally). If not using porcini, dissolve a mushroom stock cube in boiling water instead.",
+        "Heat up 2 tbsp of oil in a large frying pan, add diced onion and sauté on a low heat until translucent. Add garlic and sauté until fragrant and softened. Stir every now and then while working on step 3 and 4.",
+        "Chop mushrooms roughly then use your food processor’s ‘pulse’ function to mince them finely, but be sure not to overprocess. Keep food processor for tempeh.",
+        "Transfer mushrooms to a bowl. Slice your tempeh and add to the food processor. Pulse until well crumbled.",
+        "Add chopped mushrooms to the pan with onion and garlic mixture. Season with ¼ tsp salt and sauté until the mushrooms turn dark brown and all of the water they release has evaporated.",
+        "OPTIONAL STEP: fry tempeh in a bit of oil for a more indulgent texture. To do that, pre-heat 1-2 tbsp of oil in a wok or a non-stick pan and fry crumbled tempeh until browned.",
+        "If you used dried mushrooms, fish them out of the stock, rinse well under a tap (to remove any grit) and chop very finely. Add to the pan with onion-garlic-mushroom mixture.",
+        "Add tomato passata, tempeh, wine (if using) and mushroom stock into the pan with onion and garlic. Season with smoked paprika, dried herbs, pepper and 1 tbsp of soy sauce.",
+        "Stir everything together and simmer until the passata is cooked and the sauce is super thick (about 30-40 minutes). Stir regularly especially towards the end.",
+        "Season with a bit of sugar and salt if you feel it’s needed. If not using wine, your sauce may benefit from some acidity – a teaspoon or two of quality balsamic vinegar is perfect. I also like to add 1/8 tsp of ground nutmeg at this point.",
+        "Overnight in the fridge if possible for the flavours to develop or stir it through cooked pasta and serve – use some pasta cooking water to loosen the sauce if needed or use a drizzle of extra virgin olive oil if you want a more luxurious texture."
+      ],
+      "prepMinutes": 20,
+      "publishedAt": "",
+      "sourceId": "lazy-cat-kitchen",
+      "sourceName": "Lazy Cat Kitchen",
+      "title": "Tempeh bolognese - Lazy Cat Kitchen",
+      "url": "https://www.lazycatkitchen.com/tempeh-bolognese",
+      "yield": "6-8"
+    },
     "015511d19ae08a3963c2": {
       "author": "Minimalist Baker",
       "categories": [
@@ -4844,6 +5014,58 @@
       "totalMinutes": 94,
       "url": "https://www.bbcgoodfood.com/recipes/beetroot-gnocchi-with-crispy-garlic-sage",
       "yield": "2"
+    },
+    "0192dd9c6ce6f3bd66af": {
+      "author": "Minimalist Baker",
+      "categories": [
+        "Salad",
+        "Side",
+        "Gluten-Free",
+        "Vegan",
+        "cantaloupe salad"
+      ],
+      "cookMinutes": null,
+      "description": "A summery, 10-ingredient melon salad with cantaloupe and mint tossed in lime juice, paired with cucumber, tomatoes, and onion tossed in a light vinaigrette. Refreshing, vibrant, and so delicious.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0192dd9c6ce6f3bd66af",
+      "image": "https://minimalistbaker.com/wp-content/uploads/2016/05/Summer-Tomato-Cantaloupe-Salad-SQUARE.jpg",
+      "ingredients": [
+        "1/2 cup thinly sliced cucumber",
+        "1/2 cup cherry tomatoes ((thinly sliced))",
+        "1/4 medium red onion ((thinly sliced))",
+        "1 Tbsp olive or avocado oil",
+        "2 tsp apple cider vinegar",
+        "1 healthy pinch each sea salt + black pepper",
+        "3 Tbsp lime juice",
+        "1 Tbsp maple syrup",
+        "1 pinch sea salt",
+        "1 Tbsp olive or avocado oil",
+        "3 heaping cups cantaloupe ((cubed or scooped with a melon baller // ~1 cantaloupe as original recipe is written))",
+        "2 Tbsp fresh mint"
+      ],
+      "lastCheckedAt": "2026-12-15T13:16:58Z",
+      "method": [
+        "Add cucumber, tomato, and onion to a small mixing bowl and top with olive oil, apple cider vinegar, salt, and pepper. Toss to combine. Then taste and adjust flavor as needed, adding more vinegar for acidity or salt and pepper for flavor balance. Set in the refrigerator to chill.",
+        "Next, prepare dressing by adding lime juice, maple syrup, and sea salt to a small mixing bowl and whisking to combine. Then slowly stream in olive oil while whisking to combine. Taste and adjust flavor as needed, adding more lime juice for brightness/acidity, maple syrup for sweetness, or salt for flavor balance. Set aside.",
+        "Add cantaloupe to a large serving bowl and top with dressing. Gently toss to combine. Then add the cucumber-tomato-onion salad on top, leaving any excess liquid/dressing behind.",
+        "Gently toss to combine and garnish with fresh mint. Serve.",
+        "Best when fresh, though leftovers keep in the refrigerator up to 3 days. Leave mint on the side to keep as fresh as possible."
+      ],
+      "prepMinutes": 20,
+      "publishedAt": "",
+      "sourceId": "minimalist-baker",
+      "sourceName": "Minimalist Baker",
+      "title": "Summer Tomato & Cantaloupe Salad",
+      "totalMinutes": 20,
+      "url": "https://minimalistbaker.com/summer-tomato-cantaloupe-salad",
+      "yield": "5 5 (side salads)"
     },
     "019e53c0d449a925d3f3": {
       "categories": [],
@@ -6007,6 +6229,67 @@
       "url": "https://www.bbcgoodfood.com/recipes/cucumber-prawn-cocktail-cups",
       "yield": "4"
     },
+    "020eef57b5f5dd296605": {
+      "author": "Jane Hornby",
+      "categories": [
+        "Dinner",
+        "Lunch",
+        "Main course",
+        "Supper",
+        "Chinese",
+        "1 of 5-a-day",
+        "Autumn",
+        "Fibre",
+        "Folate",
+        "Jane Hornby",
+        "Quick",
+        "Stir fry",
+        "Vit C",
+        "Vitamin c"
+      ],
+      "cookMinutes": 15,
+      "description": "Evenly-sized sprouts are ideal in a stir-fry with punchy flavours such as soy sauce, chilli and ginger. Swap the pork for chicken, tofu or prawns if you prefer",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "020eef57b5f5dd296605",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/sprouts-with-pork-peanuts-9276187.jpg?resize=440,400",
+      "ingredients": [
+        "1 pork tenderloin (400-450g/14oz-1lb)",
+        "1 tbsp cornflour",
+        "5 tbsp light soy sauce",
+        "2 tbsp Chinese black rice vinegar or balsamic vinegar",
+        "2 tbsp golden caster sugar",
+        "1 tbsp Chinese rice wine or dry Sherry",
+        "vegetable oil for stir-frying",
+        "4 tbsp unsalted peanuts",
+        "400g brussels sprouts trimmed then halved, or quartered if large",
+        "thumb-sized piece of ginger shredded",
+        "3 garlic cloves thinly sliced",
+        "½ tsp chilli flakes or a few whole small dried chillies",
+        "1 tsp sesame oil to serve",
+        "sticky rice to serve"
+      ],
+      "lastCheckedAt": "2026-12-15T13:07:40Z",
+      "method": [
+        "Trim any silvery sinew from the pork, then slice the meat into thin medallions. Mix the cornflour with 2 tbsp of the soy, add the pork and toss to coat. Set aside for 5 mins. Stir together the rest of the soy, the vinegar, sugar, rice wine and 2 tbsp water. Let the sugar dissolve.",
+        "Heat 1 tsp oil in a wok or frying pan. Fry the peanuts for 1-2 mins, stirring often, until toasted and golden, then set aside in a dish. Add 1 tbsp oil to the pan, and stir-fry the pork for 3-4 mins until golden but not completely cooked through. Set aside.",
+        "Wipe out the pan if needed, then add another 1 tbsp oil and stir-fry the brussels sprouts over a high heat for 5 mins, adding 1 tbsp water at the end to provide a shot of steam. They should be bright green and just tender, but not soft. If the pan seems dry, add another 1 tsp oil, then tip in the ginger, garlic and chilli. Sizzle for 1 min, then add the sauce, pork and any resting juices. Simmer for a few mins until the sauce thickens and the pork is cooked through. Scatter with the nuts, drizzle over the sesame oil and serve with rice."
+      ],
+      "prepMinutes": 15,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Sprouts with pork & peanuts",
+      "totalMinutes": 30,
+      "url": "https://www.bbcgoodfood.com/recipes/sprouts-pork-peanuts",
+      "yield": "4"
+    },
     "021818ce7c571f769021": {
       "author": "Annabel Karmel",
       "categories": [
@@ -7127,6 +7410,54 @@
       "totalMinutes": 5,
       "url": "https://minimalistbaker.com/the-best-homemade-taco-seasoning",
       "yield": "9 9 (~1 Tbsp servings)"
+    },
+    "025994ce2de6769942b2": {
+      "author": "Cassie Best",
+      "categories": [
+        "Snack",
+        "British",
+        "Autumn",
+        "Cassie Best",
+        "energy balls",
+        "energy bites",
+        "Healthy snack",
+        "Lunch",
+        "Lunch box",
+        "Lunchbox"
+      ],
+      "cookMinutes": null,
+      "description": "It only takes 15 minutes to blitz dates, nuts, seeds and oats to make this high-energy snack - perfect popped into a lunch box",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "025994ce2de6769942b2",
+      "image": "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/choc-orange-energy-boosters-6f1eace.png?resize=440,400",
+      "ingredients": [
+        "100g pitted medjool dates",
+        "100g pecan nuts",
+        "50g pumpkin seeds",
+        "50g rolled oats",
+        "4 tbsp cacao powder or unsweetened cocoa",
+        "2 heaped tbsp almond butter",
+        "zest and juice 1 orange"
+      ],
+      "lastCheckedAt": "2026-12-15T13:07:40Z",
+      "method": [
+        "Place all the ingredients and 3 tbsp orange juice in a food processor. Blitz until chopped and starting to clump together. If it’s a bit dry, add a drop more orange juice. Roll the mixture into walnut-sized balls with lightly oiled hands. Pop 2 or 3 into a lunchbox for a snack. Keeps in a sealed container for 2 weeks in the fridge."
+      ],
+      "prepMinutes": 15,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Choc-orange energy balls",
+      "totalMinutes": 15,
+      "url": "https://www.bbcgoodfood.com/recipes/choc-orange-energy-boosters",
+      "yield": "Makes about 18"
     },
     "025ca47b9d57a61ee313": {
       "author": "",
@@ -10070,6 +10401,91 @@
       "url": "https://www.bbcgoodfood.com/recipes/courgettes-stuffed-goats-cheese-lamb-ragout",
       "yield": "3"
     },
+    "02f6d4719ee8e0b31c40": {
+      "author": "Miriam Nice",
+      "categories": [
+        "Treat",
+        "British",
+        "alcoholic truffle recipe",
+        "boozy chocolate truffles",
+        "chocolate truffle recipe",
+        "Chocolate truffles",
+        "Christmas",
+        "Christmas gift",
+        "Christmas present",
+        "edible Christmas gifts",
+        "edible christmas presents",
+        "Edible gift",
+        "edible present",
+        "Gift",
+        "How to make truffles",
+        "Make ahead",
+        "Miriam Nice",
+        "Present",
+        "Winter"
+      ],
+      "cookMinutes": 10,
+      "description": "These homemade chocolates are filled with boozy flavours such as Pisco sour, espresso martini and Cosmopolitan – an irresistible homemade gift",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "02f6d4719ee8e0b31c40",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/cocktail-truffle-selection-1b3fc83.jpg?resize=440,400",
+      "ingredients": [
+        "100g white chocolate chopped",
+        "green gel food colouring (optional)",
+        "1 mini meringue crushed",
+        "100g dark chocolate chopped",
+        "100g espresso-flavoured dark chocolate (I used Green & Blacks espresso), chopped",
+        "25g butter softened",
+        "50g icing sugar",
+        "2 tsp Pisco",
+        "a dash of bitters",
+        "1 tsp lime zest",
+        "50g dark chocolate",
+        "25g butter",
+        "2 tbsp double cream",
+        "1 tsp vodka",
+        "1 tsp coffee liqueur",
+        "1 tbsp dried cranberries",
+        "1 tbsp orange liqueur",
+        "25g butter",
+        "25g icing sugar",
+        "1 tsp lime zest",
+        "1 tsp cranberry jelly",
+        "gold food colouring brush pen (we used a Rainbow Dust bright gold food pen from hobbycraft.co.uk)",
+        "10 chocolate-coated coffee beans",
+        "3 x 10-hole silicone chocolate mould trays (you can use different shapes) or a 30-hole silicone chocolate mould tray",
+        "3 piping bags",
+        "presentation box",
+        "tissue paper"
+      ],
+      "lastCheckedAt": "2026-12-15T13:07:40Z",
+      "method": [
+        "Start by placing half the white chocolate in a heatproof bowl over a pan of simmering water. Once melted, take the bowl off the heat and add the rest of the white chocolate and the food colouring, if using (just use a tiny amount as the gel colours are quite strong). Stir occasionally to allow the chocolate to melt in the residual heat. Sprinkle a pinch of meringue into 10 of the holes of your chocolate mould. Once the chocolate has melted, use half to coat the insides of the holes where you have sprinkled meringue. Use the end of a teaspoon to spread the chocolate up the sides of the moulds so that the the inside is coated. Leave to set for 45 mins-1 hr.",
+        "Meanwhile, melt the other chocolates in separate bowls using the same method, then use each to coat a further 10 holes of the mould. Keep back half of each chocolate mixture, as you will need this to seal the truffles.",
+        "While the chocolate sets, make the fillings. For the Pisco sour filling, beat the softened butter together with the icing sugar until pale and smooth. Add the Pisco, bitters and lime zest and stir well. Transfer to a piping bag and store in a cool place until needed.",
+        "To make the espresso martini filling, melt the dark chocolate and butter in a bowl set over a pan of simmering water (or in the microwave). Remove from the heat and mix in the double cream, vodka and coffee liqueur. Leave to cool for 5 mins. Transfer to a piping bag and store in a cool place until needed.",
+        "For the Cosmopolitan filling, Put the dried cranberries in a bowl with the orange liqueur and leave to soak for 15 mins. Beat the butter with the icing sugar, then stir in the cranberries and liqueur, bit by bit. Mix in the lime zest and cranberry jelly. Transfer to a piping bag and store in a cool place until needed.",
+        "Once all the chocolate has set in the moulds, pipe the Pisco sour filling into the green/white chocolate shells, the espresso martini filling into the espresso chocolate shells (saving a bit for sticking the beans on later) and the Cosmopolitan filling into the dark chocolate shells. Leave 2mm of space at the top of each one.",
+        "Bring the pan(s) of water back to simmering, then set the reserved bowls of chocolate over to melt them again if they have set. Use this remaining chocolate to fill up the moulds and seal in the filling. Try to fill the moulds level or just under – if they go over, they won’t sit flat when the chocolates are turned out.",
+        "Leave your truffles somewhere cool to set completely for at least 2 hrs (ideally overnight). If you put them in the fridge they will set more quickly, but they will lose their shine.",
+        "Once set completely, pop the chocolates out of the moulds carefully. Add a brush stroke of gold to the Cosmopolitan truffles using your brush pen. Stick a chocolate- coated coffee bean on each of the espresso martini truffles using a bit of the filling. Arrange in a box lined with baking parchment and tissue paper. Will keep in a cool place for up to 1 week."
+      ],
+      "prepMinutes": 60,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Cocktail truffle selection",
+      "totalMinutes": 70,
+      "url": "https://www.bbcgoodfood.com/recipes/cocktail-truffle-selection",
+      "yield": "Makes 30 (10 of each flavour)"
+    },
     "0303b74fa4adb4c41bb1": {
       "author": "Chelsie Collins",
       "categories": [
@@ -10979,6 +11395,74 @@
       "url": "https://www.bbcgoodfood.com/recipes/feta-date-spinach-pastries",
       "yield": "Makes 14-16"
     },
+    "03557fc6a77d69c084cc": {
+      "author": "Minimalist Baker",
+      "categories": [
+        "Entrée",
+        "Salad",
+        "Side",
+        "Dairy-Free (optional)",
+        "Gluten-Free (optional)",
+        "Vegan (optional)",
+        "chickpea kale salad",
+        "kale and chickpea salad",
+        "kale and quinoa salad",
+        "kale chickpea salad",
+        "kale salad",
+        "lemon kale salad",
+        "quinoa and kale salad",
+        "quinoa kale salad",
+        "summer kale salad"
+      ],
+      "cookMinutes": 20,
+      "description": "Not your average kale salad! This deli-worthy quinoa kale salad is made in just 30 minutes with 10 ingredients. It’s sweet and tangy, lemony, crunchy, and packed with wholesome ingredients!",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "03557fc6a77d69c084cc",
+      "image": "https://minimalistbaker.com/wp-content/uploads/2025/03/Crispy-Chickpea-Quinoa-Kale-Salad-8-SQUARE.jpg",
+      "ingredients": [
+        "1/4 cup chopped sun-dried tomatoes ((or kalamata olives))",
+        "1 ½ cups cooked quinoa",
+        "4 cups loosely packed chopped kale ((1 small bundle yields ~4 cups or 100 g))",
+        "1/4 cup sunflower seeds ((we like roasted unsalted))",
+        "1/4 cup goat cheese crumbles",
+        "1 (15 oz.) can chickpeas, drained and rinsed",
+        "1 ½ Tbsp olive oil (or avocado oil)",
+        "1/4 tsp each sea salt and black pepper",
+        "2 cups day old sturdy bread, torn into ~1-inch pieces",
+        "1 tsp avocado oil ((or olive oil))",
+        "1 healthy pinch each sea salt and black pepper",
+        "2-3 Tbsp lemon juice ((freshly squeezed))",
+        "2 Tbsp olive oil",
+        "1-1 ½ Tbsp maple syrup",
+        "1/2 tsp Dijon mustard",
+        "1 pinch each sea salt and black pepper"
+      ],
+      "lastCheckedAt": "2026-12-15T13:16:58Z",
+      "method": [
+        "Preheat the oven to 425 degrees F (218 C) and line a large baking sheet with parchment paper. If using sun-dried tomatoes that are hard/dry, soak in hot water for 5-10 minutes, then drain.",
+        "Meanwhile, if you don’t already have cooked quinoa, prepare at this time (stovetop directions follow, or you can make it in the Instant Pot). In a small saucepan, combine 1/2 cup dry quinoa and 1 cup water (1/2 cup dry quinoa yields ~1 ½ cups cooked // adjust amount if altering default number of servings). Bring to a boil over medium-high heat. Once boiling, reduce heat to a simmer, cover, and continue cooking for ~15-18 minutes or until the water is absorbed and the quinoa is fluffy (the little curly “tails” of the quinoa should be visible). Remove from the heat and set aside (covered) while you make the salad. The quinoa will get even fluffier as it sits!",
+        "Add drained, rinsed, and thoroughly dried chickpeas to the baking sheet (scoot to one side if you plan to make the croutons). Then toss with oil, salt, and pepper.",
+        "Bake for 15-20 minutes or until slightly crispy and golden brown. If making the croutons, add the bread to the other half of the baking sheet around the 8-minute mark and toss with oil, salt, and pepper. Croutons should bake for a total of 7-10 minutes, or until slightly browned and crusty. Remove the pan from the oven and set aside (both croutons and chickpeas will get crispier as they cool).",
+        "To a large mixing bowl, combine the lemon juice, olive oil, maple syrup, Dijon, salt, and pepper. Whisk to combine. Taste and adjust flavors as needed, adding more lemon for tartness, maple syrup for sweetness, and salt and/or pepper for flavor. Next add the chopped kale and massage it in the dressing for a few minutes to soften the kale and remove some bitterness.",
+        "Add the cooked quinoa, sun dried tomatoes or kalamata olives, sunflower seeds, and goat cheese (optional). Toss to combine. Once the chickpeas and croutons (optional) have cooled slightly, add them to the salad and stir to distribute. Enjoy!",
+        "Store leftovers refrigerated in an airtight container for up to 2 days. If not consuming the salad immediately, we suggest storing the chickpeas and croutons separately at room temperature until just before serving to help maintain their crispiness."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "minimalist-baker",
+      "sourceName": "Minimalist Baker",
+      "title": "Lemony Quinoa Kale Salad with Crispy Chickpeas",
+      "totalMinutes": 30,
+      "url": "https://minimalistbaker.com/lemony-quinoa-kale-salad-with-chickpeas",
+      "yield": "3 3 (entrée servings // or double as a side)"
+    },
     "0358c3c194d3b2ff060c": {
       "author": "Lucy Cottle",
       "categories": [
@@ -11850,6 +12334,29 @@
       "totalMinutes": 25,
       "url": "https://www.bbcgoodfood.com/recipes/sweet-spicy-broccoli-noodles",
       "yield": "2"
+    },
+    "039a7b9b27116667b1ca": {
+      "categories": [],
+      "description": "",
+      "dietary": {
+        "eggFree": null,
+        "glutenFree": null,
+        "vegan": null,
+        "vegetarian": null
+      },
+      "extractionMethod": "pending",
+      "extractionStatus": "metadata",
+      "id": "039a7b9b27116667b1ca",
+      "image": "",
+      "ingredients": [],
+      "lastCheckedAt": "2026-12-15T13:11:54Z",
+      "lastError": "HTTP 429",
+      "method": [],
+      "publishedAt": "",
+      "sourceId": "easy-cheesy-vegetarian",
+      "sourceName": "Easy Cheesy Vegetarian",
+      "title": "Avocado Chickpea Salad",
+      "url": "https://www.easycheesyvegetarian.com/avocado-chickpea-salad"
     },
     "039ddf900fad4974e6ee": {
       "author": "Tom Kerridge",
@@ -12827,410 +13334,6 @@
       "totalMinutes": 45,
       "url": "https://www.connoisseurusveg.com/chickpea-meatballs",
       "yield": "4"
-    },
-    "03dae2346e066ccd435e": {
-      "author": "Minimalist Baker",
-      "categories": [
-        "Beverage",
-        "Gluten-Free",
-        "Vegan",
-        "juice without a juicer"
-      ],
-      "cookMinutes": null,
-      "description": "A simple recipe for making juice without a juicer. Plenty of health benefits and a delicious flavor come from carrots, apple, beets, and ginger.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "03dae2346e066ccd435e",
-      "image": "https://minimalistbaker.com/wp-content/uploads/2013/04/How-to-Juice-without-a-Juicer-SQUARE.jpg",
-      "ingredients": [
-        "1 medium beet ((rinsed, lightly peeled and quartered))",
-        "1 medium apple ((peeled, cored and quartered))",
-        "1 Tbsp size piece of fresh ginger ((skin removed))",
-        "3 whole carrots ((rinsed and peeled))",
-        "Unfiltered apple juice ((optional))"
-      ],
-      "lastCheckedAt": "2026-12-15T13:00:00Z",
-      "method": [
-        "Place all ingredients in a blender and blend until smooth, adding a splash of apple juice if needed to get it moving. I probably added about 1/4 cup (amount as original recipe is written).",
-        "Then, place a fine mesh strainer over a large bowl and pour the juice over. Use a rubber spatula to press the pulp down and squeeze all of the juice out. Let stand for 5 minutes so you get most of the juice.",
-        "Discard pulp and pour your juice into a serving glass. Drink immediately or chill for a bit. Will keep in the fridge for a day or so, but will taste best when fresh."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "minimalist-baker",
-      "sourceName": "Minimalist Baker",
-      "title": "Apple Carrot Beet Ginger Juice",
-      "totalMinutes": 10,
-      "url": "https://minimalistbaker.com/juice-without-a-juicer-apple-carrot-beet-ginger-juice",
-      "yield": "1"
-    },
-    "03e003362d2721d0752b": {
-      "author": "Adam Bush",
-      "categories": [
-        "apple jam",
-        "Apples",
-        "Bramley apples",
-        "Jam"
-      ],
-      "cookMinutes": 40,
-      "description": "Make up jars of homemade apple jam and gift to friends and family. It's delicious spread simply on toast, or as a filling in your favourite cakes and bakes",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "03e003362d2721d0752b",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2021/07/Apple-Jam-01e8e4b.jpg?resize=768,713",
-      "ingredients": [
-        "1kg Bramley apples peeled, cored and chopped",
-        "250g caster sugar",
-        "½ lemon juiced",
-        "1 cinnamon stick"
-      ],
-      "lastCheckedAt": "2026-12-09T09:51:27Z",
-      "method": [
-        "Put a small plate in the freezer. Tip the chopped apple and caster sugar into a large saucepan along with 350ml of water and bring to a simmer, stirring to dissolve the sugar.",
-        "Cook gently, stirring regularly, for 30 mins until the apples have collapsed.",
-        "Stir in the lemon juice, add the cinnamon stick and simmer gently for another 2-3 mins until the mixture is thick and glossy.",
-        "Remove the small plate from the freezer and drop a little of the mix onto it. Leave for a few seconds – it should be fairly firm. If it’s still a little runny, put the pan back of the heat and simmer for another 10-15 mins. Put the plate back in the freezer and test again, it should now be ready.",
-        "Divide between clean, sterilised jars and seal. Will keep for three months in a cool, dry place. Once opened, chill and use within one month."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Apple jam",
-      "totalMinutes": 55,
-      "url": "https://www.bbcgoodfood.com/recipes/apple-jam",
-      "yield": "Makes 2 x 500g jars"
-    },
-    "03e670e8a9ee5acafc49": {
-      "author": "",
-      "categories": [
-        "Entree",
-        "American",
-        "barbecue",
-        "grilling",
-        "tempeh"
-      ],
-      "cookMinutes": 30,
-      "description": "Smoky, savory, and slathered in barbecue sauce, these barbecue ribs are made from tempeh! Cook them in the oven or on the grill for a meatless summer feast!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "03e670e8a9ee5acafc49",
-      "image": "https://www.connoisseurusveg.com/wp-content/uploads/2022/05/tempeh-ribs-22-sq.jpg",
-      "ingredients": [
-        "1/4 cup water, (plus more as needed)",
-        "3 tablespoons soy sauce",
-        "1 tablespoon maple syrup",
-        "1 teaspoon liquid smoke",
-        "1 teaspoon sweet paprika",
-        "1/2 teaspoon onion powder",
-        "1/2 teaspoon garlic powder",
-        "1 (8 ounce or 227 gram) package tempeh",
-        "1 tablespoon canola oil",
-        "1 cup vegan barbecue sauce, (divided)",
-        "Chopped fresh chives, (optional, for topping)"
-      ],
-      "lastCheckedAt": "2026-12-08T19:01:34Z",
-      "method": [
-        "Stir the water, soy sauce, maple syrup, paprika, onion powder, and garlic powder together in a small bowl.",
-        "Place the entire block of tempeh into a medium skillet or saucepan, and pour the soy sauce mixture over the tempeh.",
-        "Place the pan over medium heat and bring the liquid to a simmer.",
-        "Allow the liquid to simmer for about 5 minutes, flip the tempeh, and then allow it to simmer for another 5 minutes. Spoon some liquid over the tempeh every so often while cooking, and add water to the pan if the liquid dries up before 10 minutes is up.",
-        "When the tempeh is finished cooking, remove it from the pan, and if needed, deglaze the pan with a bit of water.",
-        "Carefully wipe out the pan and coat the bottom with the oil.",
-        "Place the pan over medium heat. When the oil is hot, add the block of tempeh. Cook the tempeh for about 5 minutes on each side, until browned and crisp.",
-        "Remove the tempeh from the pan and transfer it to a plate.",
-        "If you plan on baking your tempeh, preheat the oven to 400°. If you plan on grilling it, oil your grate, light your grill, and build a medium flame.",
-        "Brush or spoon the tempeh with about half of the barbecue sauce.",
-        "If baking the tempeh, place it on a baking sheet or in an oven safe skillet. Bake for about 10 minutes, until the sauce dries up in spots.",
-        "If grilling, place the tempeh directly on the grate and grill until lightly charred in spots, about 8 minutes.",
-        "Slice the tempeh into about 12 strips and serve with the remaining barbecue sauce. Sprinkle with fresh chives if you'd like."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "connoisseurus-veg",
-      "sourceName": "Connoisseurus Veg",
-      "title": "Barbecue Tempeh Vegan Ribs",
-      "totalMinutes": 45,
-      "url": "https://www.connoisseurusveg.com/vegan-ribs",
-      "yield": "3"
-    },
-    "03eb35d12aa7d33cc6bd": {
-      "categories": [],
-      "description": "  It is National Vegan Pizza Day on June 29th! as if we needed a reason to eat more Pizza.…",
-      "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
-      },
-      "extractionMethod": "metadata",
-      "extractionStatus": "metadata",
-      "id": "03eb35d12aa7d33cc6bd",
-      "image": "https://www.veganricha.com/wp-content/uploads/2013/06/bbq-sauce-tempeh-pizza-097-001.jpg",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-09T18:25:02Z",
-      "method": [],
-      "publishedAt": "",
-      "sourceId": "vegan-richa",
-      "sourceName": "Vegan Richa",
-      "title": "Smoky BBQ Tempeh Pizza with Red onions, Bell peppers and Parsley. Vegan Recipe - Vegan Richa",
-      "url": "https://www.veganricha.com/smoky-bbq-tempeh-pizza-with-red-onions"
-    },
-    "03ef8f26179a14592c07": {
-      "categories": [],
-      "description": "",
-      "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
-      },
-      "extractionMethod": "pending",
-      "extractionStatus": "metadata",
-      "id": "03ef8f26179a14592c07",
-      "image": "",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-14T22:45:36Z",
-      "lastError": "HTTP 429",
-      "method": [],
-      "publishedAt": "",
-      "sourceId": "easy-cheesy-vegetarian",
-      "sourceName": "Easy Cheesy Vegetarian",
-      "title": "Homemade Instant Hot Chocolate Mix",
-      "url": "https://www.easycheesyvegetarian.com/homemade-instant-hot-chocolate-mix"
-    },
-    "03f094be00a874d0c173": {
-      "categories": [],
-      "cookMinutes": 10,
-      "description": "Vegan gingerbread cookies are fragrant and deliciously spicy. They're easy to make and versatile - make them thin and crispy or soft and chewy, your call.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "dom-recipe-card",
-      "extractionStatus": "extracted",
-      "id": "03f094be00a874d0c173",
-      "image": "https://cdn77-s3.lazycatkitchen.com/wp-content/uploads/2016/12/vegan-gingerbread-men-and-trees.jpg",
-      "ingredients": [
-        "105 g / approx. ½ + 1/8 cup softened refined coconut oil (I use this one )",
-        "105 g / scant ½ cup dark brown sugar",
-        "45 ml / 3 tbsp aquafaba*",
-        "110 ml / scant ½ cup maple syrup *",
-        "330 g / 2 ½ + 1/8 cup all purpose flour*",
-        "¾ tsp baking soda",
-        "3 level tsp ground ginger",
-        "3 level tsp ground cinnamon",
-        "¾ tsp ground all spice",
-        "¾ tsp ground cloves",
-        "¼ tsp fine sea salt",
-        "Icing: 1-2 cups icing sugar",
-        "Icing: matcha powder , for green colour (optional)",
-        "Icing: beetroot juice, for pink colour (optional)",
-        "Icing: very finely chopped pistachios (optional)"
-      ],
-      "lastCheckedAt": "2026-12-13T20:02:43Z",
-      "method": [
-        "Place coconut oil in a small pot and melt it on the lowest setting. Let it cool down a little bit.",
-        "Sift the flour into a medium size bowl. Add baking soda, all the spices and salt. Mix really well.",
-        "Place melted coconut oil, dark brown sugar and reduced aquafaba in a large bowl. Cream them together with an electric whisk until well combined and slightly thickened. Add maple syrup and whisk some more until you get a homogeneous mixture.",
-        "Fold 1/3 of the flour mix into the wet ingredients and, once combined, add the remaining two thirds, one by one. Make sure there are no flour pockets and everything is well combined but do not knead. The dough will be quite loose and sticky, that’s fine, it’s the way it should be. Divide the dough roughly into 2 portions and wrap each in a piece of cling film (glad wrap). Place them in the fridge for at least 1 hour. You can safely keep it in the fridge overnight too.",
-        "Before you are about to take the dough out of the fridge, set the oven to 175° C / 350° F and line two baking trays with a piece of baking paper.",
-        "After resting, take the first portion of the dough out of the fridge. Give it a few minutes to bring it to room temperature. Roll it out (gently pressing with a rolling pin) on a lightly floured surface. Roll the dough out quite thick (about 5 mm / 0.2 inch) and cut the cookies out of it with cookie cutters. If you want the cookies to be crunchy, roll them out a bit thinner and bake them for longer.",
-        "Arrange the cookies on the prepared baking trays. You don’t need to leave a lot of space between them as they don’t expand much. Group similar size cookies together so that they cook in the same time. Bake small cookies for about 7-9 minutes and larger for 10-12 minutes. The longer you bake them for the crispier (and less soft and chewy) they will turn out so adjust baking time to your preference.",
-        "To make the icing, mix icing sugar with a very small amount of water (added very gradually) until you obtain a thick sugar paste. I used beetroot juice (squeezed with my hand from 1 coarsely grated beetroot) instead of water to make pink icing and a touch of matcha powder (and water) to make green icing. If you want to do that divide the icing sugar between 3 bowls and treat each portion accordingly.",
-        "Place your icing into a small plastic or pastry bag. Push it all into one corner and cut a tiny bit off that corner with a pair of scissors. Start with a small hole and make it bigger if necessary. Apply the icing by squeezing the icing through the hole."
-      ],
-      "prepMinutes": 30,
-      "publishedAt": "",
-      "sourceId": "lazy-cat-kitchen",
-      "sourceName": "Lazy Cat Kitchen",
-      "title": "Vegan gingerbread cookies - Lazy Cat Kitchen",
-      "url": "https://www.lazycatkitchen.com/vegan-gingerbread-cookies",
-      "yield": "60"
-    },
-    "03f0ed2d3e7867779527": {
-      "author": "Minimalist Baker",
-      "categories": [
-        "Entrée",
-        "Gluten-Free",
-        "Vegan",
-        "butternut squash pasta"
-      ],
-      "cookMinutes": 40,
-      "description": "Incredibly flavorful roasted butternut squash pasta with garlicky alfredo sauce and optional shiitake bacon. Savory-sweet, comforting, 10 simple ingredients required! Naturally plant-based and gluten-free.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "03f0ed2d3e7867779527",
-      "image": "https://minimalistbaker.com/wp-content/uploads/2020/11/Roasted-Butternut-Squash-Pasta-SQUARE.jpg",
-      "ingredients": [
-        "1/2 medium to large butternut squash",
-        "1 tsp avocado oil",
-        "1 healthy pinch each sea salt and black pepper",
-        "2 cloves garlic, peeled and left whole",
-        "1/4 cup raw cashews ((if nut-free, try subbing sunflower or hemp seeds))",
-        "2 cloves garlic, peeled ((plus more to taste))",
-        "2 Tbsp nutritional yeast",
-        "1/2 tsp sea salt",
-        "3/4 cup unsweetened almond milk ((or other neutral flavored dairy-free milk, such as oat or rice))",
-        "Water to cook",
-        "1 healthy pinch sea salt",
-        "10 ounces gluten-free pasta ((ensure vegan-friendly as needed // we prefer Trader Joe’s brown rice quinoa fusilli))",
-        "1 tsp oil ((or sub water, adding more as needed as it evaporates))",
-        "1/3 cup very thinly sliced onion or shallot",
-        "1 pinch red pepper flake",
-        "Shiitake Bacon",
-        "Vegan parmesan cheese",
-        "Red pepper flake"
-      ],
-      "lastCheckedAt": "2026-12-09T10:01:15Z",
-      "method": [
-        "If serving with shiitake bacon, prepare first and set aside (optional).",
-        "Preheat oven to 425 degrees F (218 C). Line a baking sheet with parchment paper.",
-        "Slice your squash in half lengthwise, leaving skin on (reserve the other half for another use, such as Butternut Squash Soup!). NOTE: Your squash should be bright orange in color. If pale, it’d be best to try another squash. Scoop out seeds and discard or compost.",
-        "Rub squash in a bit of oil and sprinkle with salt and pepper. Place garlic cloves on the prepared baking sheet and top with squash cut-side down (the squash should cover the garlic so it doesn’t burn). Bake for 35-40 minutes, or until the skin is blistered, golden brown, and a knife inserted into the squash comes out very easily.",
-        "In the meantime, prepare sauce by soaking raw cashews in very hot water for 30 minutes.",
-        "Once the cashews are almost done soaking, bring a pot of water to a boil and season with a healthy pinch of salt. Once boiling, add pasta and cook according to package instructions. Drain and set aside until serving (ideally the pasta is ready within a few minutes of serving — try to time accordingly). OPTIONAL: Toss cooked pasta in a little oil and cover to keep warm and prevent it from sticking until serving.",
-        "Once cashews are done soaking, drain and add to a small blender with remaining sauce ingredients (garlic, nutritional yeast, salt, and almond milk), as well as the garlic cloves that were roasted under the squash (roasted garlic is much milder and sweeter and adds dimension to the sauce). Blend until creamy and smooth. The sauce should be somewhat thin and pourable.",
-        "Taste and adjust flavors as needed, adding more nutritional yeast for cheesiness, salt to taste, or raw garlic for zing. Set aside.",
-        "Once your sauce is ready and pasta is almost ready, heat a large rimmed skillet (non-stick if you have it — such as Always Pan) over medium heat. Once hot, add a small amount of oil (if oil-free, use water) and add sliced onion or shallot. Season with a pinch of red pepper flake and sauté for 2-3 minutes or until tender and slightly brown. Then turn heat to low.",
-        "Add cooked drained pasta to the skillet along with the roasted squash in bite-sized spoonfuls (it should be very tender), and pour over the sauce. Toss to combine over low heat until everything is warmed through and just combined (be careful not to overstir so there are still chunks of squash intact).",
-        "Serve as is, or garnish with shiitake bacon, vegan parmesan cheese, or red pepper flake (optional). Store leftovers covered in the refrigerator for up to 3-4 days (reheat in the microwave or on the stovetop until hot, adding a little dairy-free milk if it appears dry). Not freezer friendly."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "minimalist-baker",
-      "sourceName": "Minimalist Baker",
-      "title": "Roasted Butternut Squash Pasta",
-      "totalMinutes": 50,
-      "url": "https://minimalistbaker.com/roasted-butternut-squash-pasta",
-      "yield": "4 4 (Servings)"
-    },
-    "03fa47ddb9f8aa74b519": {
-      "author": "",
-      "categories": [
-        "Snacks",
-        "American",
-        "Universal",
-        "coconut energy bites",
-        "easy energy bites",
-        "vegan energy bites"
-      ],
-      "cookMinutes": null,
-      "description": "These No Bake Coconut Lemon Energy Bites are made with only 6 ingredients, vegan and gluten-free and are perfect for a quick breakfast or snack!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "03fa47ddb9f8aa74b519",
-      "image": "https://jessicainthekitchen.com/wp-content/uploads/2018/05/Coconut-Lemon-Energy-Bites.jpg",
-      "ingredients": [
-        "1 cup raw almonds",
-        "1 cup raw walnuts",
-        "1 cup pitted dates (soaked for at least 10 minutes, and then chopped )",
-        "2 tablespoons lemon juice",
-        "½ cup shredded coconut flakes (unsweetened)",
-        "¼ teaspoon sea salt"
-      ],
-      "lastCheckedAt": "2026-12-09T18:17:58Z",
-      "method": [
-        "Grind the walnuts and almonds in a food processor, until a dough starts to form. Add the dates, lemon juice, ¼ cup shredded coconut flakes and salt and process until incorporated and the mixture begins to turn into a dough.",
-        "Roll the mixture into round balls using the help of saran wrap (wrap it around the bites to form a circle), until all the mixture is finished.",
-        "Roll the balls in the last ¼ cup shredded coconut flakes.",
-        "Place in the fridge for at least an hour, then enjoy!"
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "jessica-in-the-kitchen",
-      "sourceName": "Jessica in the Kitchen",
-      "title": "Coconut Lemon Energy Bites (10 Minutes, Vegan)",
-      "totalMinutes": 10,
-      "url": "https://jessicainthekitchen.com/coconut-lemon-energy-bites-10-minutes-vegan",
-      "yield": "16 16 servings"
-    },
-    "03fd96a293221411f747": {
-      "author": "Sara Buenfeld",
-      "categories": [
-        "Lunch",
-        "2 of 5-a-day",
-        "Fibre",
-        "goodhealth",
-        "Healthy",
-        "Low calorie",
-        "Omega 3",
-        "Pasta",
-        "Salmon",
-        "Sara Buenfeld",
-        "Vit C"
-      ],
-      "cookMinutes": 20,
-      "description": "Use frozen, skinless wild salmon fillets for a cheap and filling lunch on the go. This low-calorie, healthy dish couldn't be easier to whip up",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "03fd96a293221411f747",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/salmon-pasta-8e85b03.jpg?resize=440,400",
-      "ingredients": [
-        "85g wholewheat penne",
-        "1 tbsp rapeseed oil",
-        "1 large red pepper roughly chopped",
-        "2 frozen, skinless wild salmon fillets (about 120g each)",
-        "1 lemon zested and juiced",
-        "2 garlic cloves finely grated",
-        "1 shallot very finely chopped",
-        "2 tbsp capers",
-        "6 pitted Kalamata olives sliced",
-        "1 tsp extra virgin olive oil",
-        "2 handfuls rocket"
-      ],
-      "lastCheckedAt": "2026-12-14T22:43:12Z",
-      "method": [
-        "Cook the pasta following pack instructions. Meanwhile, heat the rapeseed oil in a frying pan, add the pepper, cover and leave for about 5 mins until it softens and starts to char a little. Stir, then push the pepper to one side and add the salmon. Cover and fry for 8-10 mins until just cooked.",
-        "Meanwhile, mix the lemon zest and juice in a large bowl with the garlic, shallot, capers and olives.",
-        "Add the cooked pepper and salmon to the bowl. Drain the pasta and add it too, with black pepper and the olive oil. Toss everything together, flaking the salmon as you do so. If eating now, toss through the rocket; if packing a lunch, leave to cool, then put in a container with the rocket on top and mix through just before eating."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Salmon pasta salad with lemon & capers",
-      "totalMinutes": 30,
-      "url": "https://www.bbcgoodfood.com/recipes/salmon-pasta-salad-lemon-capers",
-      "yield": "2"
     }
   },
   "schemaVersion": 2
