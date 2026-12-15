@@ -272,7 +272,7 @@
       ],
       "name": "Minimalist Baker",
       "pendingUrlLimit": 10000,
-      "processBudget": 250,
+      "processBudget": 50,
       "requestDelaySeconds": 1,
       "siteUrl": "https://minimalistbaker.com",
       "sitemapExcludePatterns": [
