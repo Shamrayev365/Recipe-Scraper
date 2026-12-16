@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:23:00Z",
+  "generatedAt": "2026-12-16T16:09:54Z",
   "recipes": {
     "00000702d64ef070547f": {
       "author": "",
@@ -2862,6 +2862,56 @@
       "title": "Best Ever Vegan Sloppy Joes Recipe Html",
       "url": "https://www.tinnedtomatoes.com/2017/11/best-ever-vegan-sloppy-joes-recipe.html"
     },
+    "0101dbda50253a47ecb4": {
+      "author": "Good Food member",
+      "categories": [
+        "Lunch",
+        "Soup",
+        "Starter",
+        "Creamy soup",
+        "Healthy soup",
+        "Leek",
+        "Mushroom soup"
+      ],
+      "cookMinutes": 15,
+      "description": "This recipe was submitted by Good Food member LouBeare and has not been tested by our team.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0101dbda50253a47ecb4",
+      "image": "https://images.immediate.co.uk/production/volatile/sites/30/2026/08/GF-initials-logo-b0d4713.jpg?resize=600,545",
+      "ingredients": [
+        "3 garlic cloves",
+        "3 leeks",
+        "250g chestnut mushrooms",
+        "300g white mushrooms",
+        "1l vegetable stock",
+        "half tub crème fraîche",
+        "3 thyme sprigs"
+      ],
+      "lastCheckedAt": "2026-12-16T15:59:56Z",
+      "method": [
+        "Chop the garlic, thyme, leeks and mushrooms.",
+        "Sweat the leeks for 5 minutes.",
+        "Add the garlic and fry for a minute.",
+        "Add the mushrooms and thyme and cook for 3 minutes.",
+        "Add the stock and simmer for 5 minutes.",
+        "Allow to cool, stir in creme fraiche then blend."
+      ],
+      "prepMinutes": 20,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Mushroom and leek soup",
+      "totalMinutes": 35,
+      "url": "https://www.bbcgoodfood.com/recipes/mushroom-leek-soup",
+      "yield": "8"
+    },
     "0103446ec3bfff4eefe8": {
       "author": "Good Food team",
       "categories": [
@@ -3323,27 +3373,70 @@
       "yield": "6 6 (170g/scant ¾ cup total)"
     },
     "011d730f53d3fd842135": {
-      "categories": [],
-      "description": "",
+      "author": "",
+      "categories": [
+        "Soup",
+        "American",
+        "Best",
+        "Chicken and Wild Rice Soup",
+        "Creamy",
+        "Easy"
+      ],
+      "cookMinutes": 60,
+      "description": "This creamy Chicken and Wild Rice Soup is loaded with juicy chicken, tender vegetables, and hearty wild rice in a rich, flavorful homemade broth. It's easy to make, incredibly comforting, and perfect for a cozy dinner!",
       "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": false
       },
-      "extractionMethod": "pending",
-      "extractionStatus": "metadata",
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
       "id": "011d730f53d3fd842135",
-      "image": "",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-09T08:15:58Z",
+      "image": "https://thecozycook.com/wp-content/uploads/2024/10/Chicken-and-Wild-Rice-Soup-f.jpg",
+      "ingredients": [
+        "1 cup uncooked wild rice",
+        "1 ¾ cups chicken broth",
+        "2 tablespoons butter",
+        "1 ¼ lb. boneless skinless chicken breasts (see notes)",
+        "Salt/Pepper",
+        "2 tablespoons olive oil",
+        "½ cup dry white wine (see notes)",
+        "3 tablespoons butter",
+        "1 yellow onion (diced)",
+        "¾ cup carrots (sliced)",
+        "2 ribs celery (diced)",
+        "3 cloves garlic (minced)",
+        "1 teaspoon soy sauce",
+        "1 teaspoon hot sauce",
+        "1/3 cup flour",
+        "5 cups chicken broth",
+        "1 cup heavy cream",
+        "½ chicken bouillon cube",
+        "1 cup packed baby spinach",
+        "¾ teaspoon EACH: dried basil, oregano, parsley, mustard powder",
+        "¼ teaspoon EACH: dried thyme, pepper"
+      ],
+      "lastCheckedAt": "2026-12-16T16:07:49Z",
       "lastError": "HTTP 429",
-      "method": [],
+      "method": [
+        "Cook the rice according to package instructions. (My rice indicates to cook 1 cup uncooked rice with 1 ¾ cups liquid -I use chicken broth-, verify these amounts on your package.) Once rice is cooked through, add butter, fluff with a fork, and set aside. Proceed with the following steps while the rice cooks.",
+        "Pat the chicken dry and season each side with salt and pepper. Heat olive oil in a large soup pot over medium-high heat. Add the chicken and sear for 3-4 minutes per side, until a light golden crust has developed. (Note: It’s okay if it’s not cooked all the way through yet, it will finish cooking in the soup which will add more flavor to the broth.) Remove and let rest for 10 minutes, then use 2 forks to dice or shred.",
+        "Turn the heat off and add the wine, then set the heat to medium. Use a silicone spatula to “clean” the bottom and sides of the pot, this will give the soup more flavor. Reduce by half, about 4 minutes.",
+        "Add the onions, carrots, celery, and butter. Soften for 5-6 minutes. Add the garlic, soy sauce, hot sauce, and seasonings and stir to combine. Add the flour and cook for 2 minutes.",
+        "Add the chicken broth in small splashes, stirring continuously. Add the heavy cream in the same manner. Add the ½ bouillon cube and bring to a boil, then reduce to a simmer.",
+        "Add the chicken back along with any juices from the plate. Cover partially and simmer gently for 15 minutes, do not let it reach a boil or the chicken will become tough.",
+        "Add the spinach and let it wilt, about 2-3 minutes.",
+        "Spoon the rice into serving bowls and ladle the soup on top. If you don’t anticipate any leftovers, add the rice right to the soup pot and stir to combine, then serve!"
+      ],
+      "prepMinutes": 15,
       "publishedAt": "",
       "sourceId": "the-cozy-cook",
       "sourceName": "The Cozy Cook",
-      "title": "Chicken And Wild Rice Soup",
-      "url": "https://thecozycook.com/chicken-and-wild-rice-soup"
+      "title": "Chicken and Wild Rice Soup",
+      "totalMinutes": 75,
+      "url": "https://thecozycook.com/chicken-and-wild-rice-soup",
+      "yield": "6 6 people"
     },
     "011e82e2c718600d3200": {
       "author": "Ailsa Burt",
@@ -10269,27 +10362,74 @@
       "yield": "6 6 people"
     },
     "02e01007e075c09451ff": {
-      "categories": [],
-      "description": "",
+      "author": "",
+      "categories": [
+        "Dessert",
+        "All",
+        "English",
+        "vegan coffee walnut cake"
+      ],
+      "cookMinutes": 25,
+      "description": "My super moist vegan coffee walnut cake with a delicious coffee soak, coffee buttercream and candied walnuts.",
       "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
       },
-      "extractionMethod": "pending",
-      "extractionStatus": "metadata",
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
       "id": "02e01007e075c09451ff",
-      "image": "",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-09T07:42:40Z",
+      "image": "https://schoolnightvegan.com/wp-content/uploads/2022/10/vegan-coffee-walnut-cake-1-2.jpg",
+      "ingredients": [
+        "60 g walnut halves",
+        "180 g caster sugar (aka superfine sugar)",
+        "45 g light brown sugar",
+        "200 g vegetable oil",
+        "200 g vegan yoghurt (plain and unsweetened)",
+        "4 tbsp soy milk (plain and unsweetened)",
+        "4 tsp instant espresso powder",
+        "220 g plain white flour (aka all purpose flour)",
+        "2 tbsp corn starch",
+        "2 1/2 tsp baking powder",
+        "1/2 tsp bicarbonate of soda (aka baking soda)",
+        "125 g walnut halves",
+        "50 g granulated sugar",
+        "1 batch vegan buttercream",
+        "1 tbsp instant espresso powder",
+        "1 tbsp boiling water",
+        "50 g caster sugar (aka superfine sugar)",
+        "1 tbsp instant espresso powder",
+        "50 ml boiling water",
+        "1/2 tsp vanilla extract"
+      ],
+      "lastCheckedAt": "2026-12-16T16:07:41Z",
       "lastError": "HTTP 429",
-      "method": [],
+      "method": [
+        "To Make the Coffee Walnut Sponges: Preheat the oven to 160 °C (fan). Line two 20cm/7.8 inch spring-form cake tins with greaseproof paper. Set aside.",
+        "To Make the Coffee Walnut Sponges: Place the walnut pieces, caster sugar and light brown sugar in a food processor and process until sandy textured with no chunks of walnut remaining.",
+        "To Make the Coffee Walnut Sponges: To the food processor, add the vegetable oil, vegan yoghurt, soy milk and instant espresso powder then run again until the mixture is thick and smooth. Set aside.",
+        "To Make the Coffee Walnut Sponges: In a medium bowl, sieve together the plain white flour, corn starch, baking powder and bicarbonate of soda. Add the wet ingredients to the sieved dry ingredients and mix until just combined - the mixture will be a thick batter.",
+        "To Make the Coffee Walnut Sponges: Divide the batter between the two prepared cake tins and smooth the tops of the batter with the back of a spoon. Bake the two cakes for 25 minutes.",
+        "To Make the Coffee Walnut Sponges: Remove the cakes from the oven and turn the oven temperature to 140 °C. Leave the cakes to cool in their tins for 15 minutes. Remove the tins and transfer the cakes to a wire cooling rack to cool completely before transferring to the fridge to chill. While the cakes cool, make the candied walnuts, coffee buttercream and coffee syrup.",
+        "To Make the Candied Walnuts: Place the walnut halves in a sieve or colander and run under cold water. Toss until all walnuts are wet all over. Place the walnuts in a small bowl and add the granulated sugar. Toss to coat the walnuts in the sugar.",
+        "To Make the Candied Walnuts: Spread the walnuts out on a baking tray lined with baking parchment. Place in the oven and bake for 40 minutes, stirring halfway through.",
+        "To Make the Candied Walnuts: Once baked, remove from the oven and allow to cool fully on the baking tray.",
+        "To Make the Coffee Buttercream: Place the prepared batch vegan buttercream in a medium bowl. In a separate small bowl, combine the instant espresso powder and boiling water then leave to cool for 5 minutes.",
+        "To Make the Coffee Buttercream: Add the coffee mixture to the vegan buttercream and stir until combined. Set aside.",
+        "To Make the Coffee Syrup: In a medium bowl, whisk together the coffee syrup ingredients until the sugar and espresso powder are completely dissolved.",
+        "To Make the Coffee Syrup: Remove the chilled coffee walnut sponges from the fridge and place upside down on a cooling rack. Divide the coffee syrup between the two sponges, drizzling it over and allowing to soak in fully before adding more.",
+        "To Assemble the Cake: Top one layer of sponge with a quarter of the coffee buttercream. Top with the other layer of sponge then use the remainder of the buttercream to frost the cake. Top the cake with 10 candied walnut halves one per slice) and push the remainder into the buttercream around the outside of the cake.",
+        "To Assemble the Cake: Serve the cake or place in a sealed container in the fridge for up to two days."
+      ],
+      "prepMinutes": 10,
       "publishedAt": "",
       "sourceId": "school-night-vegan",
       "sourceName": "School Night Vegan",
       "title": "Vegan Coffee Walnut Cake",
-      "url": "https://schoolnightvegan.com/home/vegan-coffee-walnut-cake"
+      "totalMinutes": 35,
+      "url": "https://schoolnightvegan.com/home/vegan-coffee-walnut-cake",
+      "yield": "16 16 servings"
     },
     "02e0e66bb9ec8e9ab0fa": {
       "author": "Elena Silcock",
@@ -13307,56 +13447,6 @@
       "sourceName": "Tinned Tomatoes",
       "title": "Scottish Recipes for Vegans and Vegetarians",
       "url": "https://www.tinnedtomatoes.com/2020/06/scottish-recipes-for-vegans-and-vegetarians.html"
-    },
-    "03b42f2b0fded9593a65": {
-      "author": "Madeleine Olivia",
-      "categories": [
-        "Dessert",
-        "British",
-        "Lemon drizzle cake",
-        "Lemon sponge",
-        "Vegan lemon cake"
-      ],
-      "cookMinutes": null,
-      "description": "There’s something joyful about lemon drizzle cake. It’s fresh, light, zingy, and the kind of bake that feels like sunshine on a plate. Before I was vegan I grew up eating my mum's version of my grandma's lemon drizzle cake so I was determined to make a plant-based version that didn’t compromise on that soft crumb and sharp-sweet glaze.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "03b42f2b0fded9593a65",
-      "image": "https://madeleineolivia.co.uk/wp-content/uploads/2025/07/AHS-x-MA-july2025-300k-187.jpg",
-      "ingredients": [
-        "100 ml vegetable oil (plus extra for the tin)",
-        "275 g self raising flour",
-        "200 g golden caster sugar",
-        "1 tsp baking powder",
-        "1 lemon (zest & juice of)",
-        "175 ml water",
-        "2 tbsp granulated sugar",
-        "1 Lemon (juice of)"
-      ],
-      "lastCheckedAt": "2026-12-09T07:39:14Z",
-      "method": [
-        "Heat oven to 200°C (180°C) fan.",
-        "Grease a 1lb loaf tin and line with baking parchment. Mix the lemon juice",
-        "and granulated sugar together in a cup and leave for later.",
-        "Add all the ingredients to a food processor. Pulse to start, and blitz until smooth.",
-        "Pour the mixture into the tin. Bake for 30 minutes or until a skewer/knife comes out clean.",
-        "Leave the cake in the tin, and pierce it lightly all over with a skewer.",
-        "Slowly pour over the lemon and sugar mix giving the cake time to absorb. Cool in the tin for 10 minutes, then remove and transfer the cake to a wire rack to cool fully."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "madeleine-olivia",
-      "sourceName": "Madeleine Olivia",
-      "title": "Vegan Lemon Drizzle Cake",
-      "totalMinutes": 40,
-      "url": "https://madeleineolivia.co.uk/vegan-lemon-drizzle-cake",
-      "yield": "8"
     }
   },
   "schemaVersion": 2
