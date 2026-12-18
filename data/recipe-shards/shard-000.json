@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T11:50:51Z",
+  "generatedAt": "2026-12-18T11:30:54Z",
   "recipes": {
     "00000702d64ef070547f": {
       "author": "",
@@ -1838,6 +1838,69 @@
       "totalMinutes": 5,
       "url": "https://www.bbcgoodfood.com/recipes/non-alcoholic-mojito",
       "yield": "1"
+    },
+    "008c9973ae909f2c5609": {
+      "author": "Edd Kimber",
+      "categories": [
+        "Afternoon tea",
+        "French",
+        "baking trends",
+        "Choux pastry",
+        "craquelin",
+        "Edd Kimber",
+        "Great british bake off",
+        "Indulgent",
+        "PASTRY",
+        "Profiteroles"
+      ],
+      "cookMinutes": 80,
+      "description": "Edd Kimber puts a new spin on classic French choux pastry with these salted caramel buns filled with popcorn cream and finished with a crispy craquelin top",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "008c9973ae909f2c5609",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/choux-df4f86f.jpg?resize=440,400",
+      "ingredients": [
+        "125g toffee popcorn (to fill the buns)",
+        "icing sugar to serve",
+        "edible gold leaf, to decorate (optional)",
+        "50g plain flour",
+        "50g golden caster sugar",
+        "40g unsalted butter cold and chopped into small pieces",
+        "150g granulated sugar",
+        "125ml double cream",
+        "10g unsalted butter",
+        "large pinch of flaked sea salt",
+        "600ml double cream plus a little extra to top up",
+        "125g toffee popcorn",
+        "large pinch of flaked sea salt",
+        "60g unsalted butter chopped into small cubes",
+        "¼ tsp golden caster sugar",
+        "85g plain flour",
+        "2-3 large eggs"
+      ],
+      "lastCheckedAt": "2026-12-18T11:22:06Z",
+      "method": [
+        "For the crumble topping (or craquelin), mix the flour and sugar together in a medium bowl. Add the butter and rub until you have a breadcrumb texture. Using your hands, press this mixture together to form a uniform dough. Place this between 2 sheets of baking parchment and roll out until it is a few millimetres thick. Pop in the freezer on a baking tray until needed.",
+        "For the salted caramel, put the sugar in a medium-sized saucepan and set over a medium heat. Allow the sugar to melt and caramelise, stirring occasionally. Once the sugar is a dark copper caramel colour, add half the double cream. When the bubbling has subsided, add the remaining cream, the butter and salt, and stir to combine. If you have any remaining lumps, put back on the heat and stir until melted and smooth. Remove from the heat, pour into a small bowl, cover with cling film and chill until needed.",
+        "For the popcorn cream, put all the ingredients in a medium saucepan over a medium-high heat and bring to the boil. Remove from the heat, cover the pan and allow to infuse for 1 hour. Strain the cream through a sieve into a measuring jug, pressing down on the softened popcorn to get as much cream out as possible. Top the cream up so you still have 600ml. Press a piece of cling film onto the surface of the cream and chill until needed. Can be prepared the day before up to this point.",
+        "For the choux pastry, heat oven to 180C/160C fan/gas 4 and line 2 baking trays with baking parchment. Using a 5cm cookie cutter as a guide, draw 5 circles onto each piece of baking parchment and turn them over. Put 140ml water, the butter, ¼ tsp salt and the sugar in a medium saucepan and, over a medium-high heat, bring the mixture to a full rolling boil. Once boiling, and the butter has melted, remove from the heat, tip in the flour and immediately mix together with a wooden spoon until a smooth paste forms. Return to the heat and beat for 1-2 mins to dry out a little. Tip the paste into a large bowl and beat for a few mins to cool down slightly.",
+        "Add in the eggs, one at a time, beating until fully combined before adding another – add the last egg a little at a time as you may not need it all. Stop when the smooth choux drops off your spoon in a V-shape. Put the dough in a piping bag fitted with a large round nozzle, then pipe rounds of dough onto the prepared baking trays, using the circles as templates. Remove the crumble topping from the freezer and peel off the top layer of parchment. Using a 5cm cookie cutter, cut out 10 discs of the crumble topping and place one on top of each round of dough. Bake for 40 mins, or until the choux is well risen and the crumble is golden. Turn the oven off but leave the choux in until fully cooled.",
+        "To assemble the buns, use a large serrated knife to carefully slice in half. Place a few pieces of popcorn in the base of each bun and spoon some caramel in too (if you have prepared the caramel ahead of time, it will have firmed up, so place over a bowl of simmering water to loosen it). For the filling, remove the cream from the fridge and whip to soft peaks, then put in a piping bag fitted with a large star tip and pipe a swirl onto the base of each bun. To finish, place the top of the choux buns back on top of the cream and dust lightly with icing sugar. I finished mine with a piece of edible gold leaf."
+      ],
+      "prepMinutes": 40,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Salted caramel & popcorn crumble choux buns",
+      "totalMinutes": 120,
+      "url": "https://www.bbcgoodfood.com/recipes/salted-caramel-popcorn-crumble-choux-buns",
+      "yield": "Makes 10"
     },
     "008e5a7ab1f619a9ec5f": {
       "author": "Sara Buenfeld",
@@ -6408,6 +6471,59 @@
       "url": "https://www.bbcgoodfood.com/recipes/quorn-chilli",
       "yield": "4"
     },
+    "01eeef59381f78dbdc42": {
+      "author": "Ren Behan",
+      "categories": [
+        "Main course",
+        "Soup",
+        "2 of 5-a-day",
+        "30-60 minutes",
+        "4 servings",
+        "400 kcal or less",
+        "freezer-friendly recipes",
+        "Low-fat recipes",
+        "Ren Behan",
+        "vegetarian soup recipe"
+      ],
+      "cookMinutes": 35,
+      "description": "This low-fat soup is great for using up rice and pesto - it makes a substantial and hearty main course",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "01eeef59381f78dbdc42",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/soup_1-5459090.jpg?resize=440,400",
+      "ingredients": [
+        "2 tsp olive oil",
+        "1 onion finely chopped",
+        "1 carrot finely chopped",
+        "1 celery stick, finely chopped",
+        "1 tbsp golden caster sugar",
+        "2 tbsp vinegar (white, red or balsamic)",
+        "1 tbsp tomato purée",
+        "400g can chopped tomato or passata",
+        "1l vegetable stock made with 2 cubes",
+        "140g rice (long-grain, basmati, wild, brown or a mixture)",
+        "¼ small pack parsley leaves only, chopped, and a few drops of pesto, to serve (optional)"
+      ],
+      "lastCheckedAt": "2026-12-18T11:22:06Z",
+      "method": [
+        "Heat the oil in a large saucepan and add the onion, carrot and celery, then cook gently until softened. Add the sugar and vinegar, cook for 1 min, then stir through the tomato purée. Add the chopped tomatoes or passata, the vegetable stock, and any brown rice, if using, then cover and simmer for 10 mins. If you are using wild rice, add this and simmer for 10 mins more. Finally, add any white rice you’re using, and simmer for a final 10 mins until the rice is tender.",
+        "Just before serving, sprinkle over some chopped parsley and season to taste. Divide into bowls and add a swirl of pesto to each, if you like."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Tomato & rice soup",
+      "totalMinutes": 45,
+      "url": "https://www.bbcgoodfood.com/recipes/tomato-rice-soup",
+      "yield": "4"
+    },
     "01ef930d06d05d47c206": {
       "author": "Barney Desmazery",
       "categories": [
@@ -6749,6 +6865,54 @@
       "totalMinutes": 30,
       "url": "https://www.bbcgoodfood.com/recipes/sprouts-pork-peanuts",
       "yield": "4"
+    },
+    "021599ca1230f11b282a": {
+      "author": "",
+      "categories": [
+        "Main Course",
+        "Asian",
+        "Chinese",
+        "sweet and sour sauce"
+      ],
+      "cookMinutes": 20,
+      "description": "",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "021599ca1230f11b282a",
+      "image": "https://www.easycheesyvegetarian.com/wp-content/uploads/2017/09/Homemade-sweet-and-sour-sauce-3.jpg",
+      "ingredients": [
+        "1 tbsp oil",
+        "1 onion, (diced)",
+        "3 bell peppers, (diced (I used red, yellow and green))",
+        "3 medium mushrooms, (sliced)",
+        "150 g (~ 1 cup) frozen edamame (soy beans)",
+        "225 g tin bamboo shoots, (drained (120g, or ~ 1 cup, when drained) (optional))",
+        "185 g (~ 1 cup) pineapple chunks (I used tinned)",
+        "125 ml (~ 1/2 cup) tomato ketchup",
+        "125 ml (~ 1/2 cup) pineapple juice (I used the juice from a tin of pineapple chunks)",
+        "4 tbsp white wine vinegar",
+        "3 tbsp soy sauce",
+        "2 tbsp honey ((or agave nectar))"
+      ],
+      "lastCheckedAt": "2026-12-18T11:25:41Z",
+      "method": [
+        "Heat a dash of oil in a large frying pan or wok, and add all the chopped vegetables and pineapple. Stir fry for a few minutes, until slightly softened.",
+        "In a mixing bowl, combine all of the sauce ingredients, and mix well. Pour over the vegetables, and bring to a simmer. Cook until the sauce has thickened to your liking - around 10-20 minutes."
+      ],
+      "prepMinutes": 5,
+      "publishedAt": "",
+      "sourceId": "easy-cheesy-vegetarian",
+      "sourceName": "Easy Cheesy Vegetarian",
+      "title": "Easy Homemade Sweet and Sour Sauce",
+      "totalMinutes": 25,
+      "url": "https://www.easycheesyvegetarian.com/homemade-sweet-and-sour-sauce",
+      "yield": "3 3 people"
     },
     "021818ce7c571f769021": {
       "author": "Annabel Karmel",
@@ -9949,6 +10113,45 @@
       "url": "https://minimalistbaker.com/coconut-papaya-smoothie",
       "yield": "2 2 (smoothies)"
     },
+    "02bee84da4429f86214a": {
+      "categories": [],
+      "description": "Traditional Scotch pancakes made with simple ingredients but no dairy. They are fluffy with a good rise and studded with dark chocolate chips for that naughty finishing touch. Serve them warm with maple syrup.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "microdata-or-plugin",
+      "extractionStatus": "extracted",
+      "id": "02bee84da4429f86214a",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlG-XHdeAniyGWd5AcKQHkQfN8MUd97DlQeZ88OBcEe4Gr3SMlLNLCQcBJdvmLtlcwDXoi6UHx6g323-7IFbITnTq40voS_JCsI5q4BoBpaxYA54c6DoG8KimHwlIg703CcXFCVQwv5piz/s1600-rw/vegan+choc+chip+pancakes.jpg",
+      "ingredients": [
+        "120g self-raising four",
+        "200g nut or soya milk",
+        "2 tbsp agave nectar",
+        "2 tbsp mild olive oil",
+        "1 tsp vanilla extract",
+        "a pinch of salt",
+        "50g dark chocolate chips"
+      ],
+      "lastCheckedAt": "2026-12-18T11:28:58Z",
+      "method": [
+        "Rub your frying pan with a little oil and heat on a medium to high heat until the pan is really hot.",
+        "Sift your flour into a bowl and add the salt.",
+        "In a jug, whisk your milk, agave nectar, oil and vanilla extract until well combined. Make a well in the middle of your flour and pour in most of the wet mixture. You want it to be like thick pouring cream, you may not need all the liquid.",
+        "Try a teaspoon full of your batter in your frying pan, to test if it is hot enough. It should bubble up quickly, flip, then cook on the other side for just a few seconds. You should have a wee golden pancake.",
+        "Cook the rest of your pancakes. Each pancake is made from a generous tablespoon of batter. They will take about 3 minutes each. Turn them when they start to bubble. You can have a sneak peek underneath using a palette knife to check it they are golden underneath and ready to flip.",
+        "Serve the pancakes warm with maple syrup.",
+        "Enjoy!"
+      ],
+      "publishedAt": "",
+      "sourceId": "tinned-tomatoes",
+      "sourceName": "Tinned Tomatoes",
+      "title": "Vegan Choc Chip Scotch Pancakes",
+      "url": "https://www.tinnedtomatoes.com/2017/02/vegan-choc-chip-scotch-pancakes-for.html",
+      "yield": "Yield: 12 pancakes"
+    },
     "02c09946da697b361d9b": {
       "author": "",
       "categories": [
@@ -10189,6 +10392,52 @@
       "sourceName": "Madeleine Olivia",
       "title": "How to Get the English Country Cottage Style at Christmas - Madeleine Olivia",
       "url": "https://madeleineolivia.co.uk/how-to-get-the-english-country-cottage-style-at-christmas"
+    },
+    "02d0486312bd329b61a8": {
+      "author": "Sarah Cook",
+      "categories": [
+        "Dessert",
+        "Snack",
+        "Treat",
+        "New Year",
+        "New Year's eve",
+        "Party food",
+        "Party snacks",
+        "Sarah Cook",
+        "Sweet canapes"
+      ],
+      "cookMinutes": 5,
+      "description": "Jazz up the classic ice cream sandwich with retro pink wafers, chopped pistachios and a touch of white chocolate",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "02d0486312bd329b61a8",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/ice-cream-sandwiches-6cf082e.jpg?resize=440,400",
+      "ingredients": [
+        "pack pink wafer biscuits",
+        "½ x 500ml tub pistachio ice cream (vanilla or chocolate also works well)",
+        "100g bar white chocolate",
+        "50g shelled pistachio finely chopped"
+      ],
+      "lastCheckedAt": "2026-12-18T11:22:06Z",
+      "method": [
+        "Before you start, make sure you have space for a flat tray in your freezer. arrange half the wafer biscuits on the tray. Spoon the ice cream into a food processor and pulse until just smooth (be careful not to not let it melt too much). Spoon quickly into a disposable piping bag, cut off the end (a little narrower than the width of a biscuit) and pipe an ice cream log onto the biscuits. Try to squeeze from the end of the bag, so that the heat from your hands doesn’t melt the ice cream.",
+        "Place a second biscuit on top to complete the sandwiches and press together a little to squeeze the ice cream to the edges. Put the tray into the freezer and freeze for at least an 1 hr.",
+        "Melt the chocolate in a microwave or in a heatproof bowl over a pan of simmering water. Tip the pistachios into a dish. Working quickly, dip the end of each frozen sandwich into the melted chocolate, then into the pistachios. Put back onto your tray and freeze again for 1 hr. Will keep for 1 month frozen in an airtight container between sheets of baking parchment."
+      ],
+      "prepMinutes": 20,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Posh ice cream sandwiches",
+      "totalMinutes": 25,
+      "url": "https://www.bbcgoodfood.com/recipes/posh-ice-cream-sandwiches",
+      "yield": "Makes 7"
     },
     "02d0ad0349a9ba79c493": {
       "author": "Barney Desmazery",
@@ -13180,235 +13429,6 @@
       "title": "Raw salted caramel brownies - Lazy Cat Kitchen",
       "url": "https://www.lazycatkitchen.com/raw-salted-caramel-brownies",
       "yield": "20 x 15cm"
-    },
-    "0391b98c194cadf97547": {
-      "author": "",
-      "categories": [
-        "Lunch",
-        "American",
-        "grilled cheese",
-        "jackfruit",
-        "nut-free",
-        "soy-free"
-      ],
-      "cookMinutes": 50,
-      "description": "Cheesy, spicy, meaty, and smoky, this Buffalo Jackfruit Vegan Grilled Cheese is an indulgent yet wholesome grilled cheese sandwich that will satisfy all of your comfort food cravings!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0391b98c194cadf97547",
-      "image": "https://rainbowplantlife.com/wp-content/uploads/2020/11/ytcheesesauce-grilledcheese281of129.jpg",
-      "ingredients": [
-        "1 (20-ounce) can jackfruit in brine or water",
-        "2 teaspoons olive oil, (or oil of choice (oil is not necessary to use if you have a good nonstick skillet))",
-        "1 1/2 tablespoons vegan butter ((can substitute refined coconut oil))",
-        "4-5 tablespoons Frank’s hot sauce,",
-        "1/8 teaspoon garlic powder",
-        "1/4 teaspoon smoked paprika",
-        "A pinch of kosher salt",
-        "4 teaspoons maple syrup or agave nectar",
-        "1/4 cup water",
-        "Nut-Free Vegan Cheese Sauce (recipe below)",
-        "2-3 cups baby spinach, (blanched or sautéed)",
-        "8 slices multigrain bread, (or use gluten-free bread for a gluten-free option)",
-        "Olive oil or oil of choice for cooking the grilled cheese"
-      ],
-      "lastCheckedAt": "2026-12-09T08:47:58Z",
-      "method": [
-        "Prepare the jackfruit: Drain the canned jackfruit and lightly rinse under water, shaking off excess water. Use your fingers to remove any thick cores and pull the pieces apart so that it resembles shredded meat.",
-        "Heat a large skillet over medium-high heat and add the oil. Once hot, add the shredded jackfruit and cook for 4-5 minutes, stirring frequently, until the jackfruit begins to brown around the edges.",
-        "Make the buffalo sauce: Meanwhile, in a saucepan over medium heat, add the vegan butter (or coconut oil). Once melted, add the hot sauce, garlic powder, smoked paprika, pinch of kosher salt,, and maple syrup (or agave). Whisk together to combine and bring to a simmer.",
-        "Add the buffalo sauce to the jackfruit in the skillet, along with the 1/4 cup water. Stir to incorporate the sauce into the jackfruit, and reduce the heat to medium-low. Cook for 15 minutes, stirring occasionally, until the liquid has evaporated. Wipe out the skillet.",
-        "Assemble the grilled cheese: Drizzle the 8 slices of bread from both sides with just a tiny bit of olive oil. Top four slices with about 2 tablespoons of the Nut-Free Vegan Cheese Sauce (more if you like). Portion out ¼ of the jackfruit mixture onto each slice of bread, along with 1/4 of the spinach. Add another few tablespoons of the cheese sauce. Finally, top with the remaining slices of bread.",
-        "Heat the skillet over medium heat. Once the skillet is hot, cook each sandwich for 2 minutes, pressing down down on top with a spatula, or until golden brown on one side. Flip and cook for 1-2 more minutes, then remove from the heat."
-      ],
-      "prepMinutes": 20,
-      "publishedAt": "",
-      "sourceId": "rainbow-plant-life",
-      "sourceName": "Rainbow Plant Life",
-      "title": "Buffalo Jackfruit Vegan Grilled Cheese",
-      "totalMinutes": 70,
-      "url": "https://rainbowplantlife.com/buffalo-jackfruit-vegan-grilled-cheese",
-      "yield": "4"
-    },
-    "03936ec08fb3f8e7b2fc": {
-      "categories": [],
-      "cookMinutes": 20,
-      "description": "Greek tomato fritters are made from a handful of summer staples, they are easy to make and taste like summer. Naturally vegan and can be gluten-free.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "dom-recipe-card",
-      "extractionStatus": "extracted",
-      "id": "03936ec08fb3f8e7b2fc",
-      "image": "https://cdn77-s3.lazycatkitchen.com/wp-content/uploads/2021/08/greek-tomato-fritters-served.jpg",
-      "ingredients": [
-        "450 g / 1 lb sweet tomatoes (cherry or plum ideally)",
-        "½ small red onion or 3 spring onions",
-        "2 tbsp chopped basil or mint",
-        "1 tbsp chopped oregano",
-        "¼ tsp cinnamon",
-        "pinch of sugar",
-        "heaped ½ tsp salt and ¼ tsp pepper",
-        "approx. 160 g / 1¼ cups AP flour or gluten-free flour mix like this",
-        "½ tsp baking soda",
-        "approx. 120 ml / ½ cup vegetable oil",
-        "vegan Greek yoghurt or crème fresh, to serve",
-        "1 large garlic clove, finely grated (optional)"
-      ],
-      "lastCheckedAt": "2026-12-10T20:59:24Z",
-      "method": [
-        "Chop your tomatoes into a small / medium dice. Grate the onion or chop it very finely. If using spring onions, save the green part for garnish and chop the rest finely.",
-        "Combine chopped tomatoes, onion, herbs, cinnamon, sugar (if using), salt and pepper in a mixing bowl. Using your hands, squash and massage the tomatoes a little so that they soften and release their juices.",
-        "Next, add in flour. Add the flour gradually until you obtain a thick pancake-like batter, you may need a little more or less than what I used, it all depends on how juicy your tomatoes are.",
-        "Rest the mixture in the refrigerator for at least an hour, but overnight is best – it intensifies the flavours.",
-        "Once the mixture has been chilled, check the consistency – it should be a bit like a chunky pancake batter, if it’s too runny still add a bit more flour and finally fold in baking soda just before frying.",
-        "Heat up a medium skillet or frying pan on the stove, once warm, add at least 1.25 cm / ½” of oil and allow it to come to temperature.",
-        "Place 1 tbsp of batter per fritter into the hot oil. Flatten fritters with the back of a spoon and fry, undisturbed for 2-3 minutes on one side and 2 minutes on the other side. Keep on eye on the oil temperature, if the fritters are bubbling too vigorously, decrease the heat a little or else they will end up burnt on the outside and raw on the inside. If deep-frying these, simply drop spoonfuls of the batter into the hot oil, no need to flatten.",
-        "Transfer fried fritters to a kitchen towel-lined plate to soak up excess oil. Allow them to cool down a little as they are fragile whilst hot.",
-        "Season Greek yoghurt with salt, pepper, a squeeze of lemon if liked and grated garlic (if using). Serve alongside warm fritters."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "lazy-cat-kitchen",
-      "sourceName": "Lazy Cat Kitchen",
-      "title": "Greek tomato fritters - Lazy Cat Kitchen",
-      "url": "https://www.lazycatkitchen.com/greek-tomato-fritters",
-      "yield": "10-12"
-    },
-    "03978cea38630af2c193": {
-      "author": "Ailsa Burt",
-      "categories": [
-        "Dinner",
-        "Broccoli",
-        "Noodles",
-        "Rice noodles",
-        "Sweet chilli sauce"
-      ],
-      "cookMinutes": 15,
-      "description": "Pep up this plant-based rice noodle bowl with sweet chilli sauce and fresh lime. It takes just 25 minutes to make – perfect for busy weeknights",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "03978cea38630af2c193",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/04/Sweet-and-spicy-broccoli-noodles-1bc1698.jpg?resize=768,713",
-      "ingredients": [
-        "200g dried flat rice noodles",
-        "1 tbsp vegetable or other neutral-tasting oil",
-        "1 onion finely sliced",
-        "1 carrot cut into matchsticks",
-        "200g long-stemmed broccoli trimmed and cut into 3cm pieces",
-        "2 garlic cloves finely sliced",
-        "1 red chilli finely sliced (deseeded, if you like)",
-        "1 tbsp dark soy sauce",
-        "1 tbsp light soy sauce",
-        "1½ tbsp sweet chilli sauce",
-        "1 lime zested and juiced",
-        "1 tbsp crispy chilli oil",
-        "2 tbsp cashews roughly chopped"
-      ],
-      "lastCheckedAt": "2026-12-08T20:08:51Z",
-      "method": [
-        "Cook the noodles following pack instructions, then drain and rinse under cold running water to prevent them sticking. Heat the oil in a large frying pan or wok over a medium-high heat and cook the onion, carrot and broccoli for 4-5 mins until starting to brown. Add the garlic and chilli, and cook for 1-2 mins more.",
-        "Mix the soy sauces, chilli sauce, lime zest and juice in small bowl, then add to the pan along with the noodles. Toss with tongs to coat everything, then serve topped with chilli oil and cashews, if you like."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Sweet & spicy broccoli noodles",
-      "totalMinutes": 25,
-      "url": "https://www.bbcgoodfood.com/recipes/sweet-spicy-broccoli-noodles",
-      "yield": "2"
-    },
-    "039864666196863b1e0e": {
-      "author": "Chelsie Collins",
-      "categories": [
-        "Dessert",
-        "Treat",
-        "Italian",
-        "1 of 5-a-day",
-        "200 kcal or less",
-        "4 servings",
-        "berry dessert",
-        "Chelsie Collins",
-        "Fruit ice",
-        "Iced dessert",
-        "Italian dessert",
-        "Over an hour",
-        "slushy",
-        "smooth granita",
-        "soft granita recipe",
-        "Strawberry dessert",
-        "Summer"
-      ],
-      "cookMinutes": 10,
-      "description": "This light frozen dessert is smooth and slushy, like those from the east of Italy - a perfect palate cleanser to finish a dinner party menu",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "039864666196863b1e0e",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/strawberry-mint-granita-474268a-scaled.jpg?resize=768,698",
-      "ingredients": [
-        "100g golden caster sugar",
-        "450g strawberries hulled and halved",
-        "8 mint leaves plus extra sprigs to serve"
-      ],
-      "lastCheckedAt": "2026-12-16T01:14:39Z",
-      "method": [
-        "Put the sugar and 100ml water in a medium saucepan over a low heat, and stir now and again until the sugar dissolves. Don’t let the syrup boil.",
-        "Meanwhile, tip the strawberries into a food processor and blend to a purée. Pour into the sugar syrup with the mint leaves and turn up the heat. Simmer for about 5 mins until the mixture thickens slightly. Once thickened, strain through a fine sieve to get rid of any seeds and leaves. Allow to cool for 15 mins.",
-        "Pour into a container and freeze for 1 hr, then rake the top layer with a fork and put back in the freezer. Repeat every hour for the next 4 hrs until the mix becomes a crystallised slush. Serve in glasses with a sprig of mint on top."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Strawberry & mint granita",
-      "totalMinutes": 20,
-      "url": "https://www.bbcgoodfood.com/recipes/strawberry-mint-granita",
-      "yield": "Makes 4"
-    },
-    "039a7b9b27116667b1ca": {
-      "categories": [],
-      "description": "",
-      "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
-      },
-      "extractionMethod": "pending",
-      "extractionStatus": "metadata",
-      "id": "039a7b9b27116667b1ca",
-      "image": "",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-15T13:11:54Z",
-      "lastError": "HTTP 429",
-      "method": [],
-      "publishedAt": "",
-      "sourceId": "easy-cheesy-vegetarian",
-      "sourceName": "Easy Cheesy Vegetarian",
-      "title": "Avocado Chickpea Salad",
-      "url": "https://www.easycheesyvegetarian.com/avocado-chickpea-salad"
     }
   },
   "schemaVersion": 2
