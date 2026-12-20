@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:54:48Z",
+  "generatedAt": "2026-12-20T10:59:15Z",
   "recipes": {
     "00000702d64ef070547f": {
       "author": "",
@@ -1549,6 +1549,61 @@
       "url": "https://www.bbcgoodfood.com/recipes/orange-blueberry-bircher",
       "yield": "2"
     },
+    "007c71b7f506cd979d8a": {
+      "author": "Good Food member",
+      "categories": [
+        "Dinner",
+        "Vegetable",
+        "Easy vegetarian",
+        "Madras",
+        "Vegetarian curry"
+      ],
+      "cookMinutes": null,
+      "description": "This recipe was submitted by Good Food member aurora_b12 and has not been tested by our team.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "007c71b7f506cd979d8a",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2026/08/GF-initials-logo-7beae11.jpg?resize=600,545",
+      "ingredients": [
+        "1 large onion finely chopped",
+        "2-3 garlic cloves finely chopped",
+        "1 thumb-sized piece ginger grated or finely chopped",
+        "splash groundnut/walnut/sunflower oil",
+        "1 medium sweet potato cubed",
+        "1 courgette halved and sliced",
+        "1 red pepper chopped into slices of similar size to courgette",
+        "2 medium sized tomatoes sliced into quarters",
+        "⅓ full bag of spinach",
+        "3-4 heaped tsp Madras curry paste",
+        "⅓ vegetable stock cube dissolved in ¼ pint water & residue from red pepper pan (top up dish with hot water as necessary when cooking)",
+        "1 tsp garam masala",
+        "cayenne pepper (only to add heat at end if you prefer hot)",
+        "spoon of mango chutney (if you want to add sweetness)",
+        "coriander chopped (optional)"
+      ],
+      "lastCheckedAt": "2026-12-20T10:52:04Z",
+      "method": [
+        "Put shallow casserole or deep frying pan on heat with splash of oil. When pan has heated, add onions to pan and let cook slowly for about 20 minutes until they first soften, then start to slightly caramelise and catch on the base. Keep an eye on them and stir occasionally. The idea is to bring out the sweetness in the onions to add flavour. While the onions are cooking put the sweet potato's on to steam for about 10 minutes or until they just start to soften. In a seperate pan fry the red pepper, initially with the lid on to soften them. When you think the onions are ready, add the garlic and ginger and cook the rawness out but don't let it burn.",
+        "Add the Madras curry paste to the pan with the onion/garlic/ginger and let it cook out a bit on a low heat. Then add the courgette and mix around so it gets coated in the paste. Then add the red pepper. Then the sweet potato.",
+        "Swirl around the hot water in the pan that the red pepper cooked in and add the stock cube to dissolve. Add to main pan. Add the chopped tomotoes. Top up with hot water if it looks too dry.",
+        "After about 10 minutes add the spinach in gradual handfuls. Let it bubble away on a low heat for about another 10 minutes or until it starts to thicken. Some of the smaller pieces of sweet potato should break down a bit and help to thicken the sauce.",
+        "When the sauce gets to a medium consistency, taste it and adjust the flavouring to your liking by adding garam masala, ceyenne, chutney, coriander etc. Serve with rice or nan bread."
+      ],
+      "prepMinutes": null,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Vegetable madras",
+      "totalMinutes": 40,
+      "url": "https://www.bbcgoodfood.com/recipes/vegetable-madras",
+      "yield": "2"
+    },
     "007da1df3449762577eb": {
       "author": "Minimalist Baker",
       "categories": [
@@ -2182,6 +2237,55 @@
       "title": "Vegan artichoke pasta - Lazy Cat Kitchen",
       "url": "https://www.lazycatkitchen.com/vegan-artichoke-pasta",
       "yield": "2-3"
+    },
+    "00913cc4f48ac0161a37": {
+      "author": "Good Food member",
+      "categories": [
+        "Afternoon tea",
+        "Dessert",
+        "Treat",
+        "Baking",
+        "Lemon cake",
+        "Lemon sponge"
+      ],
+      "cookMinutes": null,
+      "description": "This recipe was submitted by Good Food member k_allen18 and has not been tested by our team.",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "00913cc4f48ac0161a37",
+      "image": "https://images.immediate.co.uk/production/volatile/sites/30/2026/08/GF-initials-logo-fd2da7c.jpg?resize=600,545",
+      "ingredients": [
+        "175g butter softened",
+        "175g caster sugar",
+        "3 eggs",
+        "175g self-raising flour",
+        "2 lemons",
+        "½ lemon",
+        "200g icing sugar",
+        "100g unsalted butter softened"
+      ],
+      "lastCheckedAt": "2026-12-20T10:52:04Z",
+      "method": [
+        "Preheat the oven to 180C/Gas 4. Grease two 20cm/8 inch round sandwich tins and line with non-stick baking paper.",
+        "Place the butter and sugar in a bowl and cream together until thick and pale. Beat the 3 eggs and add to the bowl, then sift in the flour gradually. Finely grate the zest from the 2 lemons into the bowl, and squeeze 1 tbsp lemon juice and add.",
+        "Beat together for about 2 minutes, until the mixture is light and fluffy. Spoon into the tins and spread level. Bake for 30-35 minutes or until firm and golden, and leave to cool in the tins for 10 minutes. Then turn out onto a wire rack and leave until completely cooled.",
+        "To make the icing, beat the butter with the icing sugar until light and fluffy, and squeeze 1 tbsp lemon juice into the mixture.",
+        "Spread the icing over the top of each cake using a palette knife, and sandwich together."
+      ],
+      "prepMinutes": null,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Easy lemon cake",
+      "totalMinutes": 50,
+      "url": "https://www.bbcgoodfood.com/recipes/easy-lemon-cake",
+      "yield": "8"
     },
     "009352493a9dc9c295e2": {
       "author": "Minimalist Baker",
@@ -4962,6 +5066,61 @@
       "url": "https://minimalistbaker.com/vegan-chorizo-breakfast-tacos",
       "yield": "10 10 (Tacos)"
     },
+    "01576bf8f389e876b02c": {
+      "author": "Good Food member",
+      "categories": [
+        "Snack",
+        "Treat",
+        "Almond biscuit",
+        "Baking",
+        "Biscotti",
+        "Edible gift"
+      ],
+      "cookMinutes": null,
+      "description": "This recipe was submitted by a Good Food member and has not been tested by our team.",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "01576bf8f389e876b02c",
+      "image": "https://images.immediate.co.uk/production/volatile/sites/30/2026/08/Almond-biscotti-b7c8fef.jpeg?resize=328,298",
+      "ingredients": [
+        "150g blanched, whole almonds (buy toasted or toast your own)",
+        "1 tsp baking powder",
+        "¼ tsp salt",
+        "285g plain flour",
+        "150g granulated white sugar",
+        "3 large eggs",
+        "1 tsp vanilla extract",
+        "1 tsp almond extract"
+      ],
+      "lastCheckedAt": "2026-12-20T10:52:04Z",
+      "method": [
+        "To toast almonds if needed: Heat oven to 180C/160C Fan/Gas 4 and lay on a baking tray and bake until lightly browned (around 10 mins).",
+        "Turn oven down to 150C/130C Fan/Gas 2.",
+        "Combine flour, sugar, baking powder and salt in a large bowl.",
+        "Beat the eggs, vanilla extract and almond extract in a separate bowl and add half the egg mixture to the dry ingredients. Stir in the almonds and then add remaining egg mixture.",
+        "As the mixture starts to form a dough, use well-floured hands to mould into a ball. It's quite sticky!",
+        "Mould dough into two logs with your hands about 20cm long by 3cm wide (approx) and lay on a baking tray covered with parchment. Leave some spreading room between the two logs.",
+        "Bake for 40 mins until firm. Remove from oven and cool for 10-15 mins.",
+        "Cut each log into slices of about 1.5 - 2cm on the diagonal and lay each slice on its side on the baking tray.",
+        "Bake for another 10 mins and then turn and bake the other side for 10 mins.",
+        "Remove from the oven and cool.",
+        "Store in an air-tight container."
+      ],
+      "prepMinutes": null,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Almond biscotti",
+      "totalMinutes": 80,
+      "url": "https://www.bbcgoodfood.com/recipes/almond-biscotti",
+      "yield": ""
+    },
     "0159188fa7cb1d7a759b": {
       "author": "",
       "categories": [
@@ -6934,6 +7093,52 @@
       "title": "Next level cheese soufflé",
       "totalMinutes": 55,
       "url": "https://www.bbcgoodfood.com/recipes/next-level-cheese-souffle",
+      "yield": "4"
+    },
+    "01ff3ff21ebd77c006ae": {
+      "author": "Good Food member",
+      "categories": [
+        "Lunch",
+        "Soup",
+        "Starter",
+        "Red pepper",
+        "Tomato soup"
+      ],
+      "cookMinutes": null,
+      "description": "This recipe was submitted by Good Food member blackethouse and has not been tested by our team.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "partial",
+      "id": "01ff3ff21ebd77c006ae",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2026/08/Roast-red-pepper-and-tomato-soup-a6d7f6f.jpeg?resize=328,298",
+      "ingredients": [
+        "3 deep red peppers halved & de-seeded",
+        "1 white onion unpeeled & halved",
+        "4 garlic cloves unpeeled",
+        "2 celery sticks sliced & chopped",
+        "500g plum tomatoes",
+        "450ml vegetable stock",
+        "2 tbsp olive oil",
+        "2 tbsp tomato purée",
+        "1 tbsp sundried tomato paste",
+        "1 tsp flaked chilli",
+        "25g butter",
+        "salt & coarsely ground black pepper"
+      ],
+      "lastCheckedAt": "2026-12-20T10:52:04Z",
+      "method": [],
+      "prepMinutes": null,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Roast red pepper & tomato soup",
+      "totalMinutes": 60,
+      "url": "https://www.bbcgoodfood.com/recipes/roast-red-pepper-tomato-soup",
       "yield": "4"
     },
     "020b406bbf21db5a8c2d": {
@@ -11117,6 +11322,73 @@
       "url": "https://www.bbcgoodfood.com/recipes/taiwanese-bah-tzang",
       "yield": "Makes 10"
     },
+    "02da4f713d25a81796f7": {
+      "author": "Good Food team",
+      "categories": [
+        "Afternoon tea",
+        "Lunch",
+        "Side dish",
+        "Snack",
+        "Mediterranean",
+        "Josh Eagleton",
+        "200 kcal or less",
+        "Bread",
+        "Buttermilk",
+        "Gluten free",
+        "Gluten free bread",
+        "Gluten-free baking powder",
+        "Gluten-free white flour",
+        "Good Food",
+        "Home baking",
+        "Med bread",
+        "No yeast bread",
+        "Over an hour",
+        "Parmesan",
+        "Quick make bread",
+        "Recipes for coeliacs",
+        "Salt",
+        "Sundried tomato",
+        "Sundried tomatoes",
+        "Tomato purée",
+        "Wheat free bread"
+      ],
+      "cookMinutes": 60,
+      "description": "A quick, gluten-free bread recipe - no need for yeast, ready in under an hour",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "02da4f713d25a81796f7",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1273643_8-3fbc534.jpg?resize=440,400",
+      "ingredients": [
+        "200g gluten-free white flour",
+        "1 tsp salt",
+        "3 tsp gluten-free baking powder",
+        "284ml buttermilk (or same amount of whole milk with a squeeze of lemon juice)",
+        "3 eggs",
+        "1 tsp tomato purée",
+        "2 tbsp olive oil",
+        "50g sundried tomatoes in oil (about 6-8), coarsely chopped",
+        "25g parmesan (or vegetarian parmazano), grated"
+      ],
+      "lastCheckedAt": "2026-12-20T10:52:04Z",
+      "method": [
+        "Heat oven to 180C/fan 160C/gas 4. Mix the flour, salt and baking powder in a large bowl. In a separate bowl, whisk together the buttermilk, eggs, tomato purée and oil. Fold the wet ingredients into the dry, then add the sundried tomatoes and half the Parmesan.",
+        "Grease a 900g loaf tin and pour in the mixture. Sprinkle the remaining Parmesan on top and bake for 50-60 mins until a skewer inserted into the middle comes out clean. Turn out onto a wire rack to cool."
+      ],
+      "prepMinutes": 15,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Gluten-free sundried tomato bread",
+      "totalMinutes": 75,
+      "url": "https://www.bbcgoodfood.com/recipes/gluten-free-sundried-tomato-bread",
+      "yield": "Makes 1 loaf"
+    },
     "02da672c014c8ecc5ca1": {
       "author": "Good Food team",
       "categories": [
@@ -11636,6 +11908,70 @@
       "totalMinutes": 25,
       "url": "https://minimalistbaker.com/the-best-damn-vegan-biscuits",
       "yield": "7 7 (biscuits)"
+    },
+    "02e6ac9c9db4c1b14804": {
+      "author": "Barney Desmazery",
+      "categories": [
+        "Main course",
+        "British",
+        "1 of 5-a-day",
+        "400 kcal or less",
+        "Barney Desmazery",
+        "BBQ",
+        "Feed a crowd",
+        "Folate",
+        "For a crowd",
+        "Garden party",
+        "Mains",
+        "Over an hour",
+        "Pork recipes",
+        "Slow-cook",
+        "Summer"
+      ],
+      "cookMinutes": 120,
+      "description": "Butterflying a boneless leg of pork helps it to cook quicker. Serve with fennel, peppers, courgettes and spring onions charred to perfection",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "02e6ac9c9db4c1b14804",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/porkshoulder-81b1964.jpg?resize=440,400",
+      "ingredients": [
+        "handful bay leaves",
+        "handful rosemary sprigs",
+        "handful thyme sprigs",
+        "4 garlic cloves",
+        "3 tbsp olive oil",
+        "4 tbsp cider vinegar",
+        "2-3kg boneless, skinless pork leg, butterflied into 1 piece",
+        "handful parsley leaves, chopped",
+        "2 fennel bulbs cut into wedges, fronds picked and kept separate",
+        "bunch spring onions green parts finely sliced and kept separate, whites trimmed but left whole",
+        "1 red pepper deseeded and cut into large chunks",
+        "1 yellow pepper deseeded and cut into large chunks",
+        "3 courgettes cut on an angle into long slices",
+        "2 tbsp olive oil",
+        "juice ½ lemon"
+      ],
+      "lastCheckedAt": "2026-12-20T10:52:04Z",
+      "method": [
+        "Using a pestle and mortar, bash and bruise the bay, rosemary and thyme with the garlic, olive oil and 1 tbsp of the vinegar, plus some seasoning. Smear the mixture all over the meat to marinate. Can be done up to 24 hrs ahead.",
+        "Set aside the fennel fronds and sliced spring onions, and toss the rest of the vegetables in 1 tbsp of the olive oil and some seasoning. Build your barbecue so that there is a higher pile of coals on one side and a lower pile on the other. Light the barbecue and, when the coals are ashen, grill the vegetables (be careful that the spring onions do not fall through the bars) until lightly charred and wilted. Scoop them into a dish and dress with the rest of the olive oil and the lemon juice, then scatter with the fennel fronds and sliced spring onions, and set aside.",
+        "Now cook the pork. It needs to sizzle for 1 hr over a fairly low heat – the coals should be grey but, to ensure they don’t go out halfway through cooking, you may need to keep adding occasional coals. Lay the pork on the coolest side of the barbecue, fat-side down, and brown for about 20 mins until well charred (if you have a kettle barbecue, cover with the lid). Use tongs to flip the meat and continue to cook slowly for about 1 hr more, turning and moving the meat occasionally, until the thickest part is very firm when prodded, or when the juices show no sign of pink when pierced with a skewer. If you have a digital cooking thermometer, it should read 65C or more when inserted in the thickest part. (If the pork is organic, it’s fine if it’s a tiny bit pink, but you certainly don’t want it raw.)",
+        "When the pork is cooked, place on a dish, scatter with parsley, drizzle over the rest of the vinegar and leave to rest somewhere warm for 15 mins. Carve the pork into thin slices on a board and serve with the just warm vegetables and vinegary resting juices."
+      ],
+      "prepMinutes": 30,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Barbecued leg of pork with grilled summer vegetables",
+      "totalMinutes": 150,
+      "url": "https://www.bbcgoodfood.com/recipes/barbecued-leg-pork-grilled-summer-vegetables",
+      "yield": "10"
     },
     "02e85bdef3cca433db4f": {
       "author": "Tom Kerridge",
@@ -13093,344 +13429,6 @@
       "totalMinutes": 25,
       "url": "https://www.bbcgoodfood.com/recipes/lemon-fennel-prawn-pizza",
       "yield": "Makes 2 pizzas (serves 4)"
-    },
-    "03557fc6a77d69c084cc": {
-      "author": "Minimalist Baker",
-      "categories": [
-        "Entrée",
-        "Salad",
-        "Side",
-        "Dairy-Free (optional)",
-        "Gluten-Free (optional)",
-        "Vegan (optional)",
-        "chickpea kale salad",
-        "kale and chickpea salad",
-        "kale and quinoa salad",
-        "kale chickpea salad",
-        "kale salad",
-        "lemon kale salad",
-        "quinoa and kale salad",
-        "quinoa kale salad",
-        "summer kale salad"
-      ],
-      "cookMinutes": 20,
-      "description": "Not your average kale salad! This deli-worthy quinoa kale salad is made in just 30 minutes with 10 ingredients. It’s sweet and tangy, lemony, crunchy, and packed with wholesome ingredients!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "03557fc6a77d69c084cc",
-      "image": "https://minimalistbaker.com/wp-content/uploads/2025/03/Crispy-Chickpea-Quinoa-Kale-Salad-8-SQUARE.jpg",
-      "ingredients": [
-        "1/4 cup chopped sun-dried tomatoes ((or kalamata olives))",
-        "1 ½ cups cooked quinoa",
-        "4 cups loosely packed chopped kale ((1 small bundle yields ~4 cups or 100 g))",
-        "1/4 cup sunflower seeds ((we like roasted unsalted))",
-        "1/4 cup goat cheese crumbles",
-        "1 (15 oz.) can chickpeas, drained and rinsed",
-        "1 ½ Tbsp olive oil (or avocado oil)",
-        "1/4 tsp each sea salt and black pepper",
-        "2 cups day old sturdy bread, torn into ~1-inch pieces",
-        "1 tsp avocado oil ((or olive oil))",
-        "1 healthy pinch each sea salt and black pepper",
-        "2-3 Tbsp lemon juice ((freshly squeezed))",
-        "2 Tbsp olive oil",
-        "1-1 ½ Tbsp maple syrup",
-        "1/2 tsp Dijon mustard",
-        "1 pinch each sea salt and black pepper"
-      ],
-      "lastCheckedAt": "2026-12-15T13:16:58Z",
-      "method": [
-        "Preheat the oven to 425 degrees F (218 C) and line a large baking sheet with parchment paper. If using sun-dried tomatoes that are hard/dry, soak in hot water for 5-10 minutes, then drain.",
-        "Meanwhile, if you don’t already have cooked quinoa, prepare at this time (stovetop directions follow, or you can make it in the Instant Pot). In a small saucepan, combine 1/2 cup dry quinoa and 1 cup water (1/2 cup dry quinoa yields ~1 ½ cups cooked // adjust amount if altering default number of servings). Bring to a boil over medium-high heat. Once boiling, reduce heat to a simmer, cover, and continue cooking for ~15-18 minutes or until the water is absorbed and the quinoa is fluffy (the little curly “tails” of the quinoa should be visible). Remove from the heat and set aside (covered) while you make the salad. The quinoa will get even fluffier as it sits!",
-        "Add drained, rinsed, and thoroughly dried chickpeas to the baking sheet (scoot to one side if you plan to make the croutons). Then toss with oil, salt, and pepper.",
-        "Bake for 15-20 minutes or until slightly crispy and golden brown. If making the croutons, add the bread to the other half of the baking sheet around the 8-minute mark and toss with oil, salt, and pepper. Croutons should bake for a total of 7-10 minutes, or until slightly browned and crusty. Remove the pan from the oven and set aside (both croutons and chickpeas will get crispier as they cool).",
-        "To a large mixing bowl, combine the lemon juice, olive oil, maple syrup, Dijon, salt, and pepper. Whisk to combine. Taste and adjust flavors as needed, adding more lemon for tartness, maple syrup for sweetness, and salt and/or pepper for flavor. Next add the chopped kale and massage it in the dressing for a few minutes to soften the kale and remove some bitterness.",
-        "Add the cooked quinoa, sun dried tomatoes or kalamata olives, sunflower seeds, and goat cheese (optional). Toss to combine. Once the chickpeas and croutons (optional) have cooled slightly, add them to the salad and stir to distribute. Enjoy!",
-        "Store leftovers refrigerated in an airtight container for up to 2 days. If not consuming the salad immediately, we suggest storing the chickpeas and croutons separately at room temperature until just before serving to help maintain their crispiness."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "minimalist-baker",
-      "sourceName": "Minimalist Baker",
-      "title": "Lemony Quinoa Kale Salad with Crispy Chickpeas",
-      "totalMinutes": 30,
-      "url": "https://minimalistbaker.com/lemony-quinoa-kale-salad-with-chickpeas",
-      "yield": "3 3 (entrée servings // or double as a side)"
-    },
-    "0358c3c194d3b2ff060c": {
-      "author": "Lucy Cottle",
-      "categories": [
-        "Dessert",
-        "chocolate layer cake",
-        "Dark chocolate",
-        "Easter cakes",
-        "Layer cake",
-        "Malteser"
-      ],
-      "cookMinutes": 30,
-      "description": "Need a showstopping layer cake? This sandwiches rich, malty soured cream ganache between tiers of chocolate sponge, topped with Maltesers®",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0358c3c194d3b2ff060c",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/02/Sour-cream-malteser-cake-8164f8f.jpg?resize=768,845",
-      "ingredients": [
-        "100ml sunflower oil plus extra for the tins",
-        "120g unsalted butter cut into cubes",
-        "400g plain flour",
-        "2 tsp baking powder",
-        "2 tsp bicarbonate of soda",
-        "80g cocoa powder",
-        "60g malt powder",
-        "400g granulated sugar",
-        "4 eggs beaten",
-        "260g soured cream",
-        "2 tsp vanilla extract",
-        "ice cream or extra soured cream, to serve (optional)",
-        "200g dark chocolate roughly chopped",
-        "300g soured cream",
-        "175ml double cream",
-        "2 tsp vanilla extract",
-        "14g malt powder plus extra to decorate",
-        "2 tbsp maple syrup",
-        "158g Maltesers® some lightly crushed"
-      ],
-      "lastCheckedAt": "2026-12-08T19:43:07Z",
-      "method": [
-        "Heat the oven to 190C/170C fan/gas 5 and put the kettle to boil. Oil four 20cm cake tins and line with baking parchment (alternatively, you can bake the sponges in batches if you only have two tins). Melt the butter in a small saucepan over a low heat, and continue to cook until foaming and the milk solids have turned golden brown, about 3-4 mins (watch closely so it doesn't burn). Once the butter smells nutty, remove from the heat and set aside until cooled slightly.",
-        "Combine the flour, baking powder, bicarbonate of soda and 1 tsp fine salt in a large bowl. Sift the cocoa powder into a separate bowl, then stir in the malt powder and sugar. Combine the eggs, soured cream, oil and vanilla extract in a jug. Slowly pour the wet ingredients into the cocoa mixture, whisking until smooth. Add the browned butter and mix again. Tip the chocolate mixture into the flour mixture, and mix until smooth and lump-free. Slowly pour 340ml boiled water from the kettle into the cake mixture, whisking until you have a smooth, glossy, slightly runny batter. Divide the batter equally between the tins and bake for 25-27 mins, or until a skewer inserted into the middle of each comes out clean. Leave to cool completely on a wire rack. (If reusing the tins, leave the cakes to cool in the tins for 15 mins, then turn out onto the wire rack before repeating the process.)",
-        "Meanwhile, make the ganache by melting the dark chocolate in a heatproof bowl set over a pan of simmering water, or in the microwave in short bursts. Add the soured cream to the bowl (keeping it over the heat), and mix until combined and glossy. Remove from the heat and leave to cool slightly.",
-        "In a separate mixing bowl, whip the double cream, vanilla extract, malt powder, maple syrup and salt to very soft peaks. Stir through the cooled sour cream and chocolate followed by half of the Maltesers®. Put one sponge on a serving plate or cake stand, spread over a quarter of the ganache, then top with a second sponge. Repeat with the remaining ganache and sponges, then top with the remaining Maltesers and a sprinkling of extra malt powder, if you like. Will keep chilled for up to three days."
-      ],
-      "prepMinutes": 40,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Maltesers® cake",
-      "totalMinutes": 70,
-      "url": "https://www.bbcgoodfood.com/recipes/maltesers-cake",
-      "yield": "16"
-    },
-    "035a349b028d4e2ccae6": {
-      "author": "Samuel Goldsmith",
-      "categories": [
-        "Side dish",
-        "British",
-        "air fryer",
-        "Sunday roast accompaniments",
-        "Sunday roast side dish",
-        "Yorkshire puddings"
-      ],
-      "cookMinutes": 25,
-      "description": "Dig out your air-fryer to make some golden and crispy yorkshire puddings – you can do more than you think with this energy-efficient gadget",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "035a349b028d4e2ccae6",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/02/Air-fryer-Yorkshire-puddings-c56d28f.jpg?resize=768,713",
-      "ingredients": [
-        "2 tsp sunflower or vegetable oil",
-        "70g plain flour",
-        "2 eggs",
-        "100ml milk"
-      ],
-      "lastCheckedAt": "2026-12-09T07:31:07Z",
-      "method": [
-        "Heat the air-fryer to 180C. Drizzle around ½ tsp oil into each of four heatproof pudding moulds and put in the air-fryer for 5 mins until the oil is very hot.",
-        "Meanwhile, tip the flour into a large jug, then whisk in the eggs. Pour in the milk (if you’re using your only jug, then you can weigh it as 103g milk). Whisk until smooth, then season well and mix again.",
-        "Pour a quarter of the batter into each mould and cook for 10-12 mins until puffed up and golden. Using a knife and fork or two spoons, flip and cook for a further 3-5 mins until golden and cooked through."
-      ],
-      "prepMinutes": 5,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Air-fryer yorkshire puddings",
-      "totalMinutes": 30,
-      "url": "https://www.bbcgoodfood.com/recipes/air-fryer-yorkshire-puddings",
-      "yield": "4"
-    },
-    "035de11dac2f27092898": {
-      "author": "Sara Buenfeld",
-      "categories": [
-        "Dinner",
-        "Main course",
-        "Supper",
-        "4 of 5-a-day",
-        "Cottage pie",
-        "Family friendly",
-        "Fibre",
-        "Freezable",
-        "Gluten free",
-        "Iron",
-        "Low calorie",
-        "Low fat",
-        "Mash",
-        "Pie",
-        "Sara Buenfeld",
-        "Vit C"
-      ],
-      "cookMinutes": 40,
-      "description": "This pie is loosely based on the flavours of an American sloppy joe, but we've topped it with mash as an alternative to the traditional cottage pie",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "035de11dac2f27092898",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/spicy-pies-75955b0.jpg?resize=440,400",
-      "ingredients": [
-        "1kg sweet potatoes peeled and cut into large chunks",
-        "2 tbsp milk",
-        "50g mature cheddar finely grated",
-        "1 tbsp rapeseed oil",
-        "2 onions halved and sliced",
-        "500g lean beef mince (5% fat)",
-        "1 tbsp smoked paprika plus extra for sprinkling",
-        "1 tbsp ground cumin",
-        "1 tbsp ground coriander",
-        "1 tbsp mild chilli powder",
-        "1 tbsp vegetable bouillon powder",
-        "400g can black-eyed beans",
-        "400g can chopped tomatoes",
-        "1large green pepper diced",
-        "326g can of sweetcorn in water",
-        "broccoli or salad, to serve (optional)",
-        "broccoli"
-      ],
-      "lastCheckedAt": "2026-12-14T22:43:12Z",
-      "method": [
-        "Boil the sweet potato for 15 mins or until tender, taking care not to overcook.",
-        "Meanwhile, heat the oil in a large, deep, non-stick frying pan. Add the onions, cover and cook for 8 mins or until softened and starting to colour. Stir in the mince, breaking it up with a wooden spoon until browned. Stir in all the spices and bouillon, then add the beans with their liquid, the tomatoes and pepper. Cover and simmer for 20 mins. Stir in the corn with its liquid, season and take off the heat.",
-        "While the mince cooks, mash the potatoes with the milk to make a stiff mash. Spoon the mince into six individual pie dishes, top each with some mash, then sprinkle over the cheese and a little paprika.",
-        "The pies can now be frozen. If eating straight away, put under a hot grill until piping hot and the cheese is melted. To cook from frozen, thaw completely, then reheat in the oven on a baking tray at 180C/160C fan/ gas 4 for 30-40 mins or until piping hot throughout. Serve with broccoli or a salad, if you like, which will take you to all 5 of your 5-a-day."
-      ],
-      "prepMinutes": 20,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Spicy pies with sweet potato mash",
-      "totalMinutes": 60,
-      "url": "https://www.bbcgoodfood.com/recipes/spicy-pies-sweet-potato-mash",
-      "yield": "6"
-    },
-    "036107070c8424501c1e": {
-      "author": "Sara Buenfeld",
-      "categories": [
-        "Lunch",
-        "broccoli soup",
-        "Cheese scones",
-        "goodhealth",
-        "healthy diet plan",
-        "Healthy soup",
-        "Winter soup"
-      ],
-      "cookMinutes": 30,
-      "description": "Support good gut health and digestion with brassica vegetables, like broccoli. Serve a bowl of broccoli goodness with cheesy scones using this recipe",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "036107070c8424501c1e",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2021/12/Broccoli-soup-cb4450d.jpg?resize=768,713",
-      "ingredients": [
-        "375g leeks thinly sliced",
-        "400g potatoes peeled and cut into medium chunks",
-        "2 garlic cloves chopped",
-        "2 tsp vegetable bouillon powder",
-        "340g broccoli roughly chopped",
-        "250ml milk",
-        "165g plain wholemeal flour",
-        "1 tsp baking powder",
-        "20g parmesan or vegetarian alternative, finely grated",
-        "1 tsp mustard powder",
-        "100ml milk",
-        "½ tbsp olive oil",
-        "65g soft goat's cheese",
-        "4 tomatoes sliced, to serve"
-      ],
-      "lastCheckedAt": "2026-12-09T09:35:06Z",
-      "method": [
-        "Tip the leeks, potatoes and garlic into a large pan with the bouillon. Pour over 800ml boiling water, stir well, cover and simmer for 15 mins.",
-        "Add the broccoli to the pan, then cover and cook for 5 mins more until just tender. Blitz with a hand blender until smooth, then pour in the milk and blitz again. Add a little stock if the soup looks too thick.",
-        "To make the scones, heat the oven to 220C/200C fan/gas 7 and line a baking tray with baking parchment. Put the flour and baking powder in a bowl with the all but 1 tbsp of the parmesan and all the mustard powder. Gradually add the milk and oil, stirring with a cutlery knife until the mixture comes together. Shape into a log, about 16cm long and 6cm wide, and press the remaining parmesan on top. Cut in half along the length, then halve each of those pieces again to create four wedge-like scones. Arrange the scones on the tray and bake for 10-12 mins until golden.",
-        "If you're following the Healthy Diet Plan, reserve two of the scones for another day. Will keep covered for up to three days. Halve the remaining two and top with half the goat’s cheese and half the tomato. Ladle half the soup into two bowls and serve with the scones. The remaining soup will keep chilled for up to three days."
-      ],
-      "prepMinutes": 20,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Leek & broccoli soup with cheesy scones",
-      "totalMinutes": 50,
-      "url": "https://www.bbcgoodfood.com/recipes/leek-broccoli-soup-with-cheesy-scones",
-      "yield": "Serves 4 (2 people over 2 days)"
-    },
-    "036290f56475cf964186": {
-      "author": "Minimalist Baker",
-      "categories": [
-        "Dessert",
-        "Gluten-Free",
-        "Vegan",
-        "carob bars"
-      ],
-      "cookMinutes": null,
-      "description": "Easy-to-make, 6-ingredient coconut carob bars made without sugar or sweetener! A nutrient-rich, high-fat low-sugar treat with rich chocolate flavor.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "036290f56475cf964186",
-      "image": "https://minimalistbaker.com/wp-content/uploads/2017/12/Coconut-Carob-Bars-SQUARE.jpg",
-      "ingredients": [
-        "1/2 cup coconut butter",
-        "3 Tbsp coconut oil ((melted))",
-        "4 Tbsp toasted carob powder",
-        "1 1/2 Tbsp maca powder",
-        "1-2 Tbsp coconut flour ((for thickening // or sub almond flour))",
-        "1 healthy pinch sea salt",
-        "1/2 tsp vanilla extract",
-        "Stevia* ((optional // to taste // I didn't find it necessary))"
-      ],
-      "lastCheckedAt": "2026-12-13T20:05:40Z",
-      "method": [
-        "Add all ingredients to a food processor and blend to combine until completely smooth, scraping down sides as needed.",
-        "Taste and adjust flavor as needed, adding more carob powder for \"chocolate\" flavor or sweetness, maca powder for caramel flavor, salt for saltiness, vanilla for vanilla flavor, or coconut butter for creaminess. If it appears too liquidy, add an additional 1 Tbsp (9 g // as recipe is written // adjust if altering batch size) coconut flour. You're looking for a pourable liquid, but not too watery.",
-        "Pour into cupcake liner molds, a lined loaf pan, or silicone chocolate molds like these or these, and let cool until firm. Depending on the temperature of your home, they may solidify at room temperature. If not, carefully transfer to the refrigerator until firm. Then remove from molds and enjoy. Because coconut butter chilled has some texture, don't be worried if the tops of your bars have a bit of ridging to them - that's totally normal!",
-        "Store in a sealed container in the refrigerator up to 2 weeks or in the freezer for 1 month or longer. Let thaw slightly before enjoying for best texture."
-      ],
-      "prepMinutes": 30,
-      "publishedAt": "",
-      "sourceId": "minimalist-baker",
-      "sourceName": "Minimalist Baker",
-      "title": "Sugar-Free Coconut Carob Bars",
-      "totalMinutes": 30,
-      "url": "https://minimalistbaker.com/sugar-free-coconut-carob-bars",
-      "yield": "12 12 (bars)"
     }
   },
   "schemaVersion": 2
