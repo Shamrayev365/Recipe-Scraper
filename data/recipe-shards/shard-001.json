@@ -1,6 +1,220 @@
 {
-  "generatedAt": "2026-12-21T13:08:38Z",
+  "generatedAt": "2026-12-22T12:50:22Z",
   "recipes": {
+    "03300ce0cd15913dc10b": {
+      "author": "Minimalist Baker",
+      "categories": [
+        "Entrée",
+        "Gluten-Free",
+        "Thai-Inspired",
+        "Vegan",
+        "pad thai"
+      ],
+      "cookMinutes": 15,
+      "description": "Amazing noodle-free Pad Thai with rainbow vegetables and a spicy-sweet almond butter sauce. Just 30 minutes required and SO versatile!",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "03300ce0cd15913dc10b",
+      "image": "https://minimalistbaker.com/wp-content/uploads/2017/07/NOODLE-FREE-PAD-THAI-SQUARE.jpg",
+      "ingredients": [
+        "1/2 cup extra-firm tofu ((excess liquid pressed out, crumbled with a fork))",
+        "1 Tbsp coconut aminos ((or tamari or soy sauce if not GF))",
+        "1 tsp chili garlic sauce ((or 1/8 tsp red pepper flake as original recipe is written))",
+        "1/4 tsp ground turmeric ((optional))",
+        "2 ½ Tbsp nut butter ((almond butter, peanut butter, sunflower seed butter, etc.))",
+        "3 Tbsp lime juice",
+        "3 ½ Tbsp coconut aminos ((or sub tamari or soy sauce if not GF // plus more to taste))",
+        "1/2 tsp red pepper flake ((or sub 1 tsp chili garlic sauce- Huy Fong Foods brand))",
+        "1 ½ Tbsp maple syrup ((12 g coconut sugar // plus more to taste))",
+        "1 Tbsp sesame oil ((sub water or omit if low/no-fat))",
+        "1 medium serrano pepper ((seeds + stem removed, thinly sliced // omit for less heat))",
+        "1 small bundle green onions ((ends removed + thinly sliced))",
+        "1 ½ cups thinly sliced red cabbage",
+        "1 medium red bell pepper ((cored and thinly sliced lengthwise))",
+        "2 Tbsp coconut aminos ((or tamari or soy sauce if not gluten free // DIVIDED))",
+        "4-5 large carrots ((peeled and ribboned with a vegetable peeler // ~4 cups packed))",
+        "6 leaves collard greens ((large stems removed, stacked + thinly sliced // ~2 cups packed))",
+        "1/2 tsp freshly grated ginger ((optional // or 1/4 tsp ground ginger as original recipe is written))",
+        "1/2 tsp freshly grated turmeric ((optional // or 1/4 tsp ground turmeric))",
+        "Fresh cilantro",
+        "Crushed peanuts / peanut sauce",
+        "Red pepper flake"
+      ],
+      "lastCheckedAt": "2026-12-14T22:49:48Z",
+      "method": [
+        "If serving with tofu: Add tofu to a small mixing bowl and season with coconut aminos, chili garlic sauce (or pepper flake), and turmeric (optional). Stir and set aside.",
+        "Add all sauce ingredients to a small mixing bowl and whisk to combine. Taste and adjust flavor as needed, adding more lime juice for acidity, coconut aminos for saltiness, red pepper flake or chili sauce for heat, or maple syrup for sweetness. Set aside.",
+        "Heat a large skillet over medium heat. Once hot, add oil (or water), pepper, onions, cabbage, bell pepper, and half of the coconut aminos for veggies (1 Tbsp as original recipe is written). Cook for 3 minutes, stirring/tossing frequently.",
+        "Add tofu to a corner of the pan and sauté until slightly browned, stirring frequently - about 3-5 minutes.",
+        "Add carrots and collard greens and remaining half of the coconut aminos for the veggies (1 Tbsp as original recipe is written) and stir. Sauté for 2 minutes. Then add Pad Thai sauce and freshly grated ginger and turmeric (optional).",
+        "Sauté over medium heat until warmed through and collards are slightly wilted - about 3 minutes - stirring frequently.",
+        "Taste and adjust flavor of dish as needed, adding more maple syrup for sweetness, red pepper flake or chili garlic for heat, coconut aminos for saltiness, or lime juice for acidity.",
+        "Divide between serving plates and enjoy. Serve as is or with peanut sauce, crushed peanuts, cilantro, and lime wedges. Serves 2 as an entrée or 4 as a side."
+      ],
+      "prepMinutes": 15,
+      "publishedAt": "",
+      "sourceId": "minimalist-baker",
+      "sourceName": "Minimalist Baker",
+      "title": "Noodle-Free Pad Thai (30 Minutes!)",
+      "totalMinutes": 30,
+      "url": "https://minimalistbaker.com/noodle-free-pad-thai-30-minutes",
+      "yield": "4 4 (2 as an entrée, 4 as a side)"
+    },
+    "0330a07addf19811cf3c": {
+      "author": "Miriam Nice",
+      "categories": [
+        "Cocktails",
+        "Dinner",
+        "alcohol free drinks",
+        "Champagne",
+        "Christmas",
+        "Fizz",
+        "Miriam Nice",
+        "Mocktail",
+        "New Year",
+        "Party",
+        "Prosecco"
+      ],
+      "cookMinutes": 15,
+      "description": "Make a fun and fizzy mocktail for teetotal party guests. The flavours of pear, apricots, honey, lemon and rosemary make the delicious base syrup",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0330a07addf19811cf3c",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/faux-fizz-86b98d7.jpg?resize=440,400",
+      "ingredients": [
+        "2 tsp apple cider vinegar",
+        "sparkling water to top up",
+        "1 sliced pear",
+        "4 dried apricots",
+        "75g golden caster sugar",
+        "25g honey",
+        "1 sprig rosemary plus extra to garnish (optional)",
+        "1 strip lemon zest"
+      ],
+      "lastCheckedAt": "2026-12-10T20:55:06Z",
+      "method": [
+        "To make the base syrup, put the sliced pear, dried apricots, golden caster sugar, honey, sprig of rosemary and a strip of lemon zest in a saucepan with 100ml water. Heat for 10 mins or until the sugar has dissolved and the pear is very soft, then leave to cool completely.",
+        "Strain the syrup into a jug, add the apple cider vinegar and chill in the fridge for at least 30 mins. Pour about 25ml of the syrup into a champagne flute and top with cold sparkling water. Garnish with a rosemary sprig, if you like."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Faux fizz",
+      "totalMinutes": 25,
+      "url": "https://www.bbcgoodfood.com/recipes/faux-fizz",
+      "yield": "1 (syrup makes enough for 3)"
+    },
+    "0330d7ea8b0498d8ce64": {
+      "author": "",
+      "categories": [
+        "Sauces",
+        "Italian",
+        "homemade pasta sauce",
+        "pomodoro sauce",
+        "pomodoro sauce recipe"
+      ],
+      "cookMinutes": 30,
+      "description": "This homemade pomodoro sauce recipe takes a short list of simple ingredients and transforms them into a fresh, vibrant pasta sauce. So easy!",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "0330d7ea8b0498d8ce64",
+      "image": "https://jessicainthekitchen.com/wp-content/uploads/2024/09/Pomodoro-Sauce-11.jpg",
+      "ingredients": [
+        "2 pounds ripe fresh tomatoes (Roma or vine-ripened)",
+        "2 tablespoons olive oil",
+        "1 medium onion (finely chopped)",
+        "3-4 cloves garlic (minced)",
+        "salt (to taste)",
+        "freshly ground black pepper (to taste)",
+        "1 teaspoon sugar",
+        "¼ cup fresh basil leaves (chopped)"
+      ],
+      "lastCheckedAt": "2026-12-17T11:46:57Z",
+      "method": [
+        "If using fresh tomatoes: Bring a large pot of water to a boil. Score the bottom of each tomato with an \"X\" and blanch them in boiling water for about 30 seconds. Remove them and immediately place them in an ice bath. Once cooled, peel off the skins, and roughly chop the tomatoes in about 3-4 parts each. You can skip this step if you don’t mind the tomato peel in the sauce, but I recommend it for a better texture.",
+        "In a large skillet or saucepan, heat the olive oil over medium heat.",
+        "Add the chopped onion and sauté until translucent, about 5-7 minutes. Then, add the minced garlic and cook for an additional 1-2 minutes until fragrant.",
+        "Add the chopped fresh or canned tomatoes to the skillet. Cook for about 10-15 minutes until the tomatoes break down and release their juices.",
+        "Add salt and pepper to taste. Sprinkle in the sugar to balance the acidity.",
+        "Reduce the heat to low and let the sauce simmer for about 20 minutes, stirring occasionally.",
+        "Blend the sauce with an immersion blender until smooth.",
+        "Stir in the chopped basil leaves and cook for another few minutes.",
+        "Toss the pomodoro sauce with your favorite pasta, or use it as a base for other dishes."
+      ],
+      "prepMinutes": 15,
+      "publishedAt": "",
+      "sourceId": "jessica-in-the-kitchen",
+      "sourceName": "Jessica in the Kitchen",
+      "title": "Pomodoro Sauce",
+      "totalMinutes": 45,
+      "url": "https://jessicainthekitchen.com/pomodoro-sauce",
+      "yield": "4 4 servings"
+    },
+    "03325dfce55aa43d8665": {
+      "author": "Adam Bush",
+      "categories": [
+        "Side dish",
+        "Healthy side dish",
+        "Roasted veg",
+        "Roasted vegetables"
+      ],
+      "cookMinutes": 40,
+      "description": "Enjoy roasted veg as a healthy and colourful side dish. You can use any vegetables you like – this recipe is brilliant for clearing out the fridge",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "03325dfce55aa43d8665",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/05/Roasted-vegetables-9d0e31b.png?resize=768,713",
+      "ingredients": [
+        "1 broccoli head, cut into florets",
+        "2 sweet potatoes peeled and diced",
+        "2 red peppers cut into chunks",
+        "2 courgettes diced",
+        "1 red onion cut into thin wedges",
+        "200g cherry tomatoes",
+        "3 garlic cloves crushed",
+        "3 tbsp olive oil"
+      ],
+      "lastCheckedAt": "2026-12-09T08:58:58Z",
+      "method": [
+        "Heat the oven to 200C/180C fan/gas 6.",
+        "Tip the broccoli, sweet potatoes, red peppers, courgettes, onion, garlic and tomatoes into a bowl and add the olive oil along with plenty of salt and pepper.",
+        "Toss well, then tip onto a large baking tray or two smaller trays, ensuring everything is in an even layer.",
+        "Put in the oven and roast for 35-40 mins, tossing halfway, until cooked through and lightly caramelised."
+      ],
+      "prepMinutes": 20,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Roasted vegetables",
+      "totalMinutes": 60,
+      "url": "https://www.bbcgoodfood.com/recipes/easy-roasted-vegetables",
+      "yield": "Serves 4-6"
+    },
     "03382d3204ff78b1650b": {
       "author": "Sophie Godwin – Cookery writer",
       "categories": [
@@ -3135,6 +3349,78 @@
       "url": "https://www.bbcgoodfood.com/recipes/garlic-lemon-chicken",
       "yield": "4"
     },
+    "04055e0c0a01f4f211bf": {
+      "author": "James Martin",
+      "categories": [
+        "Dinner",
+        "Main course",
+        "British",
+        "1 of 5-a-day",
+        "Autumnal",
+        "Cottage pie",
+        "Fibre",
+        "Five a day",
+        "Game birds",
+        "Game keepers pie",
+        "Game meat",
+        "Game pie",
+        "Game season",
+        "Gravy",
+        "Iron",
+        "James Martin",
+        "Low cal",
+        "Low calorie",
+        "Make ahead",
+        "Rabbit pie",
+        "Shepherd's pie",
+        "Winter"
+      ],
+      "cookMinutes": 135,
+      "description": "Tailor this mash-topped stew to suit whatever game is in season - add more matured meat if you like a strong game flavour",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "04055e0c0a01f4f211bf",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1098492_11-cb7d881.jpg?resize=440,400",
+      "ingredients": [
+        "50g butter",
+        "1 tbsp olive oil",
+        "1 large onion chopped",
+        "2 carrots chopped",
+        "700g mixed game meat (partridge, pigeon, pheasant, rabbit and hare all work well), deboned and cut into 3cm pieces",
+        "300g pack venison sausages (about 6 sausages), removed from their skins",
+        "2 tbsp plain flour",
+        "1 tbsp tomato purée",
+        "150ml red wine",
+        "500ml chicken or beef stock",
+        "1 tbsp Worcestershire sauce",
+        "1 bay leaf",
+        "4 tsp thyme leaf chopped",
+        "400g potato cut into chunks",
+        "600g mixed root vegetable (use parsnips, celeriac, swede or turnips), cut into chunks",
+        "2 tbsp milk"
+      ],
+      "lastCheckedAt": "2026-12-22T12:43:37Z",
+      "method": [
+        "Heat half the butter and the oil in a large pan, add the onion and carrots, and cook for about 10 mins until soft. Add the game and sausagemeat to the pan. Turn up the heat, squash the meat with the back of your spoon to break it up, and cook for 10 mins until nicely browned.",
+        "Stir the flour and tomato purée into the meat, cook for 1 min, then add the wine, stock, sauce, bay and 3 tsp thyme. Bring to a simmer, reduce the heat, cover with a lid and cook for 1 hr. Remove the lid and cook for 15 mins more until the meat is tender and the sauce has thickened.",
+        "Put the potatoes and veg in a large pan, cover with water, bring to the boil and cook for 20 mins until really tender. Drain, leave to steam for 5 mins, then mash with seasoning, milk and the remaining butter.",
+        "Heat oven to 220C/200C fan/gas 7. Tip the meat into an ovenproof dish and spoon on the mash. Sprinkle with the remaining thyme and bake for 45 mins until the top is golden and the sauce bubbling."
+      ],
+      "prepMinutes": 25,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Gamekeeper’s pie",
+      "totalMinutes": 160,
+      "url": "https://www.bbcgoodfood.com/recipes/gamekeepers-pie",
+      "yield": "6"
+    },
     "04103d18001c83c54232": {
       "author": "",
       "categories": [
@@ -4558,6 +4844,71 @@
       "totalMinutes": 155,
       "url": "https://www.bbcgoodfood.com/recipes/salted-caramel-popcorn-eclairs",
       "yield": "makes 20 eclairs"
+    },
+    "04609019d95749e9309e": {
+      "author": "Caroline Hire – Food writer",
+      "categories": [
+        "Buffet",
+        "Main course",
+        "British",
+        "Caroline Hire",
+        "Christmas gammon",
+        "Christmas ham",
+        "Coke ham",
+        "Festive ham",
+        "Gammon",
+        "Glazed ham",
+        "Ham in coca cola",
+        "Ham in coke",
+        "Home roasted",
+        "Homemade ham",
+        "Pork joint",
+        "Sticky glaze"
+      ],
+      "cookMinutes": 195,
+      "description": "Cook a juicy gammon joint in a cinnamon-spiced stock, then add a sticky syrup and clove sauce and serve in thick slices.",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "04609019d95749e9309e",
+      "image": "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/recipe-image-legacy-id-1163498_11-b5b7bf8.jpg?resize=440,400",
+      "ingredients": [
+        "2kg unsmoked boneless gammon joint",
+        "2l cola (not diet)",
+        "1 carrot chopped",
+        "1 onion peeled and quartered",
+        "1 stick celery chopped",
+        "1 cinnamon stick",
+        "½ tbsp peppercorns",
+        "1 bay leaf",
+        "150ml maple syrup",
+        "2 tbsp wholegrain mustard",
+        "2 tbsp red wine vinegar",
+        "pinch of ground cloves or five-spice"
+      ],
+      "lastCheckedAt": "2026-12-22T12:43:37Z",
+      "method": [
+        "Put 2kg unsmoked boneless gammon joint in a large pan and cover with 2l cola. Add 1 chopped carrot, 1 quartered onion, 1 chopped celery stick, 1 cinnamon stick, ½ tbsp peppercorns and 1 bay leaf.",
+        "Bring to the boil, then turn down to simmer for around 2 ½ hrs, topping up with boiling water if necessary to keep the gammon fully covered.",
+        "Carefully pour the liquid away, then let the ham cool a little while you heat the oven to 190C/170C fan/gas 5.",
+        "Lift the ham into a roasting tin, then cut away the skin leaving behind an even layer of fat. Score the fat all over in a criss-cross pattern.",
+        "Mix 150ml maple syrup, 2 tbsp wholegrain mustard, 2 tbsp red wine vinegar and a pinch of ground cloves or five-spice in a jug.",
+        "Pour half over the fat, roast for 15 mins, then pour over the rest and return to the oven for another 30 mins, baste half way through.",
+        "Remove from the oven and allow to rest for 10 mins, then spoon more glaze over the top. Can be roasted on the day or up to 2 days ahead and served cold."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Cola ham with maple & mustard glaze",
+      "totalMinutes": 205,
+      "url": "https://www.bbcgoodfood.com/recipes/cola-ham-maple-mustard-glaze",
+      "yield": "8"
     },
     "0460a9a4e3c6c3179e12": {
       "author": "Madeleine Olivia",
@@ -8676,6 +9027,61 @@
       "url": "https://www.bbcgoodfood.com/recipes/spaghetti-smoky-tomato-seafood-sauce",
       "yield": "4"
     },
+    "056bae4c8db768626522": {
+      "author": "Good Food team",
+      "categories": [
+        "Dinner",
+        "Side dish",
+        "British",
+        "Christmas dinner",
+        "Christmas lunch",
+        "Crunchy",
+        "Crunchy roasties",
+        "Festive",
+        "Good Food",
+        "Make ahead",
+        "Roast potatoes",
+        "Roasties",
+        "The big day",
+        "Trimmings",
+        "Xmas"
+      ],
+      "cookMinutes": 100,
+      "description": "Crunchy roast potatoes that work every time - use a touch of turmeric for colour and bay and stock for flavour",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "056bae4c8db768626522",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1158479_11-72257c0.jpg?resize=440,400",
+      "ingredients": [
+        "1 ½kg potato such as Maris Piper or King Edward, cut into large roastie size",
+        "2 tbsp vegetable bouillon powder or 2 vegetable stock cubes",
+        "1 tsp turmeric",
+        "3 bay leaves",
+        "6 tbsp vegetable, sunflower or rapeseed oil",
+        "2 tbsp duck or goose fat (optional)",
+        "1 tbsp plain flour"
+      ],
+      "lastCheckedAt": "2026-12-22T12:43:37Z",
+      "method": [
+        "Put the potatoes in a large pan, cover with cold water and add the bouillon powder or stock cubes, turmeric and bay leaves. Cover with a lid, bring to a boil and simmer for 10 mins until the potatoes start to soften on the outside but remain whole.",
+        "Drain the potatoes well and give them a shake in the colander to rough up the edges, then leave to steam-dry in the colander for 5 mins. Meanwhile, pour the oil and duck or goose fat, if using, into your largest baking tray (the spuds will need plenty of space to really crisp up) and put in the oven underneath the turkey to heat for a few mins. Once the potatoes are dry, sprinkle with the flour and plenty of seasoning, then toss to coat. Can be frozen for up to 3 months – to cook from frozen, add an extra 20 mins to the cooking time.",
+        "Remove the hot tray from the oven. Carefully tip in the potatoes and coat in the hot fat. Cook for 30 mins at 200C/180C fan/gas 6, on the lower shelf of the oven underneath the joint of meat, if making. When you take the joint or main meal out, turn the oven up to 220C/200C fan/gas 7. Turn the potatoes over in the tray and continue cooking for 45 mins-1 hr longer on the top shelf, until golden and crispy."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Crispy golden spuds",
+      "totalMinutes": 110,
+      "url": "https://www.bbcgoodfood.com/recipes/crispy-golden-spuds",
+      "yield": "8"
+    },
     "0571d5a9b8d8f1325377": {
       "author": "Alissa",
       "categories": [
@@ -11492,6 +11898,60 @@
       "url": "https://www.connoisseurusveg.com/vegan-blueberry-buckle",
       "yield": "9"
     },
+    "062c62547fb5c90c5327": {
+      "author": "Good Food team",
+      "categories": [
+        "Condiment",
+        "Dinner",
+        "Italian",
+        "Josh Eagleton",
+        "200 kcal or less",
+        "Basil sauce",
+        "Good Food",
+        "Green sauce",
+        "Herb sauce",
+        "Homemade",
+        "Italy",
+        "Mains",
+        "Mediterranean",
+        "Quick",
+        "Sauce",
+        "Shop-bought",
+        "Under 10 minutes"
+      ],
+      "cookMinutes": 2,
+      "description": "It takes mere minutes to whip up this homemade Italian sauce - blitz basil, nuts, cheese and garlic then stir into pasta",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "062c62547fb5c90c5327",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1176615_11-6fd045a.jpg?resize=440,400",
+      "ingredients": [
+        "50g blanched almond",
+        "1 large bunch basil leaves",
+        "50g grated parmesan or vegetarian alternative",
+        "2 garlic cloves",
+        "150ml extra-virgin olive oil"
+      ],
+      "lastCheckedAt": "2026-12-22T12:43:37Z",
+      "method": [
+        "Toast the almonds in a dry frying pan. Tip into a food processor with the basil, Parmesan, garlic and some seasoning. Whizz together while slowly pouring in the olive oil.",
+        "Keep in a sterilised jar with a little extra oil to cover the top, in the fridge for up to 2 weeks."
+      ],
+      "prepMinutes": 5,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Fresh pesto",
+      "totalMinutes": 7,
+      "url": "https://www.bbcgoodfood.com/recipes/fresh-pesto",
+      "yield": "Makes 10 servings to stir through pasta"
+    },
     "062da0af7820216f124a": {
       "author": "",
       "categories": [
@@ -13112,343 +13572,6 @@
       "totalMinutes": 120,
       "url": "https://www.bbcgoodfood.com/recipes/chocolate-hazelnut-yule-log-with-meringue-mushrooms",
       "yield": "12"
-    },
-    "0699946ec9ca197af2dc": {
-      "author": "Esther Clark",
-      "categories": [
-        "Dinner",
-        "Main course",
-        "Supper",
-        "1 of 5-a-day",
-        "Coconut",
-        "Easy",
-        "Esther Clark",
-        "Fibre",
-        "Midweek meal",
-        "Prawns",
-        "Quick",
-        "Rice bowl"
-      ],
-      "cookMinutes": 6,
-      "description": "With just four ingredients and a matter of minutes you can cook up a filling coconut rice bowl with king prawns - simple, speedy, nice and spicy!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0699946ec9ca197af2dc",
-      "image": "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/jerk-rice-bowl-9f4eb80.jpg?resize=440,400",
-      "ingredients": [
-        "150g pack raw peeled king prawns",
-        "1 ½ tbsp jerk seasoning",
-        "400g can kidney beans in chilli sauce",
-        "250g ready-cooked pouch coconut rice"
-      ],
-      "lastCheckedAt": "2026-12-15T12:32:36Z",
-      "method": [
-        "Heat 1 tbsp flavourless oil in a large frying pan. Add the prawns and the jerk seasoning, and cook for 1-2 mins. Drain the beans, reserving 3 tbsp of the chilli sauce.",
-        "Add the beans to the pan along with the reserved sauce and the coconut rice. Fry for 3-4 mins, then season with salt to taste and spoon into two bowls to serve."
-      ],
-      "prepMinutes": 2,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Jerk prawn & coconut rice bowls",
-      "totalMinutes": 8,
-      "url": "https://www.bbcgoodfood.com/recipes/jerk-prawn-coconut-rice-bowls",
-      "yield": "2"
-    },
-    "069adc807d20098d5e8b": {
-      "author": "Sophie Godwin – Cookery writer",
-      "categories": [
-        "Lunch",
-        "Side dish",
-        "courgetti",
-        "Gluten free",
-        "goodhealth",
-        "Healthy",
-        "Lemon",
-        "Low fat",
-        "Ricotta",
-        "Side salad",
-        "Sophie Godwin",
-        "spiralized",
-        "Spring"
-      ],
-      "cookMinutes": null,
-      "description": "Dress your courgetti with fresh, zesty spring flavours. Use the best quality ricotta you can find in this simple, vibrant side dish",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "069adc807d20098d5e8b",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/courgetti-with-lemon-ricotta-and-mint-cd2e201.jpg?resize=440,400",
-      "ingredients": [
-        "2 courgettes (about 400g), ends trimmed and spiralized into thin noodles",
-        "½ red chilli thinly sliced",
-        "zest and juice of ½ lemon",
-        "½ small pack mint leaves picked",
-        "50g soft ricotta"
-      ],
-      "lastCheckedAt": "2026-12-14T22:43:12Z",
-      "method": [
-        "Toss the courgetti in a bowl with the chilli, lemon juice, 3⁄4 of the mint, some flaky sea salt and black pepper. Put onto a plate and garnish with the lemon zest, reserved mint and small dollops of the ricotta."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Courgetti with chilli, lemon, ricotta & mint",
-      "totalMinutes": 15,
-      "url": "https://www.bbcgoodfood.com/recipes/courgetti-chilli-lemon-ricotta-mint",
-      "yield": "2"
-    },
-    "069f8a398a35c0a9ab50": {
-      "author": "Good Food team",
-      "categories": [
-        "Dinner",
-        "Chicken",
-        "freezable foods",
-        "Leek",
-        "PASTRY",
-        "Pies"
-      ],
-      "cookMinutes": 55,
-      "description": "Make these creamy, cheesy chicken and leek pot pies ahead and freeze them, ready for those cold winter nights when you don’t feel like cooking",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "069f8a398a35c0a9ab50",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2021/08/Chicken-pot-pies-2adf0d3.jpg?resize=768,713",
-      "ingredients": [
-        "25g butter",
-        "3 leeks washed and sliced",
-        "350g tub fresh cheese sauce",
-        "½ bunch chives snipped",
-        "200g cooked chicken torn",
-        "3 tbsp milk",
-        "1 tbsp Dijon mustard",
-        "320g pack shortcrust pastry",
-        "plain flour for dusting",
-        "1 large egg beaten",
-        "green veg to serve (optional)"
-      ],
-      "lastCheckedAt": "2026-12-09T09:35:06Z",
-      "method": [
-        "Melt the butter in a large pan, then add the leeks and cook, covered, for 10 mins until really soft. Remove from the heat and stir through the cheese sauce, chives, chicken, milk and mustard. Mix well and spoon into small dishes or ramekins.",
-        "Unroll the pastry on a lightly floured surface. Use a saucer to cut circles for the tops, put them on top, trim to fit, crimp the edges and glaze with egg. Will keep, covered and frozen, for up to two months.",
-        "Heat the oven to 190C/170C fan/gas 5 and bake for 45 mins, or, to cook from frozen, heat oven to 220C/200C fan/gas 7. Cover with foil and put on a baking tray. Bake for 15 mins. Reduce the oven to 190C/170C fan/gas 5 and bake for 45 mins, removing the foil for the final 30 mins. Serve with green veg, if you like."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Easy chicken & leek pot pies",
-      "totalMinutes": 70,
-      "url": "https://www.bbcgoodfood.com/recipes/easy-chicken-leek-pot-pies",
-      "yield": "Makes 4 small pies"
-    },
-    "06a0b01037bcdd60c13f": {
-      "author": "",
-      "categories": [
-        "Bitters",
-        "Cocktails",
-        "Drinks",
-        "Rum"
-      ],
-      "cookMinutes": null,
-      "description": "Make a fruity rum cocktail, perfect for summer sipping. This simple, eye-catching serve is a delicious combination of spicy ginger beer and sweet strawberry cordial",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "06a0b01037bcdd60c13f",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/08/currant-affairs-8fb3ef7.jpg?resize=768,698",
-      "ingredients": [
-        "50ml white rum",
-        "2 tsp peach cordial",
-        "2 tsp strawberry cordial",
-        "ginger beer to top up",
-        "4 dashes bitters",
-        "ice to serve",
-        "blackcurrants and edible flowers to garnish (optional)"
-      ],
-      "lastCheckedAt": "2026-12-09T08:58:58Z",
-      "method": [
-        "Add cubed ice to a highball glass, build all the ingredients in glass, starting with the cordials. Top up with ginger beer and garnish with blackcurrants and edible flowers, if you like."
-      ],
-      "prepMinutes": 5,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Currant affairs",
-      "totalMinutes": 5,
-      "url": "https://www.bbcgoodfood.com/recipes/currant-affairs",
-      "yield": "1"
-    },
-    "06a1f96c16c69aa9f779": {
-      "categories": [],
-      "description": "",
-      "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
-      },
-      "extractionMethod": "pending",
-      "extractionStatus": "metadata",
-      "id": "06a1f96c16c69aa9f779",
-      "image": "",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-09T08:16:36Z",
-      "lastError": "HTTP 429",
-      "method": [],
-      "publishedAt": "",
-      "sourceId": "vegan-richa",
-      "sourceName": "Vegan Richa",
-      "title": "Aloo Shimla Mirchpotato And Browned",
-      "url": "https://www.veganricha.com/aloo-shimla-mirchpotato-and-browned"
-    },
-    "06a9ae39669a4e78a5a9": {
-      "author": "",
-      "categories": [
-        "Lunch",
-        "Main Course",
-        "All",
-        "Thai",
-        "noodles",
-        "vegan thai drunken noodles"
-      ],
-      "cookMinutes": 15,
-      "description": "Vegan Thai Drunken Noodles are a delicious, easy-to-make vegan version of the classic Thai dish Pad Kee Mao. Made with rice noodles, Thai basil, and a spicy, savoury sauce, it’s the perfect weeknight dinner.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "06a9ae39669a4e78a5a9",
-      "image": "https://schoolnightvegan.com/wp-content/uploads/2024/09/vegan-thai-drunken-noodles-16.jpg",
-      "ingredients": [
-        "400 g wide rice noodles (Pad Thai or any wide rice noodles)",
-        "4 tbsp hoisin sauce",
-        "1 tbsp light soy sauce",
-        "1 tbsp dark soy sauce",
-        "2 tsp brown sugar (or sub for maple syrup or coconut sugar)",
-        "2 tbsp water",
-        "2 tbsp vegetable oil",
-        "4 large cloves of garlic (minced)",
-        "3 Thai bird's eye chilies (deseeded and finely chopped (adjust to taste))",
-        "1 small onion (thinly sliced)",
-        "250 g tofu or vegan chicken (cut into bite-sized pieces)",
-        "1 red bell pepper (de-seeded and sliced)",
-        "1 tbsp vegan fish sauce (or soy sauce)",
-        "4 spring onions (aka scallions or spring onions, roughly chopped)",
-        "1 bunch Thai basil leaves (roughly chopped (or regular basil as a substitute))"
-      ],
-      "lastCheckedAt": "2026-12-09T08:48:56Z",
-      "method": [
-        "Cook the wide rice noodles according to the package directions until tender but not mushy. Drain and set aside in a bowl of cold water.",
-        "In a small bowl, whisk together the sauce ingredients. Set aside.",
-        "Heat a wok or large skillet over high heat and add the oil. When the oil is hot, add the minced garlic and chopped chilies. Stir-fry for about 15 seconds until fragrant.",
-        "Add the sliced onion to the wok and stir-fry for about 1 minute until softened. Then, add the tofu or vegan chicken, the red bell pepper and vegan fish sauce (or soy sauce). Cook for 3–4 minutes, stirring frequently until the tofu or vegan chicken is golden and heated through.",
-        "Add the cooked noodles to the wok, followed by the prepared sauce. Stir well, ensuring the noodles are fully coated in the sauce. Stir-fry for an additional 2-3 minutes, allowing the sauce to slightly reduce and cling to the noodles.",
-        "Remove the wok from the heat and immediately add the chopped spring onions and the Thai basil leaves. Toss everything together until the basil is just wilted.",
-        "Divide the drunken noodles among four plates or bowls. Serve hot and enjoy!"
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "school-night-vegan",
-      "sourceName": "School Night Vegan",
-      "title": "Vegan Thai Drunken Noodles",
-      "totalMinutes": 30,
-      "url": "https://schoolnightvegan.com/home/vegan-thai-drunken-noodles",
-      "yield": "4"
-    },
-    "06abc5c3927e94cdb4ac": {
-      "author": "Minimalist Baker",
-      "categories": [
-        "Beverage",
-        "Gluten-Free",
-        "Vegan",
-        "Coffee"
-      ],
-      "cookMinutes": null,
-      "description": "Our favorite way to make pour-over coffee at home that's perfect every time. Step-by-step instructions plus product recommendations!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "06abc5c3927e94cdb4ac",
-      "image": "https://minimalistbaker.com/wp-content/uploads/2019/01/How-to-Make-Pourover-Coffee-SQUARE.jpg",
-      "ingredients": [
-        "32 g whole coffee beans ((as fresh as possible — we love Yirgacheffe))",
-        "500 ml filtered water"
-      ],
-      "lastCheckedAt": "2026-12-10T21:02:54Z",
-      "method": [
-        "Measure out roughly 1g of coffee per 16ml of water. For a 500ml / 2 cup pot of coffee, you'll use 32g of coffee and 500ml water.",
-        "Grind beans to the consistency of fine sea salt or table salt and set aside. Also bring your filtered water to a boil (add slightly more water to the pot (~600 ml) as you'll need a little extra to wet your filter — see next step).",
-        "Unfold your paper filter by separating it with 3 folds on one side and one fold on the other (see video for visual). Then insert the filter into the top of your Chemex, placing the side with three folds toward the spout.",
-        "Wet the paper filter with just enough hot water to saturate it. This reduces any potential for a \"paper taste\" in your coffee. Then pour the excess water out through the spout.",
-        "Add coffee grounds to the filter and shake gently to settle.",
-        "Add just enough water to cover the coffee grounds (~66ml) so the coffee can \"bloom.\" Then wait 45 seconds. This is a step that lets gas escape from the coffee to help improve the overall flavor.",
-        "After the bloom, start pouring the remaining hot water over the coffee in small circles. Focus your pouring mostly in the inner circle, pouring near the edges occasionally to consistently wet the grounds. For the first round, pour about 200ml water.",
-        "If you pour slowly enough, you can maintain a constant pour and let it filter at the same rate (which is ideal for optimal flavor). Or you can pour in ~200ml batches at a time. However, try to never let the grounds go completely dry. Total pour time should take 3.5 minutes.",
-        "Once brewed, remove filter and enjoy coffee. Bonus tip: Before pouring coffee, warm your cup using any leftover hot water. Just be sure to dump the excess water before enjoying your coffee. Enjoy fresh, or cover and refrigerate up to 24 hours."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "minimalist-baker",
-      "sourceName": "Minimalist Baker",
-      "title": "How to Make Pour-Over Coffee",
-      "totalMinutes": 10,
-      "url": "https://minimalistbaker.com/how-to-make-pour-over-coffee",
-      "yield": "2 2 (cups)"
-    },
-    "06aecfe174bf3b51116d": {
-      "categories": [],
-      "description": "Green vegetables seem to be everywhere at this time of year - sprouts, leeks, broccoli, cabbage... somehow they've managed to bully their way into the last few recipes I've posted. Considering I find green vegetables",
-      "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
-      },
-      "extractionMethod": "metadata",
-      "extractionStatus": "metadata",
-      "id": "06aecfe174bf3b51116d",
-      "image": "",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-08T20:18:12Z",
-      "method": [],
-      "publishedAt": "",
-      "sourceId": "easy-cheesy-vegetarian",
-      "sourceName": "Easy Cheesy Vegetarian",
-      "title": "Roast potato and spring greens bake",
-      "url": "https://www.easycheesyvegetarian.com/roast-potato-spring-greens-bake"
     }
   },
   "schemaVersion": 2
