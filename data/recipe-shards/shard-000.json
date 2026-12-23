@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T12:50:22Z",
+  "generatedAt": "2026-12-23T12:32:40Z",
   "recipes": {
     "00000702d64ef070547f": {
       "author": "",
@@ -612,7 +612,7 @@
       "id": "001eda5f63ee9f4978c8",
       "image": "https://madeleineolivia.co.uk/wp-content/uploads/2021/05/0W2A0287-1.jpg",
       "ingredients": [],
-      "lastCheckedAt": "2026-12-09T09:41:27Z",
+      "lastCheckedAt": "2026-12-23T12:27:07Z",
       "method": [],
       "publishedAt": "",
       "sourceId": "madeleine-olivia",
@@ -3275,6 +3275,76 @@
       "totalMinutes": 10,
       "url": "https://www.connoisseurusveg.com/vegan-chocolate-pudding",
       "yield": "4"
+    },
+    "00e0b0b329638324cffc": {
+      "author": "Good Food team",
+      "categories": [
+        "Dessert",
+        "British",
+        "Josh Eagleton",
+        "10-30 minutes",
+        "800 kcal or less",
+        "Desserts",
+        "Good Food",
+        "Ice cream",
+        "Ice creams",
+        "Icecream",
+        "Icecreams",
+        "Macadamia nut",
+        "Macadamia nuts",
+        "Nectarine",
+        "Nectarines",
+        "Pud",
+        "Puds",
+        "Quick",
+        "Sorbet",
+        "Strawberries",
+        "Strawberry",
+        "Summer",
+        "Sundae",
+        "Sundaes",
+        "Sunday",
+        "Treat"
+      ],
+      "cookMinutes": 5,
+      "description": "Bring back memories of traditional seaside ice-cream parlours with this light fruity sundae with macadamia brittle",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "00e0b0b329638324cffc",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1081492_11-5ff297c.jpg?resize=440,400",
+      "ingredients": [
+        "142ml pot double cream",
+        "2 tbsp icing sugar",
+        "12 strawberries 4 left whole, rest chopped",
+        "4 nectarines chopped into small chunks",
+        "4 scoops good-quality vanilla ice cream",
+        "4 scoops good-quality berry sorbet (we like Bottlegreen English Summer sorbet)",
+        "sunflower oil for greasing",
+        "50g caster sugar",
+        "50g macadamia nuts toasted",
+        "350g strawberries hulled",
+        "1 tbsp icing sugar"
+      ],
+      "lastCheckedAt": "2026-12-23T12:21:07Z",
+      "method": [
+        "Make the brittle: oil a baking sheet and set aside. Gently heat the caster sugar in a small, non-stick frying pan, stirring until dissolved. Add the nuts. When the sugar becomes a deep caramel, pour onto the baking sheet and leave until completely cold. Snap the brittle into pieces, then pulse in a food processor to coarse crumbs. Can be made up to a week ahead. Store in an airtight container.",
+        "For the sauce, whizz the strawberries in a food processor until smooth. Sieve into a bowl, then stir in the icing sugar. Set aside.",
+        "To assemble the sundaes, whip the cream with the icing sugar until it just holds its shape. In a tall glass, layer up the chopped fruit, brittle, ice cream, sorbet and sauce, finishing with swirls of cream, more brittle and the whole strawberries."
+      ],
+      "prepMinutes": 20,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Fruity summer sundaes",
+      "totalMinutes": 25,
+      "url": "https://www.bbcgoodfood.com/recipes/fruity-summer-sundaes",
+      "yield": "Makes 4"
     },
     "00e24559fc9e6f6328f8": {
       "author": "Sarah Cook",
@@ -6791,6 +6861,61 @@
       "url": "https://www.bbcgoodfood.com/recipes/marmalade-ginger-star-anise-baked-ham",
       "yield": "8"
     },
+    "01d3f67d49a1b3a8ddfc": {
+      "author": "",
+      "categories": [
+        "Appetiser",
+        "Light lunch",
+        "Soup",
+        "British",
+        "cream of mushroom soup",
+        "creamy mushroom soup",
+        "mushroom soup",
+        "vegan mushroom soup",
+        "vegan soup"
+      ],
+      "cookMinutes": 5,
+      "description": "This vegan cream of mushroom soup is made with a secret ingredient that makes it unbelievably rich and creamy - but still totally vegan!",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "01d3f67d49a1b3a8ddfc",
+      "image": "https://www.easycheesyvegetarian.com/wp-content/uploads/2012/01/Vegan-cream-of-mushroom-soup-12.jpg",
+      "ingredients": [
+        "1 tbsp oil",
+        "1 medium leek, (halved lengthwise then sliced)",
+        "750 g (~ 1 2/3 lb) mushrooms, sliced",
+        "4 cloves garlic, (minced)",
+        "Black pepper",
+        "1 litre ((~ 4 cups) hot vegetable stock)",
+        "350 g (~ 12 oz / ~ 1 1/4 cups) silken tofu",
+        "2 tsp dried parsley ((or a few sprigs fresh parsley, roughly chopped))",
+        "3 tbsp pine nuts"
+      ],
+      "lastCheckedAt": "2026-12-23T12:24:53Z",
+      "method": [
+        "Heat a dash of oil in a large frying pan, and add the sliced leek. Cook for a few minutes over a medium heat, until just soft, then add the sliced mushrooms. If you can't fit them all in the pan in one go, add them a handful at a time (they'll reduce in volume as they cook), or split them into two separate pans. Add the garlic and a generous pinch of black pepper, and cook for a few more minutes until the leek and mushrooms are all cooked thoroughly and just beginning to brown.",
+        "Transfer the cooked vegetables to a blender (you can hold back a few mushrooms to use for garnish if desired).",
+        "To deglaze the pan, add a little of the vegetable stock to the empty frying pan, and bring to a boil. Scrape any cooked-on bits of mushroom and leek from the bottom of the pan (make sure you don't use a metal spatula if your pan is non-stick), into the liquid.",
+        "Add the liquid from the pan to the blender, along with the remaining veggie stock, silken tofu, and parsley (I actually used semi-dried parsley). Seal the blender with the lid, and blitz thoroughly until the soup is smooth.",
+        "Check the soup's seasoning, adding more salt, pepper or parsley if desired, and blitzing again to combine.",
+        "To make the toasted pine nuts, add the nuts to a dry frying pan, and cook over a medium heat for a couple of minutes. Once the pan is hot, the nuts will brown very quickly, so keep stirring them, and remove them from the pan as soon as they're browned to your liking.",
+        "Serve the vegan cream of mushroom soup topped with any remaining garlic mushrooms, the toasted pine nuts, and some extra parsley."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "easy-cheesy-vegetarian",
+      "sourceName": "Easy Cheesy Vegetarian",
+      "title": "Vegan Cream of Mushroom Soup",
+      "totalMinutes": 15,
+      "url": "https://www.easycheesyvegetarian.com/vegan-cream-mushroom-soup",
+      "yield": "4 4 bowls"
+    },
     "01d4e800bdd5ffdf903b": {
       "author": "John Torode",
       "categories": [
@@ -7059,6 +7184,63 @@
       "totalMinutes": 55,
       "url": "https://www.bbcgoodfood.com/recipes/herby-lamb-roast-aubergine-puy-lentils",
       "yield": "2"
+    },
+    "01e2d2ffe0ddb967d6a9": {
+      "author": "Sara Buenfeld",
+      "categories": [
+        "Side dish",
+        "Vietnamese",
+        "Al fresco",
+        "BBQ",
+        "Chinese",
+        "Coleslaw",
+        "Garden party",
+        "Japanese",
+        "Lets eat outdoors",
+        "No cooking",
+        "Picnic",
+        "Sara Buenfeld",
+        "Summer",
+        "Thai",
+        "Vitamin c",
+        "Weekend"
+      ],
+      "cookMinutes": null,
+      "description": "Shred carrot, cabbage and onion, then add Asian flavours: peanut, coriander, chilli and lime",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": true,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "01e2d2ffe0ddb967d6a9",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1035578_11-0b45dbb.jpg?resize=440,400",
+      "ingredients": [
+        "1 large carrot coarsely grated",
+        "½ small white cabbage shredded",
+        "1 red onion thinly sliced",
+        "generous handful coriander chopped",
+        "50g salted roasted peanut",
+        "1 tbsp white wine vinegar",
+        "zest 1 lime plus 1 tbsp juice",
+        "3 tbsp sunflower oil",
+        "1 red chilli deseeded and finely chopped",
+        "generous pinch sugar"
+      ],
+      "lastCheckedAt": "2026-12-23T12:21:07Z",
+      "method": [
+        "Mix all the dressing ingredients with seasoning in a bowl or food container. Pile the salad ingredients on top and scatter with the peanuts. Toss just before serving."
+      ],
+      "prepMinutes": 15,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Chilli & peanut slaw",
+      "totalMinutes": 15,
+      "url": "https://www.bbcgoodfood.com/recipes/oriental-slaw",
+      "yield": "4"
     },
     "01e355ea50b2a9bd1910": {
       "author": "Jane Hornby",
@@ -8831,7 +9013,7 @@
       "id": "024f38f8fb12a23227e9",
       "image": "https://thecozycook.com/wp-content/uploads/2022/05/Creamy-Garlic-Chicken.jpg",
       "ingredients": [],
-      "lastCheckedAt": "2026-12-08T19:05:30Z",
+      "lastCheckedAt": "2026-12-23T12:31:19Z",
       "method": [],
       "publishedAt": "",
       "sourceId": "the-cozy-cook",
@@ -10551,7 +10733,7 @@
       "id": "028bf0a32f75a86fc1b6",
       "image": "https://www.connoisseurusveg.com/wp-content/uploads/2018/04/vegan-tuna-salad-1200-1-of-1.jpg",
       "ingredients": [],
-      "lastCheckedAt": "2026-12-08T18:46:56Z",
+      "lastCheckedAt": "2026-12-23T12:23:57Z",
       "method": [],
       "publishedAt": "",
       "sourceId": "connoisseurus-veg",
@@ -11577,7 +11759,7 @@
       "id": "02cfe3169017b91723dc",
       "image": "https://madeleineolivia.co.uk/wp-content/uploads/2025/09/AHS-x-xmashome-300k-3-1.jpg",
       "ingredients": [],
-      "lastCheckedAt": "2026-12-09T08:45:29Z",
+      "lastCheckedAt": "2026-12-23T12:27:07Z",
       "method": [],
       "publishedAt": "",
       "sourceId": "madeleine-olivia",
@@ -13309,155 +13491,6 @@
       "title": "creamy leek & almond pasta",
       "url": "https://www.loveandlemons.com/creamy-almond-pasta",
       "yield": ""
-    },
-    "0320c4413ad4736eb8c1": {
-      "author": "Da-Hae West",
-      "categories": [
-        "Dinner",
-        "Side dish",
-        "Snack",
-        "Korean",
-        "Chicken wings",
-        "Gochujang",
-        "hot wings",
-        "Sichuan"
-      ],
-      "cookMinutes": 60,
-      "description": "Combine the heat of Korean gochujang with Sichuan peppercorns to create a uniquely addictive flavour combination",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0320c4413ad4736eb8c1",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/08/Gochujang-and-Sichuan-pepper-chicken-wings-637b0ba.jpg?resize=768,713",
-      "ingredients": [
-        "1 kg chicken wings",
-        "3 tbsp baking powder",
-        "1 tsp garlic granules",
-        "2 tbsp vegetable oil plus extra for brushing",
-        "1 tbsp Sichuan peppercorns",
-        "1-2 garlic cloves crushed",
-        "10g fresh ginger grated",
-        "1 tbsp gochujang",
-        "2½ tbsp honey",
-        "1 tbsp soy sauce",
-        "2 tbsp rice vinegar"
-      ],
-      "lastCheckedAt": "2026-12-08T18:57:22Z",
-      "method": [
-        "Heat the oven to 220C/200C fan/gas 8. Cut the chicken wings in half at the joints and discard the tips if they are still attached. Using kitchen paper, pat the wings dry, then toss in a bowl with the baking powder, garlic granules, 1 tsp salt and ¼ tsp ground black pepper",
-        "Set a wire rack over a foil-lined roasting tray. Brush the wire rack with a little vegetable oil to prevent the wings from sticking. Arrange the wings, skin-side up, on the wire rack. Make sure to space them so that the wings do not overlap. Bake for 1 hr, turning the wings over every 20 mins.",
-        "Crush the peppercorns using a pestle and mortar. Put a large frying pan over a medium heat and toast the crushed peppercorns for 2 mins, then tip into a bowl and set aside.",
-        "Return the frying pan to the hob with 2 tbsp oil over a medium heat. Add the garlic and ginger and fry for 2 mins until the garlic has softened. Add the gochujang, honey, and soy sauce. Continue to stir for 2 mins until the sauce has thickened slightly. Stir in the crushed peppercorns, rice vinegar and 2 tbsp water or enough to loosen the sauce. Set aside until the wings are cooked.",
-        "Once the wings are cooked, add the wings to the sauce and toss until coated. Transfer to a large serving platter and serve immediately with plenty of napkins."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Gochujang chicken wings",
-      "totalMinutes": 75,
-      "url": "https://www.bbcgoodfood.com/recipes/gochujang-chicken-wings",
-      "yield": "4"
-    },
-    "032a6d1b9aec73fcc497": {
-      "author": "Cate Dixon",
-      "categories": [
-        "custard creams",
-        "jazzies",
-        "Kids baking",
-        "Kids christmas",
-        "Marshmallows",
-        "Pistachios",
-        "Rocky road",
-        "White chocolate"
-      ],
-      "cookMinutes": null,
-      "description": "Give standard rocky road a Christmas twist with pistachios, cherries, custard creams, white jazzies and seasonal dried fruit. It's a great festive treat",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "032a6d1b9aec73fcc497",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2021/11/2White-chocolate-rocky-road-ca5f4f4.jpg?resize=768,713",
-      "ingredients": [
-        "80g butter plus extra for the tin",
-        "450g white chocolate broken into chunks",
-        "200g custard creams broken into quarters",
-        "50g shelled unsalted pistachios roughly chopped",
-        "75g dried cherries",
-        "150g pink and white marshmallows (ensure vegetarian, if needed)",
-        "40g white chocolate jazzies",
-        "1 tsp sprinkles of your choice"
-      ],
-      "lastCheckedAt": "2026-12-09T09:35:06Z",
-      "method": [
-        "Butter a 20 x 5cm deep square baking tray and line with baking parchment. Melt the chocolate and butter in a heatproof bowl over a pan of simmering water, ensuring the base of the bowl doesn’t touch the water. Stir occasionally until fully melted and smooth.",
-        "Mix the custard creams, pistachios, dried cherries and marshmallows into the melted chocolate mixture, reserving a little of each to decorate later, until evenly coated. Tip the rocky road mixture into the prepared tray, smooth the surface with the back of a wooden spoon, then poke the reserved ingredients and jazzies into the top and scatter with the sprinkles. Chill in the fridge for at least 2 hrs until firm, or overnight.",
-        "Run a sharp kitchen knife under a hot tap, wipe dry, then cut the rocky road into 16 squares. Will keep in an airtight container for up to two weeks."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "White chocolate rocky road",
-      "totalMinutes": 15,
-      "url": "https://www.bbcgoodfood.com/recipes/white-chocolate-rocky-road",
-      "yield": "Makes 16 squares"
-    },
-    "032dc47d97de9981bbde": {
-      "author": "Liberty Mendez",
-      "categories": [
-        "Breakfast",
-        "Drink",
-        "Apples",
-        "breakfast smoothie",
-        "Kids",
-        "Kids cooking",
-        "Liberty Mendez",
-        "Raspberries",
-        "Smoothie"
-      ],
-      "cookMinutes": null,
-      "description": "Whip up a breakfast smoothie with raspberries, apples, yogurt and oats. It’s a great way to start the day and up your fruit intake",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "032dc47d97de9981bbde",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/raspberry-smoothie-e687525.jpg?resize=440,400",
-      "ingredients": [
-        "2 apples cored (we used Granny Smith)",
-        "150g frozen raspberries",
-        "150ml natural yogurt",
-        "2 tbsp porridge oats",
-        "½ lemon juiced",
-        "100ml milk"
-      ],
-      "lastCheckedAt": "2026-12-09T18:12:36Z",
-      "method": [
-        "Tip all ingredients into a blender or smoothie maker and blitz until smooth, adding 50ml water or milk if it’s too thick."
-      ],
-      "prepMinutes": 5,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Raspberry and apple smoothie",
-      "totalMinutes": 5,
-      "url": "https://www.bbcgoodfood.com/recipes/raspberry-and-apple-smoothie",
-      "yield": "Makes 4 (150ml)"
     }
   },
   "schemaVersion": 2
