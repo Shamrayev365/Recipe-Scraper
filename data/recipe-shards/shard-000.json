@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T14:28:47Z",
+  "generatedAt": "2026-12-29T13:41:28Z",
   "recipes": {
     "00000702d64ef070547f": {
       "author": "",
@@ -1228,6 +1228,31 @@
       "totalMinutes": 50,
       "url": "https://www.bbcgoodfood.com/recipes/quick-florentines",
       "yield": "Makes 35"
+    },
+    "004490b44293cd524358": {
+      "categories": [],
+      "description": "Chopped egg salad with avocado and tenderstem. Have eggs left? 12 bonus egg recipes.",
+      "dietary": {
+        "eggFree": null,
+        "glutenFree": null,
+        "vegan": null,
+        "vegetarian": null
+      },
+      "extractionMethod": "microdata-or-plugin",
+      "extractionStatus": "partial",
+      "id": "004490b44293cd524358",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQOmQm0duAdDrd2bVgRW-VzpY1FdtYRfW8Q_P7gjK5bgAMuurz_UgGozJZcHpf4iDvjGNYu5BRCXP8THa_WR1V42D5Gsdhq-R_kRDSyip9m_haotm4vpzysLhsc-SBAZomO_tRdRJnEtL4/s640/chopped+egg+salad.jpg",
+      "ingredients": [],
+      "lastCheckedAt": "2026-12-29T13:39:50Z",
+      "method": [
+        "1. Boil or steam the tenderstem until tender. 2. Place the eggs in cold water as soon as they are boiled. Once cool, remove the shell and chop the egg. 3. Layer up your salad. First salad leaves, then avocado and cucumber. Next add the tenderstem and egg. Season with some black pepper. 4. Finish with a drizzle of salad cream and tuck in. 5. Enjoy!"
+      ],
+      "publishedAt": "",
+      "sourceId": "tinned-tomatoes",
+      "sourceName": "Tinned Tomatoes",
+      "title": "Chopped Egg, Avocado and Tenderstem Salad",
+      "url": "https://www.tinnedtomatoes.com/2015/09/chopped-egg-avocado-tenderstem-brocolli.html",
+      "yield": "Serves 1"
     },
     "0047f9c2e386bf22c605": {
       "author": "Juliet Sear",
@@ -7332,6 +7357,71 @@
       "totalMinutes": 10,
       "url": "https://www.bbcgoodfood.com/recipes/salad-shirazi-tomato-cucumber-red-onion-salad",
       "yield": "Serves 4-6"
+    },
+    "018131d6f102bc07ba38": {
+      "author": "Good Food team",
+      "categories": [
+        "Dinner",
+        "Lunch",
+        "Main course",
+        "Snack",
+        "Starter",
+        "Supper",
+        "British",
+        "Josh Eagleton",
+        "10-30 minutes",
+        "4 servings",
+        "400 kcal or less",
+        "BBC Good Food",
+        "Beginners",
+        "Goat's Cheese",
+        "Good Food",
+        "Ham",
+        "Mains",
+        "Mushroom",
+        "Mushrooms",
+        "Pine nut",
+        "Pine nuts",
+        "Portobello",
+        "Quick",
+        "Stuffed mushrooms"
+      ],
+      "cookMinutes": 15,
+      "description": "This autumnal dish is so easy to make - try serving it with crusty bread and a side salad",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "018131d6f102bc07ba38",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-338610_11-065082a.jpg?resize=440,400",
+      "ingredients": [
+        "8 large portobello mushrooms",
+        "2 garlic cloves finely chopped",
+        "150g mild goat's cheese",
+        "4 slices ham halved",
+        "2 tbsp olive oil",
+        "50g pine nuts lightly toasted",
+        "small handful parsley roughly chopped",
+        "toasted ciabatta and salad, to serve"
+      ],
+      "lastCheckedAt": "2026-12-29T13:34:35Z",
+      "method": [
+        "Heat oven to 200C/fan 180C/gas 6. Wipe the mushrooms with kitchen paper and place on a baking tray, gills facing up. Season, then scatter with the garlic, dot with the goat’s cheese and top each with a piece of ham.",
+        "Drizzle over olive oil, cover with foil, then cook in the oven for 10 mins. After 5 mins, remove the foil and return to the oven.",
+        "When the mushrooms are tender and the cheese melted and bubbling, scatter over the pine nuts and parsley. Serve with toasted ciabatta and a dressed winter leaf salad."
+      ],
+      "prepMinutes": 5,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Grilled mushrooms with goat's cheese",
+      "totalMinutes": 20,
+      "url": "https://www.bbcgoodfood.com/recipes/grilled-mushrooms-goats-cheese",
+      "yield": "4"
     },
     "018ba15e648dd319495e": {
       "author": "Sara Buenfeld",
@@ -13529,92 +13619,6 @@
       "totalMinutes": 35,
       "url": "https://www.connoisseurusveg.com/lemongrass-tofu-buddha-bowls-peanut-sauce",
       "yield": "4"
-    },
-    "02cf7c8d541483da88af": {
-      "author": "Good Food team",
-      "categories": [
-        "Dinner",
-        "Main course",
-        "Side dish",
-        "Snack",
-        "Supper",
-        "Indian",
-        "Josh Eagleton",
-        "10-30 minutes",
-        "2 servings",
-        "800 kcal or less",
-        "Basmati",
-        "Basmati rice",
-        "Dill",
-        "Frozen mixed vegetable",
-        "Frozen mixed vegetables",
-        "Good Food",
-        "Greek yogurt",
-        "Mains",
-        "Milk",
-        "Quick",
-        "Rice",
-        "Vegetarian",
-        "Veggie"
-      ],
-      "cookMinutes": 20,
-      "description": "Make the most of the contents of your storecupboard with this easy, throw-together rice dish",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "02cf7c8d541483da88af",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-513487_11-059ea96.jpg?resize=440,400",
-      "ingredients": [
-        "2 onions halved and thinly sliced",
-        "25g butter",
-        "175g basmati rice",
-        "20g pack dill stalks and fronds chopped but kept separate",
-        "500ml vegetable stock",
-        "300g frozen mixed vegetable broad beans, peas and green beans",
-        "100g Greek yogurt",
-        "1 tbsp milk",
-        "1⁄2 garlic clove crushed"
-      ],
-      "lastCheckedAt": "2026-12-27T11:51:02Z",
-      "method": [
-        "Fry the onions in the butter until golden. Add the rice and dill stalks; stir round the pan.",
-        "Pour in the saffron stock, bring to the boil, then cover and simmer for 5 mins. Add the beans and half the dill. Cook 5 mins more until the liquid has been absorbed into the rice. Meanwhile, stir the yogurt, milk and garlic together with seasoning. Spoon yogurt on top of the rice, then sprinkle with remaining dill."
-      ],
-      "prepMinutes": null,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Bean & dill pilaf with garlicky yogurt",
-      "totalMinutes": 25,
-      "url": "https://www.bbcgoodfood.com/recipes/bean-dill-pilaf-garlicky-yogurt",
-      "yield": "2"
-    },
-    "02cfe3169017b91723dc": {
-      "categories": [],
-      "description": "Get the English country cottage style and sustainably decorate your home for Christmas with natural greenery and handmade festive touches.",
-      "dietary": {
-        "eggFree": null,
-        "glutenFree": null,
-        "vegan": null,
-        "vegetarian": null
-      },
-      "extractionMethod": "metadata",
-      "extractionStatus": "metadata",
-      "id": "02cfe3169017b91723dc",
-      "image": "https://madeleineolivia.co.uk/wp-content/uploads/2025/09/AHS-x-xmashome-300k-3-1.jpg",
-      "ingredients": [],
-      "lastCheckedAt": "2026-12-23T12:27:07Z",
-      "method": [],
-      "publishedAt": "",
-      "sourceId": "madeleine-olivia",
-      "sourceName": "Madeleine Olivia",
-      "title": "How to Get the English Country Cottage Style at Christmas - Madeleine Olivia",
-      "url": "https://madeleineolivia.co.uk/how-to-get-the-english-country-cottage-style-at-christmas"
     }
   },
   "schemaVersion": 2
