@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T12:58:59Z",
+  "generatedAt": "2026-12-31T13:16:41Z",
   "recipes": {
     "00000702d64ef070547f": {
       "author": "",
@@ -183,6 +183,31 @@
       "totalMinutes": 135,
       "url": "https://www.connoisseurusveg.com/loaded-vegan-deep-dish-pizza",
       "yield": "6"
+    },
+    "00050a47354b6d6e3b15": {
+      "categories": [],
+      "description": "A on-pot pasta dish. Farfalle mixed with vegetables and coated in homemade pesto. A dairy free and vegan recipe.",
+      "dietary": {
+        "eggFree": null,
+        "glutenFree": null,
+        "vegan": null,
+        "vegetarian": null
+      },
+      "extractionMethod": "microdata-or-plugin",
+      "extractionStatus": "partial",
+      "id": "00050a47354b6d6e3b15",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcMzt51ooalKoip3fQ7maklzy44gBRPuRJv8dikCu7n3Dd4V2SE6M_r5NgnB5GJFGNRDJzLsEwc4J95vTl_rq7HyXpmYDUIyOnebo4xI16_SudIih30zePOmwIYGlZELqXSYFnIXq4m8Km/s640/green+goddess+pasta+with+pesto.jpg",
+      "ingredients": [],
+      "lastCheckedAt": "2026-12-31T13:14:45Z",
+      "method": [
+        "1. Bring a large pot of salted water to the boil, then cook the pasta according to the packet or until al dente. 2. Whizz together the pesto ingredients (oil, nuts, basil, garlic & black pepper) in a blender until just about smooth. It’s nice to have a bit of a crunch to the sauce, so don’t over-blend it. 3. A few minutes before the pasta is cooked, add the small broccoli florets and spinach to the pot and right at the end add the peas. They don’t take long at all. 4. Before draining the pasta, reserve 3 tbsp of the cooking liquid to add back into the sauce. 5. Drain the pasta and vegetables and return to the pot with the reserved cooking liquid and the pesto and stir well. 6. Serve while hot with a good grinding of black pepper. 7. Enjoy!"
+      ],
+      "publishedAt": "",
+      "sourceId": "tinned-tomatoes",
+      "sourceName": "Tinned Tomatoes",
+      "title": "Green Goddess Farfalle with Dairy Free Pesto",
+      "url": "https://www.tinnedtomatoes.com/2015/07/green-goddess-farfalle-with-dairy-free.html",
+      "yield": "Serves 4-6"
     },
     "0006825dd76817c5cc72": {
       "author": "James Martin",
@@ -654,6 +679,65 @@
       "title": "Turkey meatball korma",
       "totalMinutes": 40,
       "url": "https://www.bbcgoodfood.com/recipes/turkey-meatball-korma",
+      "yield": "4"
+    },
+    "001c22fc92dbcc4ab9db": {
+      "author": "Maxine Clark",
+      "categories": [
+        "Dinner",
+        "Soup",
+        "British",
+        "Josh Eagleton",
+        "4 servings",
+        "400 kcal or less",
+        "Double cream",
+        "Garlic clove",
+        "Garlic cloves",
+        "Mains",
+        "Maxine Clark",
+        "Nutmeg",
+        "Over an hour",
+        "Potato",
+        "Potatoes",
+        "Spinach",
+        "Spinach soup"
+      ],
+      "cookMinutes": null,
+      "description": "The lovely, leafy spinach in this recipe makes for a flavoursome and intriguing bright-green soup",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "001c22fc92dbcc4ab9db",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-52435_11-f1a533b.jpg?resize=440,400",
+      "ingredients": [
+        "50g butter",
+        "1 medium onion finely chopped",
+        "2 garlic cloves finely chopped",
+        "1 medium potato peeled and chopped into chunks",
+        "450ml chicken or vegetable stock",
+        "600ml milk",
+        "450g fresh spinach washed if necessary and roughly chopped",
+        "finely grated zest of half a lemon",
+        "freshly grated nutmeg to taste",
+        "3 tbsp double cream to serve"
+      ],
+      "lastCheckedAt": "2026-12-31T13:09:26Z",
+      "method": [
+        "Melt the butter in a large lidded saucepan, add the onion and garlic and fry gently for 5-6 minutes until softening. Stir in the potato and continue to cook gently for 1 minute. Pour in the stock and simmer for 8-10 minutes until the potato starts to cook. Pour in the milk and bring up to a simmer, then stir in half the spinach and the lemon zest. Cover and simmer for 15 minutes until the spinach has completely wilted down. Allow to cool for about 5 minutes.",
+        "Pour the soup into a blender (preferably) or food processor, add the remaining spinach (this will keep the soup bright green and fresh tasting) and process until silky smooth – you may need to do this in batches depending on the size of your machine. (The soup may now be frozen for up to 1 month. Defrost in the microwave or overnight in the fridge. The soup may lose some of its vibrancy on freezing, but the flavour won’t be impaired.) Return to the pan and reheat. Taste and season with salt, pepper and nutmeg. You may like to dilute the soup with a little extra stock if too thick. Ladle the soup into bowls and swirl in the cream"
+      ],
+      "prepMinutes": null,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Creamy spinach soup",
+      "totalMinutes": 75,
+      "url": "https://www.bbcgoodfood.com/recipes/creamy-spinach-soup",
       "yield": "4"
     },
     "001cb45d6ff207ca2e2a": {
@@ -6467,6 +6551,75 @@
       "url": "https://www.bbcgoodfood.com/recipes/fish-cake-fingers",
       "yield": "Makes 8"
     },
+    "014ff6c996e840f11083": {
+      "author": "Xanthe Clay",
+      "categories": [
+        "Dinner",
+        "Lunch",
+        "Snack",
+        "Starter",
+        "Supper",
+        "Middle Eastern",
+        "Josh Eagleton",
+        "10-30 minutes",
+        "200 kcal or less",
+        "30-60 minutes",
+        "Aubergine",
+        "Aubergines",
+        "Baba ganoush",
+        "Babah ganush",
+        "Buffet",
+        "Coriander",
+        "Dip",
+        "Dips",
+        "Egg plant",
+        "Eggplant",
+        "For a crowd",
+        "Garlic clove",
+        "Garlic cloves",
+        "Greek yogurt",
+        "Healthy",
+        "Lime juice",
+        "Mains",
+        "Mezze",
+        "Middle eastern dip",
+        "Moutabal"
+      ],
+      "cookMinutes": 20,
+      "description": "The seductively smoky flavour of this Middle Eastern-style dip comes from cooking the aubergines charcoal black",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "014ff6c996e840f11083",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-51083_11-4789f4d.jpg?resize=440,400",
+      "ingredients": [
+        "4 large aubergines",
+        "4 tbsp Greek yogurt",
+        "2 tbsp olive oil",
+        "large bunch coriander leaves only, finely chopped",
+        "1 garlic clove crushed",
+        "squeeze lemon or lime juice"
+      ],
+      "lastCheckedAt": "2026-12-31T13:09:26Z",
+      "method": [
+        "Light the gas on 2 rings, then lay the aubergines directly on them, 2 to a ring. In 30 secs they will have blackened on one side, so use tongs to turn them until they are well charred on all sides. Alternatively, cook the aubergines under the grill or on the barbecue, turning them until they are blackened all over.",
+        "Once done, put the aubergines in a plastic bag. When cool enough to handle, strip away the blackened skin and put the flesh (which should be cooked and soft) in a colander to drain for 30 mins.",
+        "Transfer the aubergine to a bowl, then mash with a fork or blitz with a hand blender, but don’t make it completely smooth. Stir in the yogurt, olive oil and a fat pinch of salt, then add coriander, garlic and lemon or lime juice. Taste and add more salt or lemon juice if necessary, but be careful not to overwhelm the aubergine flavour."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Smoky aubergine & coriander dip",
+      "totalMinutes": 30,
+      "url": "https://www.bbcgoodfood.com/recipes/smoky-aubergine-coriander-dip",
+      "yield": "10"
+    },
     "0150223b81cc38502b35": {
       "author": "John Torode",
       "categories": [
@@ -9306,6 +9459,66 @@
       "url": "https://www.bbcgoodfood.com/recipes/next-level-minced-beef-tacos",
       "yield": "3"
     },
+    "01f4afbd771a6b578888": {
+      "author": "Barney Desmazery",
+      "categories": [
+        "Afternoon tea",
+        "Treat",
+        "British",
+        "Barney Desmazery",
+        "CAKE",
+        "Chocolate cake",
+        "Classic",
+        "Cocoa powder",
+        "Coffee",
+        "Coffee cake",
+        "Dark chocolate",
+        "Mascarpone",
+        "Mocha",
+        "Retro",
+        "Sponge",
+        "Sponge cake",
+        "Victoria sponge"
+      ],
+      "cookMinutes": 25,
+      "description": "We know you all love coffee cake as much as chocolate cake, so why not combine the two?",
+      "dietary": {
+        "eggFree": false,
+        "glutenFree": false,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "01f4afbd771a6b578888",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-50826_11-2ca9f81.jpg?resize=440,400",
+      "ingredients": [
+        "200g soft, butter plus extra for greasing",
+        "1 tsp baking powder",
+        "85g good-quality cocoa powder such as Cafédirect or Green & Black's",
+        "140g self-raising flour",
+        "200g golden caster sugar",
+        "4 eggs",
+        "2 tbsp milk",
+        "2 x 250g tubs mascarpone",
+        "85g golden caster sugar",
+        "4 tbsp very strong coffee (see tip below)",
+        "50g dark chocolate for grating"
+      ],
+      "lastCheckedAt": "2026-12-31T13:09:26Z",
+      "method": [
+        "Heat the oven, line the tins and make the sponge as described in the 'goes well with' recipe, sifting the cocoa powder with the flour and baking powder.",
+        "For the filling, beat the mascarpone and sugar together, then beat in the coffee. Use half the mix to sandwich the cakes and spread the other half over the top, swirling with the back of a spoon to make pointy curls. Finely grate the chocolate over the top, then serve."
+      ],
+      "prepMinutes": null,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Chococcino cake",
+      "totalMinutes": 40,
+      "url": "https://www.bbcgoodfood.com/recipes/chococcino-cake",
+      "yield": "Cuts into 8 slices"
+    },
     "01f926a940edb6c5a215": {
       "categories": [],
       "description": "This strawberry salad recipe is perfect for spring and summer! It's bursting with flavor from cherry tomatoes, basil, creamy mozzarella, and tangy balsamic. Skip the cheese to make it vegan.",
@@ -9685,6 +9898,59 @@
       "totalMinutes": 30,
       "url": "https://www.bbcgoodfood.com/recipes/sprouts-pork-peanuts",
       "yield": "4"
+    },
+    "021290bc5aa42cddf825": {
+      "categories": [],
+      "description": "This homemade vanilla ice cream recipe is the BEST summer treat! With only 5 ingredients, it couldn't be easier to make. Just remember to freeze the bowl of your ice cream maker at least 12 hours before you plan to churn the ice cream. See the post above for mix-in and topping suggestions!",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "microdata-or-plugin",
+      "extractionStatus": "extracted",
+      "id": "021290bc5aa42cddf825",
+      "image": "https://cdn.loveandlemons.com/wp-content/uploads/opengraph/2023/06/homemade-ice-cream-recipe.jpg",
+      "ingredients": [
+        "Ingredients",
+        "1½",
+        "cups",
+        "heavy cream",
+        "▢ 1½ cups heavy cream",
+        "whole milk",
+        "▢ 1½ cups whole milk",
+        "⅔",
+        "cup",
+        "cane sugar",
+        "▢ ⅔ cup cane sugar",
+        "2",
+        "teaspoons",
+        "vanilla extract",
+        "▢ 2 teaspoons vanilla extract",
+        "⅛",
+        "teaspoon",
+        "sea salt",
+        "▢ ⅛ teaspoon sea salt",
+        "▢ 1½ cups heavy cream ▢ 1½ cups whole milk ▢ ⅔ cup cane sugar ▢ 2 teaspoons vanilla extract ▢ ⅛ teaspoon sea salt",
+        "Ingredients ▢ 1½ cups heavy cream ▢ 1½ cups whole milk ▢ ⅔ cup cane sugar ▢ 2 teaspoons vanilla extract ▢ ⅛ teaspoon sea salt"
+      ],
+      "lastCheckedAt": "2026-12-31T13:13:21Z",
+      "method": [
+        "Instructions",
+        "In a medium saucepan , combine the cream, milk, sugar, vanilla, and salt. Warm over medium-low heat, whisking often, for 5 minutes, or until the sugar dissolves and the mixture is warmed through.",
+        "Pour into a heatproof bowl , cover, and chill for 2 hours or overnight.",
+        "Remove the chilled ice cream base from the fridge and whisk well. Churn in an ice cream maker according to the manufacturer’s instructions, typically 20 to 30 minutes. The ice cream will be soft after churning. For firmer ice cream, transfer to an airtight container and freeze for 2 to 4 hours before serving.",
+        "Store in an airtight container in the freezer for up to a month. If the ice cream is too firm to scoop straight from the freezer, let sit at room temperature for a few minutes to soften.",
+        "In a medium saucepan , combine the cream, milk, sugar, vanilla, and salt. Warm over medium-low heat, whisking often, for 5 minutes, or until the sugar dissolves and the mixture is warmed through. Pour into a heatproof bowl , cover, and chill for 2 hours or overnight. Remove the chilled ice cream base from the fridge and whisk well. Churn in an ice cream maker according to the manufacturer’s instructions, typically 20 to 30 minutes. The ice cream will be soft after churning. For firmer ice cream, transfer to an airtight container and freeze for 2 to 4 hours before serving. Store in an airtight container in the freezer for up to a month. If the ice cream is too firm to scoop straight from the freezer, let sit at room temperature for a few minutes to soften.",
+        "Instructions In a medium saucepan , combine the cream, milk, sugar, vanilla, and salt. Warm over medium-low heat, whisking often, for 5 minutes, or until the sugar dissolves and the mixture is warmed through. Pour into a heatproof bowl , cover, and chill for 2 hours or overnight. Remove the chilled ice cream base from the fridge and whisk well. Churn in an ice cream maker according to the manufacturer’s instructions, typically 20 to 30 minutes. The ice cream will be soft after churning. For firmer ice cream, transfer to an airtight container and freeze for 2 to 4 hours before serving. Store in an airtight container in the freezer for up to a month. If the ice cream is too firm to scoop straight from the freezer, let sit at room temperature for a few minutes to soften."
+      ],
+      "publishedAt": "",
+      "sourceId": "love-and-lemons",
+      "sourceName": "Love and Lemons",
+      "title": "Homemade Ice Cream",
+      "url": "https://www.loveandlemons.com/homemade-ice-cream-recipe",
+      "yield": ""
     },
     "021599ca1230f11b282a": {
       "author": "",
@@ -13415,241 +13681,6 @@
       "totalMinutes": 45,
       "url": "https://www.bbcgoodfood.com/recipes/vegan-beetroot-quinoa-burgers",
       "yield": "4"
-    },
-    "02bb1f601e83a38b0e9a": {
-      "author": "Minimalist Baker",
-      "categories": [
-        "Side",
-        "Gluten-Free",
-        "Vegan",
-        "quick pickled vegetables"
-      ],
-      "cookMinutes": 10,
-      "description": "A guide for how to make quick pickled vegetables, including recipes for pickled radish, carrots, cucumber, spicy cauliflower, and onion!",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "02bb1f601e83a38b0e9a",
-      "image": "https://minimalistbaker.com/wp-content/uploads/2020/01/Guide-to-Pickled-Vegetables-SQUARE.jpg",
-      "ingredients": [
-        "2 cup sliced vegetables",
-        "1 cup vinegar ((our go-to is apple cider, distilled white, or red wine))",
-        "1 cup water",
-        "3/4 tsp sea salt ((depending on vegetable used and preferred saltiness))",
-        "1 Tbsp cane sugar ((or sub stevia to taste))"
-      ],
-      "lastCheckedAt": "2026-12-09T18:22:26Z",
-      "method": [
-        "Add sliced vegetables to a mason jar or glass container. Set aside.",
-        "To a small saucepan add vinegar of choice, water, salt, and sugar. Bring to a simmer over medium heat and stir to fully dissolve salt and sugar. Taste and adjust flavor as needed, adding more salt or sugar to taste.",
-        "Pour the brine over the vegetables, ensuring they are fully submerged. If needed, add more vinegar or a little water to cover. *When pickling cucumbers, we generally like to let the brine cool so the cucumbers maintain their color and crunch.",
-        "Seal well and shake to combine. Then refrigerate for at least 1 hour. The flavors will deepen and intensify the longer it marinates. Best flavor is achieved after 24 hours.",
-        "Will keep in the refrigerator for 2-3 weeks (sometimes longer). Not freezer friendly."
-      ],
-      "prepMinutes": 70,
-      "publishedAt": "",
-      "sourceId": "minimalist-baker",
-      "sourceName": "Minimalist Baker",
-      "title": "How to Make Quick Pickled Vegetables",
-      "totalMinutes": 80,
-      "url": "https://minimalistbaker.com/how-to-make-quick-pickled-vegetables-guide-recipes",
-      "yield": "8 8 (~2-Tbsp servings)"
-    },
-    "02bb479640cbbdac9050": {
-      "author": "Anna Glover",
-      "categories": [
-        "easy valentines day",
-        "fruit pancakes",
-        "Pancake recipes",
-        "Pancakes",
-        "sweet pancakes",
-        "Valentine recipes",
-        "Valentines Day"
-      ],
-      "cookMinutes": 15,
-      "description": "Treat your loved ones to a stack of our heart-shaped fluffy raspberry pancakes this Valentine's Day. Top them with fresh raspberries and your favourite sauces",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": false,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "02bb479640cbbdac9050",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2024/02/Fluffy-pink-raspberry-pancakes-05d98a1.jpg?resize=768,845",
-      "ingredients": [
-        "160g self-raising flour",
-        "2 tsp baking powder",
-        "2 tbsp caster sugar",
-        "125g raspberries (use frozen when not in season)",
-        "2 eggs",
-        "25g butter melted, plus a little extra for frying",
-        "125ml dairy or plant milk",
-        "pink or red food colouring (optional)",
-        "melted white chocolate",
-        "fresh raspberries or raspberry sauce",
-        "mini marshmallows",
-        "maple syrup"
-      ],
-      "lastCheckedAt": "2026-12-09T07:31:07Z",
-      "method": [
-        "Tip the flour, baking powder, sugar, raspberries, eggs, butter and milk into a blender and whizz to a smooth batter. If you want your pancakes to have a vibrant pink colour, you can add a little pink or red food colouring. The batter can be made up to a day ahead and kept chilled until needed.",
-        "Melt a knob of butter in a frying pan over a medium heat. Spoon 2 generous blobs of batter into the pan, so they are touching. Use the spoon to drag the batter into a point at the bottom, creating a heart shape. You can use a heart-shaped metal cookie cutter or a squeezy bottle for a neater shape, if you like. Cook the pancakes for 2-3 mins, until cooked on the underside, then flip them over and cook for another couple of mins. Transfer to a baking tray and keep warm in a low oven. Clean the pan with a little kitchen paper between each new batch of pancakes, melt some more butter and continue cooking until the batter has been used up.",
-        "Serve a stack of pancakes with any toppings you like, we’ve used melted white chocolate, raspberry sauce, mini marshmallows and maple syrup."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Fluffy pink raspberry pancakes",
-      "totalMinutes": 25,
-      "url": "https://www.bbcgoodfood.com/recipes/fluffy-pink-raspberry-pancakes",
-      "yield": "4"
-    },
-    "02bc3043ca254cdbd125": {
-      "author": "Sara Buenfeld",
-      "categories": [
-        "Dinner",
-        "Lunch",
-        "Supper",
-        "1 of 5-a-day",
-        "Fibre",
-        "Folate",
-        "goodhealth",
-        "healthy diet plan",
-        "Iron",
-        "Sara Buenfeld",
-        "Sarah Lienard",
-        "Summer"
-      ],
-      "cookMinutes": 35,
-      "description": "This healthy, gluten-free lunch or dinner supplies a balance of carbs and protein, making it perfect for refuelling after exercise",
-      "dietary": {
-        "eggFree": false,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": false
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "02bc3043ca254cdbd125",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/herby-fish-fingers-with-rice-440-400-351c31b.jpg?resize=440,400",
-      "ingredients": [
-        "100g brown basmati rice",
-        "160g frozen peas",
-        "50g French beans",
-        "3 spring onions finely chopped",
-        "½ tsp dried chilli flakes",
-        "good handful coriander roughly chopped",
-        "2 tsp tamari",
-        "few drops sesame oil",
-        "1 tbsp cold-pressed rapeseed oil",
-        "2 large eggs",
-        "280g pack skinless cod loins cut into chunky strips (cut into 4 strips per loin)"
-      ],
-      "lastCheckedAt": "2026-12-09T18:12:36Z",
-      "method": [
-        "Cook the rice in a pan of water for 25 mins, adding the peas and beans for the last 6 mins. Drain, then return to the pan and stir in the spring onions, chilli flakes, all but 1 tbsp chopped coriander, the tamari and sesame oil. Cover.",
-        "Meanwhile, heat a large non-stick pan with the rapeseed oil Beat the eggs with the remaining 1 tbsp coriander. Cut the fish into chunky strips, then coat them in the egg and fry in the oil for a couple of mins each side until golden. Remove the fish from the pan and tip in the rice with any remaining egg and stir. Serve in bowls, topped with the fish."
-      ],
-      "prepMinutes": 10,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Herby fish fingers with Chinese-style rice",
-      "totalMinutes": 45,
-      "url": "https://www.bbcgoodfood.com/recipes/herby-fish-fingers-chinese-style-rice",
-      "yield": "2"
-    },
-    "02bda9648c354165edbe": {
-      "author": "Minimalist Baker",
-      "categories": [
-        "Breakfast",
-        "Snack",
-        "Gluten-Free",
-        "Vegan",
-        "papaya smoothie"
-      ],
-      "cookMinutes": null,
-      "description": "Creamy papaya smoothie infused with lime, ginger, carrot, and coconut milk! Just 6 ingredients in this nutrient-rich, naturally sweetened smoothie — perfect for breakfast or a snack.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "02bda9648c354165edbe",
-      "image": "https://minimalistbaker.com/wp-content/uploads/2015/12/Papaya-Detox-Smoothie-SQUARE.jpg",
-      "ingredients": [
-        "1 1/2 cups frozen ripe papaya cubes",
-        "1 small ripe banana ((previously peeled, sliced and frozen))",
-        "1-2 tsp minced ginger ((to taste))",
-        "2 medium limes, juiced ((2 limes yield ~1/4 cup or 60 ml))",
-        "1/2 cup carrot juice",
-        "1/2 cup light coconut milk",
-        "1-2 Tbsp agave nectar ((optional // or other sweetener of choice))"
-      ],
-      "lastCheckedAt": "2026-12-15T12:42:07Z",
-      "method": [
-        "Add all ingredients to a blender and blend until creamy and smooth, adding more carrot juice or coconut milk if it has trouble blending.",
-        "Taste and adjust seasonings as needed, adding more banana (or agave) for sweetness, lime for acidity, or ginger for zing.",
-        "Enjoy immediately. Store leftovers covered in the fridge for 24 hours, or freeze into popsicles for longer term storage."
-      ],
-      "prepMinutes": 5,
-      "publishedAt": "",
-      "sourceId": "minimalist-baker",
-      "sourceName": "Minimalist Baker",
-      "title": "Coconut Papaya Smoothie",
-      "totalMinutes": 5,
-      "url": "https://minimalistbaker.com/coconut-papaya-smoothie",
-      "yield": "2 2 (smoothies)"
-    },
-    "02bee84da4429f86214a": {
-      "categories": [],
-      "description": "Traditional Scotch pancakes made with simple ingredients but no dairy. They are fluffy with a good rise and studded with dark chocolate chips for that naughty finishing touch. Serve them warm with maple syrup.",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "microdata-or-plugin",
-      "extractionStatus": "extracted",
-      "id": "02bee84da4429f86214a",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlG-XHdeAniyGWd5AcKQHkQfN8MUd97DlQeZ88OBcEe4Gr3SMlLNLCQcBJdvmLtlcwDXoi6UHx6g323-7IFbITnTq40voS_JCsI5q4BoBpaxYA54c6DoG8KimHwlIg703CcXFCVQwv5piz/s1600-rw/vegan+choc+chip+pancakes.jpg",
-      "ingredients": [
-        "120g self-raising four",
-        "200g nut or soya milk",
-        "2 tbsp agave nectar",
-        "2 tbsp mild olive oil",
-        "1 tsp vanilla extract",
-        "a pinch of salt",
-        "50g dark chocolate chips"
-      ],
-      "lastCheckedAt": "2026-12-18T11:28:58Z",
-      "method": [
-        "Rub your frying pan with a little oil and heat on a medium to high heat until the pan is really hot.",
-        "Sift your flour into a bowl and add the salt.",
-        "In a jug, whisk your milk, agave nectar, oil and vanilla extract until well combined. Make a well in the middle of your flour and pour in most of the wet mixture. You want it to be like thick pouring cream, you may not need all the liquid.",
-        "Try a teaspoon full of your batter in your frying pan, to test if it is hot enough. It should bubble up quickly, flip, then cook on the other side for just a few seconds. You should have a wee golden pancake.",
-        "Cook the rest of your pancakes. Each pancake is made from a generous tablespoon of batter. They will take about 3 minutes each. Turn them when they start to bubble. You can have a sneak peek underneath using a palette knife to check it they are golden underneath and ready to flip.",
-        "Serve the pancakes warm with maple syrup.",
-        "Enjoy!"
-      ],
-      "publishedAt": "",
-      "sourceId": "tinned-tomatoes",
-      "sourceName": "Tinned Tomatoes",
-      "title": "Vegan Choc Chip Scotch Pancakes",
-      "url": "https://www.tinnedtomatoes.com/2017/02/vegan-choc-chip-scotch-pancakes-for.html",
-      "yield": "Yield: 12 pancakes"
     }
   },
   "schemaVersion": 2
