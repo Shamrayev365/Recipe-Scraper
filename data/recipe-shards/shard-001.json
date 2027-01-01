@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:16:41Z",
+  "generatedAt": "2027-01-01T13:50:31Z",
   "recipes": {
     "02bb1f601e83a38b0e9a": {
       "author": "Minimalist Baker",
@@ -3426,6 +3426,72 @@
       "url": "https://www.bbcgoodfood.com/recipes/fruity-flag-traybake",
       "yield": "Cuts into 15 squares"
     },
+    "034bbd6867c1439a5b36": {
+      "author": "Mary Cadogan",
+      "categories": [
+        "Dinner",
+        "Main course",
+        "British",
+        "Josh Eagleton",
+        "30-60 minutes",
+        "4 servings",
+        "400 kcal or less",
+        "Braised cabbage",
+        "Mains",
+        "Mary Cadogan",
+        "Over an hour",
+        "Pear",
+        "Pears",
+        "Pork fillet",
+        "Pork fillets",
+        "Pork with cabbage",
+        "Red cabbage",
+        "Red cabbages",
+        "Side dish",
+        "Slow-cooked cabbage",
+        "Walnut",
+        "Walnuts",
+        "Warming",
+        "Wholegrain mustard",
+        "Winter"
+      ],
+      "cookMinutes": 45,
+      "description": "A comforting family supper dish of mustardy pork and fruity cabbage",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": false
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "034bbd6867c1439a5b36",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-13603_11-ab1bc59.jpg?resize=440,400",
+      "ingredients": [
+        "500g red cabbage finely shredded",
+        "2 ripe pears peeled and cut into chunks",
+        "small piece fresh ginger grated",
+        "250ml vegetable stock",
+        "2 tbsp balsamic vinegar",
+        "50g walnut roughly chopped",
+        "450g pork fillet trimmed of all visible fat",
+        "2 tsp olive oil",
+        "2 tsp wholegrain mustard"
+      ],
+      "lastCheckedAt": "2027-01-01T13:42:11Z",
+      "method": [
+        "Put the cabbage, pears, ginger, stock and vinegar into a pan. Bring to the boil, then reduce heat. Cover, then gently cook, stirring occasionally, for 40 mins. Stir in the walnuts.",
+        "Split the pork fillet almost in half down its length, then open out like a book. Rub on all sides with the oil and smear with mustard. Grill for 15 mins, turning once, until the pork is browned and just cooked. Cover with foil, rest for 2 mins, then slice and serve with the cabbage."
+      ],
+      "prepMinutes": 15,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Pork with braised red cabbage & pears",
+      "totalMinutes": 60,
+      "url": "https://www.bbcgoodfood.com/recipes/pork-braised-red-cabbage-pears",
+      "yield": "4"
+    },
     "034fe04a59c2e3cbb670": {
       "author": "Diana Henry",
       "categories": [
@@ -4320,6 +4386,64 @@
       "totalMinutes": 75,
       "url": "https://thecozycook.com/hashbrown-breakfast-casserole",
       "yield": "18 18 people"
+    },
+    "03770695cd7e94043b20": {
+      "author": "Mary Cadogan",
+      "categories": [
+        "Dessert",
+        "Dinner",
+        "Lunch",
+        "Snack",
+        "Supper",
+        "French",
+        "Apple",
+        "Apple tart",
+        "Apples",
+        "Apricot conserve",
+        "Fruit dessert",
+        "Fruit pudding",
+        "Fruit tart",
+        "Indulgent",
+        "Lemon tart",
+        "Mary Cadogan",
+        "Puff pastry"
+      ],
+      "cookMinutes": 20,
+      "description": "A gorgeous looking tart that is fantastic for any occasion - from morning tea to decadent dessert",
+      "dietary": {
+        "eggFree": true,
+        "glutenFree": true,
+        "vegan": false,
+        "vegetarian": true
+      },
+      "extractionMethod": "json-ld",
+      "extractionStatus": "extracted",
+      "id": "03770695cd7e94043b20",
+      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-22870_12-c85bd34.jpg?resize=440,400",
+      "ingredients": [
+        "375g pack puff pastry preferably all-butter",
+        "5 large eating apples - Cox's, russets or Elstar",
+        "juice of 1 lemon",
+        "25g butter cut into small pieces",
+        "3 tsp vanilla sugar or 1 tsp vanilla extract",
+        "1 tbsp caster sugar",
+        "3 rounded tbsp apricot conserve"
+      ],
+      "lastCheckedAt": "2027-01-01T13:42:11Z",
+      "method": [
+        "Heat oven to 220C/fan 200C/gas 7. Roll out the pastry and trim to a round about 35cm across. Transfer to a baking sheet lined with parchment paper.",
+        "Peel, core and thinly slice the apples and toss in the lemon juice. Spread over the pastry to within 2cm of the edges. Curl up the edges slightly to stop the juices running off.",
+        "Dot the top with the butter and sprinkle with vanilla and caster sugar. Bake for 15-20 mins until the apples are tender and the pastry crisp.",
+        "Warm the conserve and brush over the apples and pastry edge. Serve hot with vanilla ice cream or crème fraîche."
+      ],
+      "prepMinutes": 10,
+      "publishedAt": "",
+      "sourceId": "bbc-good-food",
+      "sourceName": "BBC Good Food",
+      "title": "Flat apple & vanilla tart",
+      "totalMinutes": 30,
+      "url": "https://www.bbcgoodfood.com/recipes/flat-apple-vanilla-tart",
+      "yield": "8"
     },
     "037ac10515d9fa97c7a5": {
       "author": "Minimalist Baker",
@@ -5778,6 +5902,29 @@
       "totalMinutes": 25,
       "url": "https://www.bbcgoodfood.com/recipes/spiced-lamb-burgers-with-minty-yogurt",
       "yield": "4"
+    },
+    "03c63271246b4ad7500d": {
+      "categories": [],
+      "description": "",
+      "dietary": {
+        "eggFree": null,
+        "glutenFree": null,
+        "vegan": null,
+        "vegetarian": null
+      },
+      "extractionMethod": "pending",
+      "extractionStatus": "metadata",
+      "id": "03c63271246b4ad7500d",
+      "image": "",
+      "ingredients": [],
+      "lastCheckedAt": "2027-01-01T13:49:14Z",
+      "lastError": "HTTP 429",
+      "method": [],
+      "publishedAt": "",
+      "sourceId": "tinned-tomatoes",
+      "sourceName": "Tinned Tomatoes",
+      "title": "Paprika Spiced Sweet Potato Fries And Html",
+      "url": "https://www.tinnedtomatoes.com/2015/02/paprika-spiced-sweet-potato-fries-and.html"
     },
     "03c890da6fb5b974fe93": {
       "categories": [],
@@ -13949,183 +14096,6 @@
       "totalMinutes": 147,
       "url": "https://jessicainthekitchen.com/vegan-beet-burger-recipe",
       "yield": "6 6 servings"
-    },
-    "0563ae897cef17090d1b": {
-      "author": "Vegan Richa",
-      "categories": [
-        "Main",
-        "Indian"
-      ],
-      "cookMinutes": 25,
-      "description": "Rainbow Chard and Peas in Creamy gravy. Chard /Methi Matar Malai Vegan. Dairy-free creamy greens & peas w/ indian spices, somewhat like spinach dip. Gluten-free Soy-free Recipe",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": false,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "0563ae897cef17090d1b",
-      "image": "https://www.veganricha.com/wp-content/uploads/2014/01/chard-malai-mutter-Snickerdoodles-057.jpg",
-      "ingredients": [
-        "2 teaspoons oil",
-        "1/2 medium onion chopped",
-        "1/2 Serrano chili pepper chopped or to taste",
-        "3-4 cloves of garlic finely chopped",
-        "1/2 inch ginger finely chopped",
-        "3-4 large chard leaves (chopped (chopped 2.5-3 cups packed) or use other Greens)",
-        "1/2 cup peas",
-        "1/4 tsp cumin powder or cumin seeds",
-        "1/4 tsp cinnamon powder",
-        "1/4 tsp cardamom powder",
-        "2 tsp Kasoori Methi (dried Fenugreek leaves or 1/4 tsp fenugreek seed powder)",
-        "1/4 loaded cup soaked cashews (soak in hot water for 15 minutes)",
-        "3/4 cup almond milk (or non dairy milk)",
-        "1/2 tsp salt",
-        "1/2 tsp raw sugar (or other sweetener)",
-        "1/4 tsp Kashmiri garam masala (optional (or use regular garam masala + a pinch of ground cloves))"
-      ],
-      "lastCheckedAt": "2026-12-26T11:50:25Z",
-      "method": [
-        "In a pan, add oil and heat on low-medium heat. Add onions, chili, ginger and garlic and cook until onions are golden. Stir occasionally. If using ginger garlic paste, add to pan after onions are golden. Add the spices and mix well. Add chard, mix, cover and cook for 4-5 minutes until wilted. (If using other greens adjust cooking time till wilted). Add peas and fenugreek leaves, mix and cover and cook for 2-3 minutes.",
-        "Blend the soaked cashews with non dairy milk until well blended. Add the cashew cream, salt and sugar to the pan. Mix and cook on low heat until the cream just comes to a boil.",
-        "Add 1/4 tsp Kashmiri garam masala if you have some and mix. Taste and adjust salt and spice. Add cayenne if needed for heat. Add more water or non dairy milk if you like more gravy or thinner consistency. Serve hot with Naan, rotis, rice or quinoa. Or with Pita/chips as a dip!"
-      ],
-      "prepMinutes": 20,
-      "publishedAt": "",
-      "sourceId": "vegan-richa",
-      "sourceName": "Vegan Richa",
-      "title": "Rainbow chard and Peas in creamy gravy - vegan Chard Malai Mutter",
-      "totalMinutes": 45,
-      "url": "https://www.veganricha.com/rainbow-chard-and-peas-in-creamy-gravy",
-      "yield": "2"
-    },
-    "05658c145b8f65c44c90": {
-      "author": "Sarah Cook",
-      "categories": [
-        "Buffet",
-        "Lunch",
-        "Side dish",
-        "British",
-        "10-30 minutes",
-        "2 of 5-a-day",
-        "200 kcal or less",
-        "Al fresco",
-        "Barbecue side dish",
-        "buffet salad",
-        "Folate",
-        "For a crowd",
-        "Garden party",
-        "Garden salad",
-        "goodhealth",
-        "Sarah Cook",
-        "Side salad recipe",
-        "Summer"
-      ],
-      "cookMinutes": null,
-      "description": "This crunchy side salad is packed with garden vegetables and makes a brilliant addition to a buffet - serve in teacups for a British twist",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": true,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "05658c145b8f65c44c90",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/chopped-allotment-salad-88196db.png?resize=768,698",
-      "ingredients": [
-        "200g frozen peas cooked or defrosted",
-        "1 cucumber diced",
-        "12 radishes topped and tailed, then chopped",
-        "3-4 celery sticks diced",
-        "small pack chives",
-        "1 punnet cress",
-        "small pack mint leaves only",
-        "3 Baby Gem lettuces",
-        "a few edible flowers from the garden such as nasturtiums, borage, lavender and chive flowers, (optional)",
-        "2 shallots finely diced",
-        "2 tbsp elderflower cordial",
-        "2 tbsp lime juice",
-        "2 tbsp cider vinegar",
-        "3 tbsp rapeseed oil"
-      ],
-      "lastCheckedAt": "2026-12-16T01:14:39Z",
-      "method": [
-        "Mix all the dressing ingredients together with a little seasoning – the easiest way is to pop everything in a jar and give it a good shake.",
-        "Lightly toss together the peas, cucumber, radishes and celery. Snip in the chives and cress, and scatter over the mint.",
-        "Pop a lettuce leaf or 2 into 10 teacups (or arrange in a big salad bowl), then chop the remaining leaves and mix these through the rest of the salad. Divide between the cups, and chill until ready to serve.",
-        "To serve, scatter over the edible flowers, if you like, and drizzle a little dressing over the salads – or put out the jar of dressing for everyone to help themselves, just give it another good shake first."
-      ],
-      "prepMinutes": 15,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Chopped allotment salad",
-      "totalMinutes": 15,
-      "url": "https://www.bbcgoodfood.com/recipes/chopped-allotment-salad",
-      "yield": "10"
-    },
-    "05693c0884b15e4648c1": {
-      "author": "Cassie Best",
-      "categories": [
-        "Dinner",
-        "Main course",
-        "Italian",
-        "1 of 5-a-day",
-        "10-30 minutes",
-        "4 servings",
-        "800 kcal or less",
-        "Autumn",
-        "Cassie Best",
-        "easy seafood pasta",
-        "Fibre",
-        "goodhealth",
-        "Quick",
-        "quick seafood pasta",
-        "Seafood pasta",
-        "Tomato pasta",
-        "weeknight dinner"
-      ],
-      "cookMinutes": 15,
-      "description": "Chilli, fennel seeds and smoked paprika add warmth and flavour to a rich tomato sauce, served with seafood in this quick pasta dish",
-      "dietary": {
-        "eggFree": true,
-        "glutenFree": false,
-        "vegan": true,
-        "vegetarian": true
-      },
-      "extractionMethod": "json-ld",
-      "extractionStatus": "extracted",
-      "id": "05693c0884b15e4648c1",
-      "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/spaghetti-smoky-tomato-seafood-sauce-030e4f5.jpg?resize=768,698",
-      "ingredients": [
-        "4 tbsp olive oil",
-        "4 garlic cloves crushed",
-        "1 red chilli deseeded and finely sliced",
-        "1 ½ tsp fennel seeds",
-        "400g spaghetti",
-        "2 tsp smoked paprika",
-        "2 x 400g cans chopped tomatoes",
-        "2 tsp sugar",
-        "400g pack frozen mixed cooked seafood defrosted",
-        "small bunch parsley or basil, chopped"
-      ],
-      "lastCheckedAt": "2026-12-17T11:42:45Z",
-      "method": [
-        "Boil the kettle and heat the oil in a large, deep frying pan. Add the garlic, chilli and fennel seeds, and sizzle for a few mins. Pour the boiling water into a large pan and cook the pasta following pack instructions.",
-        "Add the paprika, tomatoes, sugar and seasoning to the pan and simmer for 8-10 mins while the pasta cooks.",
-        "Drain the pasta 1 min before the end of the cooking time, reserving a cup of the water. Add the pasta to the sauce with the seafood. Simmer for 1-2 mins, adding a splash of the reserved pasta water if it looks too thick. Toss the pasta through the sauce as it cooks. Add the herbs and black pepper, then serve."
-      ],
-      "prepMinutes": 5,
-      "publishedAt": "",
-      "sourceId": "bbc-good-food",
-      "sourceName": "BBC Good Food",
-      "title": "Spaghetti with smoky tomato & seafood sauce",
-      "totalMinutes": 20,
-      "url": "https://www.bbcgoodfood.com/recipes/spaghetti-smoky-tomato-seafood-sauce",
-      "yield": "4"
     }
   },
   "schemaVersion": 2
